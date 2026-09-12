@@ -1,0 +1,86 @@
+import {esc, icon} from './ui.mjs';
+
+// Public production OA. This feature opens a draft; it never sends a message.
+export const LINE_ACCOUNT = '@443ltdxo';
+export const PROPERTY_BASE = 'https://yamato-final.vercel.app/land-payment-study.html';
+const ICON_URL = new URL('./line-brand-icon.png', import.meta.url).href;
+const SEEN_KEY = 'yamato-line-benefit-20260912-seen';
+export const propertyURL = p => `${PROPERTY_BASE}#/property/${encodeURIComponent(p.id)}`;
+export const inquiryMessage = p => `「${p.name}」について教えてください。\n${propertyURL(p)}`;
+export const lineURL = p => `https://line.me/R/oaMessage/${encodeURIComponent(LINE_ACCOUNT)}/?${encodeURIComponent(inquiryMessage(p))}`;
+const brandIcon = () => `<img class="line-brand-icon" src="${ICON_URL}" alt="" width="40" height="40" data-line-image>`;
+
+export function lineInquiryLink(p, {compact = false} = {}) {
+  return `<a class="line-inquiry-link${compact ? ' line-inquiry-link--compact' : ''}" href="${esc(lineURL(p))}" data-line-inquiry="${esc(p.id)}" aria-label="${esc(p.name)}をLINEで問い合わせる" target="_blank" rel="noopener noreferrer">${brandIcon()}<span>${compact ? '' : '<small>この物件について</small>'}LINEで問い合わせる</span>${icon('arrow')}</a>`;
+}
+
+export function lineBenefitEntry(p) {
+  return `<button class="line-benefit-entry" data-line-benefit="${esc(p.id)}"><span>LINE登録・対象住宅の成約特典</span><strong>選べるオプション10万円分 ${icon('arrow')}</strong></button>`;
+}
+
+const mobileLINE = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+export function createLineInquiry({getProperty}) {
+  const dialog = document.createElement('dialog');
+  dialog.id = 'line-inquiry-dialog';
+  dialog.className = 'line-dialog';
+  dialog.setAttribute('aria-labelledby', 'line-dialog-title');
+  document.body.append(dialog);
+  let routeId = null, pending, shown = false, returnFocus = null;
+  try { shown = sessionStorage.getItem(SEEN_KEY) === '1'; } catch { /* Session-only fallback. */ }
+
+  const closeButton = '<button class="line-dialog-close" data-line-close aria-label="案内を閉じる">×</button>';
+  function markSeen() {
+    shown = true;
+    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* No tracking/storage dependency. */ }
+  }
+  function show(content, {coupon = false} = {}) {
+    clearTimeout(pending);
+    if (!dialog.open) returnFocus = document.activeElement;
+    dialog.classList.toggle('line-dialog--qr', !coupon);
+    dialog.innerHTML = closeButton + content;
+    if (!dialog.open) dialog.showModal();
+    const title = dialog.querySelector('h2');
+    title.setAttribute('tabindex', '-1');
+    title.focus({preventScroll: true});
+  }
+  function showBenefit(p) {
+    markSeen();
+    show(`<div class="line-benefit-card">
+      <div class="line-benefit-brand">${brandIcon()}<p>やまと不動産 公式LINE<br><strong>成約特典クーポン配布中</strong></p></div>
+      <div class="line-benefit-offer"><p class="line-benefit-label">LINE登録 ＋ 対象住宅のご成約で</p><h2 id="line-dialog-title">選べるオプション<span class="line-benefit-amount"><b>10</b><span>万円分</span></span><span class="line-benefit-present">プレゼント</span></h2></div>
+      <div class="line-benefit-body"><p class="line-benefit-invite">ちょっとしたご質問も、<br>お気軽にお問い合わせください。</p><p class="line-benefit-property">お問い合わせする物件<strong>${esc(p.name)}</strong></p>${lineInquiryLink(p)}<p class="line-benefit-hint">${mobileLINE() ? '物件名が入った入力画面が開きます。' : 'スマートフォン用のQRコードをご案内します。'}</p><p class="line-benefit-terms">LINEにご登録のうえ、対象の自社新築・注文住宅をご成約の方への特典です。対象住宅・適用条件はLINEでご確認ください。</p><button class="line-benefit-dismiss" data-line-close>閉じて物件を見る</button></div>
+    </div>`, {coupon: true});
+  }
+  function showQR(p) {
+    const qr = new URL(`./line-qr/${encodeURIComponent(p.id)}.svg`, import.meta.url).href;
+    show(`<div class="line-qr-body"><p class="line-qr-label">やまと不動産 公式LINE</p><h2 id="line-dialog-title">スマートフォンから<br>お問い合わせ</h2><p>カメラでQRコードを読み取ると、<br>物件名入りのLINE入力画面が開きます。</p><img class="line-inquiry-qr" src="${qr}" alt="${esc(p.name)}をLINEで問い合わせるためのQRコード" width="300" height="300" data-line-image><p class="line-qr-property">${esc(p.name)}</p><p class="line-qr-fallback">読み取れない場合は、LINEで<br><strong>${LINE_ACCOUNT}</strong> を検索し、物件名をお送りください。</p><button class="line-benefit-dismiss" data-line-close>閉じる</button></div>`);
+  }
+  document.addEventListener('click', event => {
+    const target = event.target.closest?.('[data-line-inquiry], [data-line-benefit], [data-line-close]');
+    if (!target) return;
+    if (target.hasAttribute('data-line-close')) { dialog.close(); return; }
+    const p = getProperty(target.dataset.lineInquiry || target.dataset.lineBenefit);
+    if (!p) { event.preventDefault(); return; }
+    if (target.hasAttribute('data-line-benefit')) { event.preventDefault(); showBenefit(p); }
+    else if (!mobileLINE()) { event.preventDefault(); showQR(p); }
+  });
+  dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
+  dialog.addEventListener('close', () => { if (returnFocus?.isConnected) returnFocus.focus({preventScroll: true}); });
+  // Keep the generic property-photo fallback from mislabelling a failed LINE asset.
+  document.addEventListener('error', event => { if (event.target.matches?.('[data-line-image]')) { event.stopImmediatePropagation(); event.target.hidden = true; } }, true);
+  return {
+    onRoute(route) {
+      const nextId = route.page === 'property' ? route.id : null;
+      if (nextId === routeId) return;
+      routeId = nextId;
+      clearTimeout(pending);
+      if (dialog.open) dialog.close();
+      if (!nextId || shown) return;
+      pending = setTimeout(() => {
+        const p = getProperty(nextId);
+        if (p && routeId === nextId && !document.hidden && !document.querySelector('dialog[open]')) showBenefit(p);
+      }, 700);
+    }
+  };
+}
