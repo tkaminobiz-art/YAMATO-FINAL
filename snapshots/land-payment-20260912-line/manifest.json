@@ -5,9 +5,9 @@
   "url": "https://yamato-land-payment-preview.vercel.app",
   "files": [
     {
-      "source": "land-payment-study.html",
-      "package": "public/land-payment-study.html",
-      "sha256": "cd50e10e4d9e5b9e334f30f98bec2b3cb567fadfa7e7fc832cdec9c849ac21df"
+      "source": "api/property-inquiries.mjs",
+      "package": "api/property-inquiries.mjs",
+      "sha256": "9362d4813fe743b178ba6d66843bad3bee77baad0ec0481ec44bc016887469ac"
     },
     {
       "source": "assets/land-payment-study/app.mjs",
@@ -50,14 +50,19 @@
       "sha256": "5e93437eb5ec0dcdece92d1562fcd435d1d521cca5c013d2d9e15b544a1d8a39"
     },
     {
+      "source": "assets/land-payment-study/line-house-gift.webp",
+      "package": "public/assets/land-payment-study/line-house-gift.webp",
+      "sha256": "80df8a2704864cfd36d547b253f0e8df85654d674a7e0ecefce6dbb535bb2540"
+    },
+    {
       "source": "assets/land-payment-study/line-inquiry.css",
       "package": "public/assets/land-payment-study/line-inquiry.css",
-      "sha256": "a23983357d278df29045efcac002fa83329cec0f5b5f08e03a1171117787d592"
+      "sha256": "e64cb4b2cac34b56ed208e0111dbc9c92bb76dedc3c70711a8cbb66c2d8a8d28"
     },
     {
       "source": "assets/land-payment-study/line-inquiry.mjs",
       "package": "public/assets/land-payment-study/line-inquiry.mjs",
-      "sha256": "9620585915c7e5ca2b033013901ee954c5d8231b0a097cd29473464d67667153"
+      "sha256": "31e64116ab44467f800d2b218c345df62dc5907f867cebe8f37eeb97eeb95cba"
     },
     {
       "source": "assets/land-payment-study/line-qr/s20080819.svg",
@@ -340,9 +345,9 @@
       "sha256": "8d8362880aab863bd731c9259b5f67a72a29430277bd867cf300c1469fbf0e84"
     },
     {
-      "source": "api/property-inquiries.mjs",
-      "package": "api/property-inquiries.mjs",
-      "sha256": "9362d4813fe743b178ba6d66843bad3bee77baad0ec0481ec44bc016887469ac"
+      "source": "land-payment-study.html",
+      "package": "public/land-payment-study.html",
+      "sha256": "cd50e10e4d9e5b9e334f30f98bec2b3cb567fadfa7e7fc832cdec9c849ac21df"
     }
   ],
   "deployment": null,

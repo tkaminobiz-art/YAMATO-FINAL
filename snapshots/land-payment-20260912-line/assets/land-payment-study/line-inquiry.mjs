@@ -4,6 +4,7 @@ import {esc, icon} from './ui.mjs';
 export const LINE_ACCOUNT = '@443ltdxo';
 export const PROPERTY_BASE = 'https://yamato-final.vercel.app/land-payment-study.html';
 const ICON_URL = new URL('./line-brand-icon.png', import.meta.url).href;
+const GIFT_URL = new URL('./line-house-gift.webp', import.meta.url).href;
 const SEEN_KEY = 'yamato-line-benefit-20260912-seen';
 export const propertyURL = p => `${PROPERTY_BASE}#/property/${encodeURIComponent(p.id)}`;
 export const inquiryMessage = p => `「${p.name}」について教えてください。\n${propertyURL(p)}`;
@@ -48,7 +49,12 @@ export function createLineInquiry({getProperty}) {
     markSeen();
     show(`<div class="line-benefit-card">
       <div class="line-benefit-brand">${brandIcon()}<p>やまと不動産 公式LINE<br><strong>成約特典クーポン配布中</strong></p></div>
-      <div class="line-benefit-offer"><p class="line-benefit-label">LINE登録 ＋ 対象住宅のご成約で</p><h2 id="line-dialog-title">選べるオプション<span class="line-benefit-amount"><b>10</b><span>万円分</span></span><span class="line-benefit-present">プレゼント</span></h2></div>
+      <div class="line-benefit-offer">
+        <p class="line-benefit-label">LINE登録 ＋ 対象住宅のご成約で</p>
+        <div class="line-benefit-art" aria-hidden="true"><img src="${GIFT_URL}" width="760" height="760" alt="" data-line-image></div>
+        <h2 id="line-dialog-title"><span class="line-benefit-heading">選べるオプション</span><span class="line-benefit-amount"><b>10</b><span>万円分</span></span><span class="line-benefit-present">プレゼント</span></h2>
+        <div class="line-benefit-perforation" aria-hidden="true"></div>
+      </div>
       <div class="line-benefit-body"><p class="line-benefit-invite">ちょっとしたご質問も、<br>お気軽にお問い合わせください。</p><p class="line-benefit-property">お問い合わせする物件<strong>${esc(p.name)}</strong></p>${lineInquiryLink(p)}<p class="line-benefit-hint">${mobileLINE() ? '物件名が入った入力画面が開きます。' : 'スマートフォン用のQRコードをご案内します。'}</p><p class="line-benefit-terms">LINEにご登録のうえ、対象の自社新築・注文住宅をご成約の方への特典です。対象住宅・適用条件はLINEでご確認ください。</p><button class="line-benefit-dismiss" data-line-close>閉じて物件を見る</button></div>
     </div>`, {coupon: true});
   }
