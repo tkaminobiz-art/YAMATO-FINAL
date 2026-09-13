@@ -6,6 +6,7 @@ export const PROPERTY_BASE = 'https://yamato-final.vercel.app/land-payment-study
 const ICON_URL = new URL('./line-brand-icon.png', import.meta.url).href;
 const GIFT_URL = new URL('./line-house-gift.webp', import.meta.url).href;
 const SEEN_KEY = 'yamato-line-benefit-20260912-seen';
+const BENEFIT_DELAY_MS = 5000;
 export const propertyURL = p => `${PROPERTY_BASE}#/property/${encodeURIComponent(p.id)}`;
 export const inquiryMessage = p => `「${p.name}」について教えてください。\n${propertyURL(p)}`;
 export const lineURL = p => `https://line.me/R/oaMessage/${encodeURIComponent(LINE_ACCOUNT)}/?${encodeURIComponent(inquiryMessage(p))}`;
@@ -86,7 +87,7 @@ export function createLineInquiry({getProperty}) {
       pending = setTimeout(() => {
         const p = getProperty(nextId);
         if (p && routeId === nextId && !document.hidden && !document.querySelector('dialog[open]')) showBenefit(p);
-      }, 700);
+      }, BENEFIT_DELAY_MS);
     }
   };
 }
