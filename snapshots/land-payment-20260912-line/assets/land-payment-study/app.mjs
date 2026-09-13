@@ -7,7 +7,7 @@ import {createRouter} from './router.mjs';
 import {createMapController} from './map-controller.mjs';
 import {renderSearch,renderSelection,fillFilters} from './views/search.mjs';
 import {esc,price,area,photo,icon,num,yen} from './ui.mjs';
-import {propertyView} from './views/property.mjs';
+import {propertyView} from './views/property.mjs?v=line-entry-20260913';
 import {savedView} from './views/saved.mjs';
 import {estimateView,resultView} from './views/estimate.mjs';
 import {compareView} from './views/compare.mjs';

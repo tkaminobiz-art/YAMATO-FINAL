@@ -11,12 +11,13 @@ export const inquiryMessage = p => `「${p.name}」について教えてくだ�
 export const lineURL = p => `https://line.me/R/oaMessage/${encodeURIComponent(LINE_ACCOUNT)}/?${encodeURIComponent(inquiryMessage(p))}`;
 const brandIcon = () => `<img class="line-brand-icon" src="${ICON_URL}" alt="" width="40" height="40" data-line-image>`;
 
-export function lineInquiryLink(p, {compact = false} = {}) {
-  return `<a class="line-inquiry-link${compact ? ' line-inquiry-link--compact' : ''}" href="${esc(lineURL(p))}" data-line-inquiry="${esc(p.id)}" aria-label="${esc(p.name)}をLINEで問い合わせる" target="_blank" rel="noopener noreferrer">${brandIcon()}<span>${compact ? '' : '<small>この物件について</small>'}LINEで問い合わせる</span>${icon('arrow')}</a>`;
-}
-
-export function lineBenefitEntry(p) {
-  return `<button class="line-benefit-entry" data-line-benefit="${esc(p.id)}"><span>LINE登録・対象住宅の成約特典</span><strong>選べるオプション10万円分 ${icon('arrow')}</strong></button>`;
+export function lineInquiryLink(p, {compact = false, benefit = false} = {}) {
+  const action = `${brandIcon()}<span>${compact ? '' : '<small>この物件について</small>'}LINEで問い合わせる</span>${icon('arrow')}`;
+  const descriptionId = `line-benefit-${p.id}`;
+  const content = benefit
+    ? `<span class="line-inquiry-main">${action}</span><span class="line-inquiry-benefit" id="${esc(descriptionId)}"><small>LINE登録＋対象の自社新築・注文住宅のご成約で</small><strong>選べるオプション10万円分</strong></span>`
+    : action;
+  return `<a class="line-inquiry-link${compact ? ' line-inquiry-link--compact' : ''}${benefit ? ' line-inquiry-link--benefit' : ''}" href="${esc(lineURL(p))}" data-line-inquiry="${esc(p.id)}" aria-label="${esc(p.name)}をLINEで問い合わせる"${benefit ? ` aria-describedby="${esc(descriptionId)}"` : ''} target="_blank" rel="noopener noreferrer">${content}</a>`;
 }
 
 const mobileLINE = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -63,13 +64,12 @@ export function createLineInquiry({getProperty}) {
     show(`<div class="line-qr-body"><p class="line-qr-label">やまと不動産 公式LINE</p><h2 id="line-dialog-title">スマートフォンから<br>お問い合わせ</h2><p>カメラでQRコードを読み取ると、<br>物件名入りのLINE入力画面が開きます。</p><img class="line-inquiry-qr" src="${qr}" alt="${esc(p.name)}をLINEで問い合わせるためのQRコード" width="300" height="300" data-line-image><p class="line-qr-property">${esc(p.name)}</p><p class="line-qr-fallback">読み取れない場合は、LINEで<br><strong>${LINE_ACCOUNT}</strong> を検索し、物件名をお送りください。</p><button class="line-benefit-dismiss" data-line-close>閉じる</button></div>`);
   }
   document.addEventListener('click', event => {
-    const target = event.target.closest?.('[data-line-inquiry], [data-line-benefit], [data-line-close]');
+    const target = event.target.closest?.('[data-line-inquiry], [data-line-close]');
     if (!target) return;
     if (target.hasAttribute('data-line-close')) { dialog.close(); return; }
-    const p = getProperty(target.dataset.lineInquiry || target.dataset.lineBenefit);
+    const p = getProperty(target.dataset.lineInquiry);
     if (!p) { event.preventDefault(); return; }
-    if (target.hasAttribute('data-line-benefit')) { event.preventDefault(); showBenefit(p); }
-    else if (!mobileLINE()) { event.preventDefault(); showQR(p); }
+    if (!mobileLINE()) { event.preventDefault(); showQR(p); }
   });
   dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
   dialog.addEventListener('close', () => { if (returnFocus?.isConnected) returnFocus.focus({preventScroll: true}); });

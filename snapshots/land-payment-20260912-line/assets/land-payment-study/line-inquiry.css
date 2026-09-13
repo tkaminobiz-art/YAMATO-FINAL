@@ -1,6 +1,6 @@
 .line-inquiry-link{--line-green:#06c755;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;padding:10px 16px;border:1px solid var(--line-green);border-radius:12px;background:var(--line-green);color:#063e22;text-decoration:none;font-family:inherit;font-weight:700;font-size:16px;line-height:1.45;box-sizing:border-box;text-align:left}
 .line-inquiry-link:hover{background:#20d16a;border-color:#20d16a;color:#063e22}
-.line-inquiry-link:focus-visible,.line-benefit-entry:focus-visible,.line-dialog button:focus-visible{outline:3px solid #063e22;outline-offset:4px}
+.line-inquiry-link:focus-visible,.line-dialog button:focus-visible{outline:3px solid #063e22;outline-offset:4px}
 .line-inquiry-link .line-brand-icon,.line-benefit-brand .line-brand-icon{display:block;flex:0 0 40px;width:40px;height:40px;object-fit:contain;margin:0}
 .line-inquiry-link>span{flex:1;font-size:16px;font-weight:700}
 .line-inquiry-link small{display:block;font-size:12px;font-weight:500;margin-bottom:1px}
@@ -8,10 +8,13 @@
 .line-inquiry-link--compact{background:#fff;border-color:#a7dabc;gap:10px;padding:10px 12px;min-height:62px;margin-top:14px}
 .line-inquiry-link--compact:hover{background:#effbf3;border-color:#06c755}
 .property-overview>.line-inquiry-link{margin-top:18px}
-.line-benefit-entry{display:block;width:100%;padding:14px 12px;margin-top:10px;background:#f0faf3;color:#17492b;border:1px solid #c9e7d3;border-radius:10px;text-align:center;cursor:pointer}
-.line-benefit-entry>span{display:block;font-size:12px;font-weight:500}
-.line-benefit-entry strong{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;font-size:14px}
-.line-benefit-entry svg{width:16px;height:16px;flex:0 0 16px}
+/* One link includes the benefit, so the property has one inquiry decision. */
+.line-inquiry-link--benefit{display:block;padding:0}
+.line-inquiry-link--benefit>.line-inquiry-main{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 16px;box-sizing:border-box}
+.line-inquiry-main>span{flex:1}
+.line-inquiry-link--benefit>.line-inquiry-benefit{display:block;margin:0 16px;padding:10px 0 12px;border-top:1px solid #063e2233;text-align:left}
+.line-inquiry-benefit small{margin:0 0 4px;font-size:11px;line-height:1.6}
+.line-inquiry-benefit strong{display:block;font-size:14px;line-height:1.5;font-weight:700}
 .detail-footer>.line-inquiry-link{width:auto;min-width:280px}
 /* The coupon is a small gift ticket. Its artwork is decorative; all offer facts stay live. */
 .line-dialog{padding:0;border:0;border-radius:22px;width:min(460px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;background:#fffdf7;color:#123e2b;box-shadow:0 28px 100px #07291d55;overscroll-behavior:contain}
