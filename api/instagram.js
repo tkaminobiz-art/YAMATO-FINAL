@@ -1,4 +1,6 @@
 'use strict';
+// Record the deployed Node patch in private server logs without request or credential data.
+console.info(`[security-runtime-20261022] node=${process.version}`);
 const {createInstagramReader,CACHE_MS}=require('../lib/instagram.cjs');
 const read=createInstagramReader();
 module.exports=async function handler(req,res){

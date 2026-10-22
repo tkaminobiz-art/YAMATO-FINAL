@@ -25,6 +25,10 @@ for (const entry of manifest.files) {
     await writeFile(serverModule, bytes);
   }
 }
+// Preserve the immutable source snapshot and record only the deployed runtime version.
+const inquiryHandler = join(stage, 'api/property-inquiries.mjs');
+const inquirySource = await readFile(inquiryHandler, 'utf8');
+await writeFile(inquiryHandler, `console.info(\`[security-runtime-20261022] node=\${process.version}\`);\n${inquirySource}`);
 await copyFile(join(stage, 'public/land-payment-study.html'), join(stage, 'public/index.html'));
 await writeFile(join(stage, 'vercel.json'), JSON.stringify({
   framework:null, outputDirectory:'public', buildCommand:null, installCommand:null,
