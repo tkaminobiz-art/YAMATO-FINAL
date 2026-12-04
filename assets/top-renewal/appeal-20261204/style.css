@@ -1,7 +1,7 @@
 /* 会社の魅力（01〜05）・自社分譲地・工務。2026-12-04 生成カンプ A2/B1/C2/D3/E2/L1/K3 の再現。
    書体はOS標準の明朝とゴシックだけ。 */
 .ap26,.ap26c,.ap26d,.ap26e,.ld26,.km26{
-  --ap-paper:#F5F1E8;--ap-ink:#2B2622;--ap-sub:#5B524B;--ap-gold:#A8844E;--ap-gold-l:#C9A96E;--ap-line:rgba(168,132,78,.5);
+  --ap-paper:#F5F1E8;--ap-ink:#2B2622;--ap-sub:#5B524B;--ap-gold:#85642F;--ap-gold-l:#C9A96E;--ap-line:rgba(168,132,78,.5);
   --ap-cream:#F3EEE2;--ap-umber:#2A221D;--ap-night:#1D1A17;
 
   --ap-min:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
@@ -100,6 +100,9 @@
 .ap26c__group h3::after{content:"";flex:1;height:1px;background:rgba(201,169,110,.55)}
 .ap26c__group ol{list-style:none;margin-top:14px}
 .ap26c__group li{display:flex;align-items:baseline;gap:20px;padding:12px 0;font-family:var(--ap-min);font-size:17px;letter-spacing:.1em}
+.ap26c__group li p b{display:block;font-weight:400}
+.ap26c__group li p small{display:block;margin-top:6px;font-family:var(--ap-goth);font-size:14px;line-height:1.8;letter-spacing:.04em;color:rgba(243,238,226,.78)}
+.ap26e__lead{margin-top:18px;font-family:var(--ap-min);font-size:16px;line-height:1.9;letter-spacing:.06em;color:var(--ap-sub)}
 .ap26c__group li span{font-size:22px;letter-spacing:.02em;color:var(--ap-gold-l);min-width:1.6em}
 
 /* 04 明快なお見積もり（D3：左は生成り、右は緑の和紙） */
@@ -159,7 +162,7 @@
 .ap26e__list dt{flex:none;min-width:5.6em;color:var(--ap-gold)}
 .ap26e__band{width:var(--ap-w);margin:72px auto 0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,3vw,48px);padding:30px 0;border-top:1px solid var(--ap-line);border-bottom:1px solid var(--ap-line);font-family:var(--ap-min);font-size:17px;letter-spacing:.14em}
 .ap26e__btn{display:inline-flex;align-items:center;justify-content:center;min-width:300px;min-height:64px;padding:0 2em;border:1px solid var(--ap-gold);background:var(--ap-gold);color:#fff;font-size:19px;letter-spacing:.3em;text-decoration:none;transition:background .25s,color .25s}
-.ap26e__btn:hover{background:#8F6F3F;border-color:#8F6F3F}
+.ap26e__btn:hover{background:#6E5226;border-color:#6E5226}
 .ap26e__voice{width:var(--ap-w);margin:48px auto 0;padding-left:44px;border-left:3px solid var(--ap-gold);display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 32px}
 .ap26e__voice blockquote{font-family:var(--ap-min);font-size:clamp(24px,2.2vw,34px);line-height:1.6;letter-spacing:.12em}
 .ap26e__voice figcaption{font-family:var(--ap-min);font-size:15px;letter-spacing:.12em;display:flex;gap:1.4em}
@@ -317,7 +320,7 @@
   .ap26__b-note{text-align:left;font-size:15px}
   .ap26e__h{font-family:var(--ap-goth);font-weight:600;font-size:calc((100vw - 48px) / 23.1);letter-spacing:0;font-feature-settings:"palt";line-height:1.5;padding-bottom:8px;border-bottom:3px solid #BD1B21}
   .ap26e__side{display:contents}
-  .ap26e__side>.ap26__label,.ap26e__side>.ap26e__h{order:1;width:calc(100% - 48px);margin-left:auto;margin-right:auto}
+  .ap26e__side>.ap26__label,.ap26e__side>.ap26e__h,.ap26e__side>.ap26e__lead{order:1;width:calc(100% - 48px);margin-left:auto;margin-right:auto}
   .ap26e__side>.ap26__label{margin-top:64px}
   .ap26e__side>.ap26e__cards,.ap26e__side>.ap26e__list{order:3;width:calc(100% - 48px);margin-left:auto;margin-right:auto}
   .ap26e__cards{gap:14px;margin-top:28px}
