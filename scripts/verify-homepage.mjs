@@ -36,7 +36,7 @@ export function verifyHomepage(html){
   assert(!html.includes('assets/top-renewal/770-editorial.js'),'Retired 770 counter script must not be loaded');
   assert.equal((built.match(/class="pr26__card pr26__card--[123]"/g)||[]).length,3,'BUILT BY YAMATO must contain the three merged promise cards');
   assert(/<strong\b[^>]*>770<\/strong>/.test(built),'BUILT BY YAMATO must retain the approved 770 figure');
-  for(const label of ['初回から設計士が同席','設計内容を現場で確認','引き渡し後まで社内で対応'])assert(built.includes(label),`BUILT BY YAMATO is missing: ${label}`);
+  for(const label of ['初回から設計士が同席','設計内容を現場で確認','お引き渡し後まで、自社で対応します'])assert(built.includes(label),`BUILT BY YAMATO is missing: ${label}`);
   assert(!built.includes('class="gf-evidence"')&&!built.includes('id="builtTitle"'),'Keep the owner-removed explanation and quotation band absent');
   for(const src of [...built.matchAll(/\bsrc="([^"]+)"/g)].map(m=>m[1]))assert(existsSync(src),`BUILT BY YAMATO image is missing: ${src}`);
 
@@ -61,7 +61,7 @@ export function verifyHomepage(html){
   for(const src of [...voice.matchAll(/\bsrc="([^"]+)"/g)].map(m=>m[1]))assert(existsSync(src),`Voice image missing: ${src}`);
   const visit=readSection(html,'visit');
   assert(visit.includes('wg-section wg-dark va26'),'Final VISIT composition is required');
-  for(const text of ['VISIT <span>&amp;</span> CONTACT','モデルハウス見学','商品別の設備・仕様と、お見積もりの考え方をご案内します。','見学は無料・予約制です。','左京モデルハウスの写真。','ご案内する会場は予約時に確認します。','9:00〜19:00 ／ 火曜・水曜定休'])assert(visit.includes(text),`Visit copy missing: ${text}`);
+  for(const text of ['VISIT <span>&amp;</span> CONTACT','モデルハウス見学','商品別の設備・仕様と、お見積もりの考え方をご案内します。','見学は無料・予約制です。','左京モデルハウスの写真。','ご案内する会場は、ご予約の際にお知らせします。','9:00〜19:00 ／ 火曜・水曜定休'])assert(visit.includes(text),`Visit copy missing: ${text}`);
   for(const mode of ['reserve','docs'])assert(visit.includes(`href="#contactDialog" data-contact="${mode}"`),'Existing enquiry action must remain');
   assert(visit.includes('href="tel:0742361123"')&&visit.includes('0742-36-1123'),'Telephone must remain correct');
   assert(visit.includes('src="assets/top-renewal/sakyo-living-1440.webp"'),'Visit must use the real Sakyo model-house photograph');
