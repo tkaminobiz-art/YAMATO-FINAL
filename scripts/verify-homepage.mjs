@@ -27,16 +27,20 @@ export function verifyHomepage(html){
   const built=readSection(html,builtOpening),voice=readSection(html,voiceOpening),entrance=readSection(html,entranceOpening);
   assert.equal((html.match(/id="builtProof"/g)||[]).length,1,'770 section must appear once');
   assert.equal((html.match(/id="voice"/g)||[]).length,1,'Voice section must appear once');
-  assert(built.indexOf('id="top"')<built.indexOf('id="homePromise"'),'House promise must follow the visual FV');
+  assert(built.indexOf('id="top"')>=0&&built.indexOf('id="top"')<built.indexOf('id="appeal"'),'Company appeal must follow the visual FV');
+  assert(built.indexOf('id="appeal"')<built.indexOf('id="land"'),'Own land section must follow the company appeal');
   assert(html.indexOf(built)<html.indexOf(entrance),'Guide section must follow BUILT BY YAMATO');
-  for(const asset of ['assets/top-renewal/generated-fv-20260909/style.css','assets/top-renewal/voice-b-20260909/style.css','assets/top-renewal/washi-gold/washi-gold.css']){
+  for(const asset of ['assets/top-renewal/appeal-20261204/style.css','assets/top-renewal/generated-fv-20260909/style.css','assets/top-renewal/voice-b-20260909/style.css','assets/top-renewal/washi-gold/washi-gold.css']){
     assert(html.includes(asset),`Approved section dependency is not loaded: ${asset}`);
     assert(existsSync(asset),`Approved section dependency is missing: ${asset}`);
   }
   assert(!html.includes('assets/top-renewal/770-editorial.js'),'Retired 770 counter script must not be loaded');
-  assert.equal((built.match(/class="pr26__card pr26__card--[123]"/g)||[]).length,3,'BUILT BY YAMATO must contain the three merged promise cards');
+  for(const k of ['a','b','c','d','e'])assert.equal((built.match(new RegExp(`class="ap26__blk ap26__${k}"`,'g'))||[]).length,1,`Company appeal block ${k} must appear once`);
+  assert.equal((built.match(/<li><a href="lots-preview\.html\?view=list">/g)||[]).length,3,'Own land section must show three lots linking to the land list');
+  assert(built.includes('<b>2,680</b>')&&built.includes('<b>2,380</b>'),'Company appeal must show the 花 and 風 prices');
+  assert(!/class="ap26__pname">京</.test(built),'Discontinued 京 must not be listed');
   assert(/<strong\b[^>]*>770<\/strong>/.test(built),'BUILT BY YAMATO must retain the approved 770 figure');
-  for(const label of ['初回から設計士が同席','設計内容を現場で確認','お引き渡し後まで、自社で対応します'])assert(built.includes(label),`BUILT BY YAMATO is missing: ${label}`);
+  for(const label of ['自社一貫体制','この価格で<br class="ap26__sp">建てられる理由','明快なお見積もり','充実の標準装備','こだわりの自社分譲地'])assert(built.includes(label),`Company appeal is missing: ${label}`);
   assert(!built.includes('class="gf-evidence"')&&!built.includes('id="builtTitle"'),'Keep the owner-removed explanation and quotation band absent');
   for(const src of [...built.matchAll(/\bsrc="([^"]+)"/g)].map(m=>m[1]))assert(existsSync(src),`BUILT BY YAMATO image is missing: ${src}`);
 
@@ -108,14 +112,14 @@ assert(readFileSync('kodawari.html','utf8').includes('assets/kodawari/editorial.
 if(process.argv.includes('--self-test')){
   assert.throws(()=>verifyHomepage(html.replace(readSection(html,builtOpening),'')));
   assert.throws(()=>verifyHomepage(html.replace('>770</strong>','>600</strong>')));
-  assert.throws(()=>verifyHomepage(html.replace('class="pr26__card pr26__card--1"','class="removed-item"')));
+  assert.throws(()=>verifyHomepage(html.replace('class="ap26__blk ap26__c"','class="removed-item"')));
   assert.throws(()=>verifyHomepage(html.replace('assets/top-renewal/generated-fv-20260909/style.css','missing.css')));
   assert.throws(()=>verifyHomepage(html.replace('wg-section wg-white vb26','voices section')));
   assert.throws(()=>verifyHomepage(html.replace('voice.html#v33','voice.html#missing')));
   assert.throws(()=>verifyHomepage(html.replace('class="en26__card"','class="removed-card"')));
   assert.throws(()=>verifyHomepage(html.replace('data-voice-id="v01"','data-voice-id="v02"')));
   assert.throws(()=>verifyHomepage(html.replace('>奈良市 N様邸</span>','>生駒市 H様邸</span>')));
-  assert.throws(()=>verifyHomepage(html.replace('実際に掛かる本当の費用を提示して頂ける点が魅力的でした。','完成後もカーポートの設置や追加の外構工事で相談に乗ってもらっています。')));
+  {const v=html.indexOf('id="voice"');assert.throws(()=>verifyHomepage(html.slice(0,v)+html.slice(v).replace('実際に掛かる本当の費用を提示して頂ける点が魅力的でした。','完成後もカーポートの設置や追加の外構工事で相談に乗ってもらっています。')));}
   assert.throws(()=>verifyHomepage(html.replace('href="#contactDialog" data-contact="docs"><span>資料請求','href="#missing" data-contact="docs"><span>資料請求')));
   console.log('Homepage regression checks: 11 known failures rejected');
 }

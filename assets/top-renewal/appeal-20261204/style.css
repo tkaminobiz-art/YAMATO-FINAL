@@ -1,0 +1,266 @@
+/* 会社の魅力（A〜E）と土地。2026-12-04 画像案の再現。書体はOS標準の明朝とゴシックだけ。 */
+.ap26,.ld26{
+  --ap-paper:#F7F3EA;--ap-ink:#2B2622;--ap-sub:#5B524B;--ap-beni:#8E1F2A;--ap-gold:#B39255;--ap-line:rgba(179,146,85,.55);
+  --ap-min:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --ap-goth:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic",sans-serif;
+  font-feature-settings:"palt";
+}
+.ap26{position:relative;background:var(--ap-paper);color:var(--ap-ink);font-family:var(--ap-goth);overflow:hidden}
+.ap26 *,.ld26 *{box-sizing:border-box}
+:where(.ap26,.ld26) :where(h1,h2,h3,p,dl,dd,ol,ul,figure,blockquote){margin:0;padding:0}
+:where(.ap26,.ld26) img{display:block;width:100%;height:auto}
+.ap26__sp{display:none}
+.ap26__blk{width:min(1240px,calc(100% - 120px));margin:0 auto;padding:clamp(64px,5.5vw,88px) 0}
+.ap26__blk+.ap26__blk{border-top:1px solid var(--ap-line)}
+
+/* 共通の見出し */
+.ap26__label{display:flex;align-items:center;gap:.5em;font-family:var(--ap-min);font-size:14px;letter-spacing:.18em;color:var(--ap-beni);font-weight:400}
+.ap26__slash{letter-spacing:0;opacity:.7}
+.ap26 .ap26__swallow{width:46px;height:auto;flex:none;margin-left:10px;transform:translateY(-6px)}
+.ap26__label span{white-space:nowrap}
+.ap26__h{margin-top:28px;font-family:var(--ap-min);font-weight:400;font-size:clamp(36px,3.4vw,48px);line-height:1.35;letter-spacing:.06em}
+.ap26__sub{margin-top:22px;font-family:var(--ap-min);font-size:clamp(18px,1.6vw,22px);line-height:1.8;letter-spacing:.05em}
+.ap26__body{margin-top:24px;font-size:15px;line-height:2;letter-spacing:.04em;color:var(--ap-ink)}
+.ap26__rule{display:block;width:180px;height:1px;background:var(--ap-gold);margin:40px 0 36px}
+
+/* A 会社の想い */
+.ap26__a{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(48px,5vw,80px);align-items:center;padding:clamp(56px,5vw,76px) 0 clamp(56px,5vw,72px)}
+.ap26__a-h{margin-top:34px;font-family:var(--ap-min);font-weight:400;font-size:clamp(30px,2.75vw,46px);white-space:nowrap;line-height:1.5;letter-spacing:.06em}
+.ap26__a-sub{margin-top:26px;font-family:var(--ap-min);font-size:clamp(18px,1.6vw,22px);line-height:1.8;letter-spacing:.06em}
+.ap26__a-body{font-size:15px;line-height:2;letter-spacing:.04em;color:var(--ap-ink)}
+.ap26 .ap26__a-photo{align-self:stretch;margin:0 calc((100vw - min(1240px,100vw - 120px))/-2) 0 0;min-height:600px}
+.ap26__a-photo img{height:100%;object-fit:cover}
+.ap26__facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px}
+.ap26__facts div{display:flex;justify-content:center;align-items:baseline;gap:.6em;padding:10px 0;font-family:var(--ap-min)}
+.ap26__facts div+div{border-left:1px solid var(--ap-line)}
+.ap26__facts dt{font-size:16px;letter-spacing:.08em;color:var(--ap-ink)}
+.ap26__facts dd{font-size:20px;letter-spacing:.04em}
+.ap26__facts b{font-weight:400;font-size:clamp(28px,2.3vw,34px);letter-spacing:.02em;margin:0 .06em;font-feature-settings:"lnum"}
+
+/* B 自社一貫体制 */
+.ap26__b-head .ap26__sub{max-width:none}
+.ap26__flow{position:relative;margin:44px 0 0}
+.ap26__flow ol{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);position:relative}
+.ap26__flow ol::before{content:"";position:absolute;left:calc(-1 * (100vw - min(1240px,100vw - 120px))/2);right:calc(-1 * (100vw - min(1240px,100vw - 120px))/2);top:46px;height:1px;background:var(--ap-line)}
+.ap26__flow li{display:flex;flex-direction:column;align-items:center;gap:20px;line-height:1.5;font-family:var(--ap-min);font-size:clamp(17px,1.6vw,22px);letter-spacing:.06em;position:relative}
+.ap26__flow li::after{content:"";position:absolute;top:41px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--ap-gold)}
+.ap26__kan{font-size:clamp(20px,1.7vw,24px);color:var(--ap-ink)}
+.ap26__flow-note{position:relative;margin:22px calc(100%/14) 0;text-align:center;font-size:15px;letter-spacing:.08em;color:var(--ap-beni)}
+.ap26__flow-note::before{content:"";position:absolute;left:0;right:0;top:-12px;height:24px;border:1px solid var(--ap-line);border-top:0;z-index:0}
+.ap26__flow-note::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 0px);height:1px;display:none}
+.ap26__flow-note{background:linear-gradient(var(--ap-paper),var(--ap-paper)) center/16em 100% no-repeat}
+.ap26__b-photos{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr) auto;gap:clamp(24px,2.4vw,36px);margin-top:48px;align-items:start}
+.ap26__b-photos figure img{height:clamp(170px,14.5vw,210px);object-fit:cover}
+.ap26__b-photos figcaption{margin-top:14px;font-size:15px;letter-spacing:.05em}
+.ap26__depts{min-width:150px}
+.ap26__depts p{font-size:15px;letter-spacing:.1em;text-align:center;padding-bottom:16px;border-bottom:1px solid var(--ap-line)}
+.ap26__depts ul{list-style:none;display:flex;flex-direction:row-reverse;justify-content:center;gap:18px;margin-top:24px;writing-mode:vertical-rl;height:190px;font-family:var(--ap-min);font-size:16px;letter-spacing:.2em}
+.ap26__depts ul{writing-mode:horizontal-tb}
+.ap26__depts li{writing-mode:vertical-rl}
+
+/* C 価格 */
+.ap26__c-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start}
+.ap26__c-top .ap26__h{white-space:nowrap;font-size:clamp(30px,2.9vw,42px)}
+.ap26__prices{display:grid;grid-template-columns:auto auto;margin-top:20px}
+.ap26__price{padding:0 44px}
+.ap26__price:first-child{padding-left:0;border-right:1px solid var(--ap-line)}
+.ap26__price:nth-child(2){padding-right:0}
+.ap26__price p:first-child{display:flex;align-items:center;gap:16px}
+.ap26__pname{font-family:var(--ap-min);font-size:clamp(40px,3.6vw,54px);line-height:1}
+.ap26__tsubo{font-family:var(--ap-min);font-size:20px;border:1px solid var(--ap-ink);padding:4px 12px;line-height:1.2}
+.ap26__yen{display:flex;align-items:flex-end;margin-top:8px;font-family:var(--ap-min)}
+.ap26__yen b{font-weight:400;font-size:clamp(64px,6vw,90px);line-height:1;letter-spacing:-.01em;font-feature-settings:"lnum"}
+.ap26__yen span{writing-mode:vertical-rl;font-size:20px;margin-left:2px;padding-bottom:6px;letter-spacing:.05em}
+.ap26__pnote{grid-column:1/-1;margin-top:20px;font-size:15px;letter-spacing:.04em;text-align:right;color:var(--ap-sub)}
+.ap26__reasons{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;counter-reset:none}
+.ap26__reasons li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 10px 26px;font-family:var(--ap-min);font-size:clamp(16px,1.45vw,20px);color:var(--ap-ink);letter-spacing:.05em;text-align:center;text-wrap:balance;border-bottom:1px solid var(--ap-line);position:relative}
+.ap26__reasons li:nth-child(n+5){border-bottom:0}
+.ap26__reasons li:not(:nth-child(4n+1))::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--ap-line)}
+.ap26__reasons span{font-size:clamp(24px,2vw,30px);color:var(--ap-gold);letter-spacing:.02em}
+.ap26__c-foot{margin-top:36px;text-align:center;font-size:16px;line-height:2;letter-spacing:.05em}
+
+/* D 明快なお見積もり */
+.ap26__d{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(44px,4vw,64px);align-items:start}
+.ap26__d-photo{margin-top:32px}
+.ap26__d-photo img{aspect-ratio:2/1;object-fit:cover}
+.ap26__vcap{font-size:15px;letter-spacing:.1em;padding-top:8px}
+.ap26__voices figure{padding:26px 0;border-bottom:1px solid var(--ap-line)}
+.ap26__voices figure:last-child{border-bottom:0}
+.ap26__voices blockquote{font-family:var(--ap-min);font-size:clamp(20px,1.95vw,28px);line-height:1.6;letter-spacing:.03em;text-indent:-.5em;padding-left:.5em}
+.ap26__voices figcaption{margin-top:8px;text-align:right;font-size:15px;letter-spacing:.06em}
+
+/* E 充実の標準装備 */
+.ap26__e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(40px,4vw,64px);align-items:start}
+.ap26 .ap26__e-photo{margin:0}
+.ap26__e-photo img{aspect-ratio:1/1.03;object-fit:cover;object-position:50% 45%}
+.ap26__e-text{text-align:center}
+.ap26__e-text .ap26__label{justify-content:center}
+.ap26__spec{margin-top:28px;text-align:left;border-top:1px solid var(--ap-line)}
+.ap26__spec div{display:grid;grid-template-columns:8em 1fr;padding:7px 0;line-height:1.5;border-bottom:1px solid var(--ap-line)}
+.ap26__spec dt{font-family:var(--ap-min);font-size:16px;letter-spacing:.06em;padding-left:.6em}
+.ap26__spec dd{font-family:var(--ap-min);font-size:17px;letter-spacing:.04em}
+.ap26__e-note{margin-top:10px;text-align:right;font-size:15px;letter-spacing:.04em;color:var(--ap-sub)}
+.ap26__e-voice{margin-top:28px;text-align:left;padding-top:20px;position:relative}
+.ap26__e-voice::before{content:"";position:absolute;left:0;top:0;width:120px;height:1px;background:var(--ap-gold)}
+.ap26__e-voice blockquote{font-family:var(--ap-min);font-size:16px;line-height:1.8;letter-spacing:.03em}
+.ap26__e-voice figcaption{margin-top:12px;text-align:right;font-size:14px;letter-spacing:.06em}
+
+/* 土地（墨地） */
+.ap26,.ld26{line-break:strict}
+.ld26{background:#26201B;color:var(--ap-paper);font-family:var(--ap-goth)}
+.ld26__inner{width:min(1240px,calc(100% - 120px));margin:0 auto;padding:clamp(64px,5.5vw,84px) 0 clamp(64px,5.5vw,84px)}
+.ld26__label{color:var(--ap-gold)}
+.ld26__top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(48px,5vw,80px);align-items:start}
+.ld26__h{margin-top:14px;font-family:var(--ap-min);font-weight:400;font-size:clamp(38px,3.6vw,52px);letter-spacing:.06em;line-height:1.3}
+.ld26__sub{margin-top:24px;font-family:var(--ap-min);font-size:clamp(18px,1.6vw,22px);letter-spacing:.05em;line-height:1.8}
+.ld26__body{margin-top:14px;font-size:15px;line-height:2;letter-spacing:.03em;color:rgba(247,243,234,.82)}
+.ld26__nums{display:flex;justify-content:flex-end;margin-top:20px;white-space:nowrap}
+.ld26__nums div{display:flex;align-items:baseline;gap:.4em;font-family:var(--ap-min);padding:0 34px}
+.ld26__nums div:first-child{border-right:1px solid var(--ap-line);padding-left:0}
+.ld26__nums div:last-child{padding-right:0}
+.ld26__nums dt{font-size:18px;letter-spacing:.06em}
+.ld26__nums dd{font-size:18px;letter-spacing:.04em}
+.ld26__nums b{font-weight:400;font-size:clamp(46px,4vw,60px);line-height:1;margin-right:.1em;font-feature-settings:"lnum"}
+.ld26__voice{margin-top:30px;font-family:var(--ap-goth);font-size:16px;line-height:1.85;padding-left:.5em;letter-spacing:.03em;color:rgba(247,243,234,.88);text-indent:-.5em}
+.ld26__lots{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,2.6vw,40px);margin-top:44px}
+.ld26__lots a{display:block;color:inherit;text-decoration:none}
+.ld26__lots img{aspect-ratio:16/9;object-fit:cover;transition:opacity .3s}
+.ld26__lots a:hover img{opacity:.85}
+.ld26__lots h3{text-wrap:balance;margin-top:18px;font-family:var(--ap-min);font-weight:400;font-size:clamp(24px,2.2vw,32px);letter-spacing:.04em}
+.ld26__calc{text-wrap:balance;margin-top:8px;font-size:15px;letter-spacing:.02em}
+.ld26__total{margin-top:4px;font-family:var(--ap-min);font-size:18px;color:#D4B57A;letter-spacing:.03em}
+.ld26__total b{font-weight:400;font-size:clamp(30px,2.7vw,38px);margin:0 .08em;font-feature-settings:"lnum"}
+.ld26__total small{font-size:14px;margin-left:.3em}
+.ld26__access{text-wrap:balance;margin-top:8px;font-size:15px;letter-spacing:.03em;color:rgba(247,243,234,.82)}
+.ld26__foot{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:32px}
+.ld26__note{font-size:15px;line-height:1.8;color:rgba(247,243,234,.7);max-width:46em}
+.ld26__btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:240px;min-height:60px;padding:0 32px;border:1px solid rgba(247,243,234,.8);color:var(--ap-paper);text-decoration:none;font-size:16px;letter-spacing:.12em;transition:background .3s,color .3s}
+.ld26__btn:hover{background:var(--ap-paper);color:#26201B}
+.ap26 a:focus-visible,.ld26 a:focus-visible{outline:2px solid var(--ap-gold);outline-offset:4px}
+
+/* タブレット */
+@media (max-width:1100px){
+  .ap26__b-photos{grid-template-columns:1fr 1fr}
+  .ap26__depts{grid-column:1/-1}
+  .ap26__depts ul{height:auto;justify-content:center}
+  .ap26__depts li{writing-mode:horizontal-tb}
+  .ap26__c-top{grid-template-columns:1fr}
+  .ap26__pnote{text-align:left}
+}
+
+/* スマホ */
+@media (max-width:767px){
+  .ap26__sp{display:inline}
+  .ap26__pc{display:none}
+  .ap26__pc-inline{display:none}
+  .ap26__blk{width:calc(100% - 48px);padding:52px 0}
+  .ap26__label{justify-content:center;font-size:13px}
+  .ap26__h{margin-top:12px;font-size:26px;text-align:center}
+  .ap26__sub{margin-top:10px;font-size:15px;line-height:1.65;text-align:center}
+  .ap26__body{margin-top:8px;font-size:15px;line-height:1.8;text-align:center}
+  .ap26 .ap26__swallow{width:26px;order:-1;margin:0 4px 0 0}
+
+  .ap26__a{display:flex;flex-direction:column;padding-top:40px}
+  .ap26__a-photo{order:1}
+  .ap26__a-body{order:2}
+  .ap26__facts{order:3}
+  .ap26__a-text{text-align:center}
+  .ap26__a-h{font-size:28px;margin-top:16px;line-height:1.5;white-space:normal}
+  .ap26__a-sub{font-size:16px;margin-top:14px;line-height:1.7}
+  .ap26__rule{display:none}
+  .ap26 .ap26__a-photo{margin:24px -24px 0;min-height:0}
+  .ap26__a-photo img{aspect-ratio:16/10;height:auto}
+  .ap26__a-body{margin-top:20px;text-align:left;font-family:var(--ap-min);font-size:15px;line-height:1.75;letter-spacing:.02em;color:var(--ap-ink)}
+  .ap26__a-text{display:contents}
+  .ap26__facts{display:block;margin-top:14px;padding:0 6px}
+  .ap26__facts div{justify-content:space-between;padding:8px 4px;border-bottom:1px solid var(--ap-line);line-height:1.3}
+  .ap26__facts div+div{border-left:0}
+  .ap26__facts dt{font-size:16px;color:var(--ap-ink)}
+  .ap26__facts dd{font-size:17px;line-height:1.3}
+  .ap26__facts b{font-size:21px;margin:0 .04em}
+
+  .ap26__flow{margin-top:20px;display:flex;flex-direction:column;align-items:center}
+  .ap26__flow ol{grid-template-columns:1fr;width:auto;padding-left:20px}
+  .ap26__flow ol::before{left:4px;right:auto;top:12px;bottom:12px;width:1px;height:auto}
+  .ap26__flow li{flex-direction:row;gap:16px;font-size:15px;padding:2px 0;min-width:8em}
+  .ap26__flow li::after{top:50%;left:-20px;margin:-3px 0 0 0;width:7px;height:7px}
+  .ap26__kan{font-size:18px}
+  .ap26__flow-note{margin:16px 0 0;background:none;font-size:15px}
+  .ap26__flow-note::before{display:none}
+  .ap26__b-photos{grid-template-columns:1fr;margin:24px -24px 0;gap:20px}
+  .ap26__b-photos figure img{height:auto;aspect-ratio:7/3}
+  .ap26__b-photos figcaption{text-align:center;font-family:var(--ap-min);font-size:14px;margin-top:8px}
+  .ap26__depts{margin:0 24px}
+  .ap26__depts ul{flex-direction:row;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px;letter-spacing:.06em;height:auto}
+  .ap26__depts li{writing-mode:horizontal-tb}
+  .ap26__depts p{font-size:15px;padding-bottom:10px}
+
+  .ap26__prices{grid-template-columns:1fr 1fr;margin-top:22px}
+  .ap26__price{padding:0 10px;min-width:0}
+  .ap26__price:first-child{padding-left:0}
+  .ap26__price p:first-child{gap:4px;justify-content:center;align-items:baseline}
+  .ap26__pname{font-size:28px}
+  .ap26__tsubo{font-size:17px;padding:0;border:0}
+  .ap26__yen{justify-content:center;white-space:nowrap;margin-top:2px}
+  .ap26__yen b{font-size:clamp(34px,10.4vw,44px)}
+  .ap26__yen span{font-size:13px;padding-bottom:3px}
+  .ap26__pnote{margin-top:10px;text-align:center;font-size:15px;line-height:1.6}
+  .ap26__reasons{grid-template-columns:1fr;margin-top:18px;padding:0 4px}
+  .ap26__reasons li{flex-direction:row;gap:14px;padding:6px 4px;font-size:16px;line-height:1.5;text-align:left;border-bottom:1px solid var(--ap-line)!important}
+  .ap26__reasons li::before{display:none}
+  .ap26__reasons span{font-size:16px;min-width:1.4em}
+  .ap26__c-foot{margin-top:18px;font-size:15px;line-height:1.8;text-align:center}
+
+  .ap26__d,.ap26__e{display:block}
+  .ap26__d-main{text-align:center}
+  .ap26__d-main .ap26__body{text-align:left}
+  .ap26__d-photo{margin:16px 0 0}
+  .ap26__d-photo img{aspect-ratio:3/2}
+  .ap26__voices{margin-top:18px}
+  .ap26__voices figure{padding:10px 0}
+  .ap26__voices blockquote{font-size:15px;line-height:1.65}
+  .ap26__voices figcaption{margin-top:2px;font-size:15px}
+  .ap26__vcap{font-size:15px;padding-top:0}
+
+  .ap26__e{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:0}
+  .ap26 .ap26__e-photo{order:2;margin:16px -24px 0}
+  .ap26__e-photo img{aspect-ratio:16/10}
+  .ap26__e-text{display:contents}
+  .ap26__e-text>*{order:1}
+  .ap26__spec,.ap26__e-note,.ap26__e-voice{order:3}
+  .ap26__spec{margin-top:16px}
+  .ap26__spec{width:100%}
+  .ap26__spec div{grid-template-columns:auto 1fr;gap:12px;padding:5px 4px}
+  .ap26__spec dt{font-size:14px;padding-left:2px}
+  .ap26__spec dd{font-size:15px;text-align:right}
+  .ap26__e-note{text-align:center;font-size:15px}
+  .ap26__e-voice{margin-top:18px;padding-top:14px}
+  .ap26__e-voice blockquote{font-size:15px;line-height:1.75}
+
+  .ld26__inner{width:calc(100% - 40px);padding:48px 0 52px}
+  .ld26__top{display:block;text-align:center}
+  .ld26__h{font-size:25px;margin-top:8px}
+  .ld26__sub{font-size:15px;margin-top:12px;line-height:1.7}
+  .ld26__body{margin-top:10px;font-size:15px;line-height:1.8;text-align:left}
+  .ld26__nums{justify-content:center;margin-top:16px}
+  .ld26__nums div{padding:0 12px;gap:.25em}
+  .ld26__nums dt,.ld26__nums dd{font-size:13px}
+  .ld26__nums b{font-size:32px}
+  .ld26__voice{margin-top:14px;text-align:left;font-size:15px;line-height:1.75}
+  .ld26__lots{grid-template-columns:1fr;gap:0;margin-top:20px}
+  .ld26__lots li+li{border-top:1px solid var(--ap-line);padding-top:12px;margin-top:12px}
+  .ld26__lots li:nth-child(n+2) a{display:grid;grid-template-columns:40% minmax(0,1fr);column-gap:14px;align-items:center}
+  .ld26__lots li:nth-child(n+2) img{grid-row:1/3}
+  .ld26__lots li:nth-child(n+2) h3{margin-top:0;font-size:17px;align-self:end}
+  .ld26__lots li:nth-child(n+2) .ld26__total{align-self:start;font-size:15px}
+  .ld26__lots li:nth-child(n+2) .ld26__total small{display:block;font-size:15px;margin-left:0}
+  .ld26__lots li:nth-child(n+2) .ld26__total b{font-size:21px}
+  .ld26__lots li:nth-child(n+2) .ld26__calc,.ld26__lots li:nth-child(n+2) .ld26__access{display:none}
+  .ld26__calc{font-size:15px;margin-top:4px}
+  .ld26__total{font-size:15px}
+  .ld26__total b{font-size:24px}
+  .ld26__access{font-size:15px;margin-top:2px}
+  .ld26__lots h3{margin-top:10px;font-size:20px}
+  .ld26__foot{flex-direction:column-reverse;align-items:stretch;gap:14px;margin-top:18px}
+  .ld26__btn{width:100%;min-height:48px;font-size:15px}
+}
