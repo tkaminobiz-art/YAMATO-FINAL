@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "yamato-land-payment-preview",
-  "capturedAt": "2026-09-12",
+  "capturedAt": "2026-12-04",
   "url": "https://yamato-land-payment-preview.vercel.app",
   "files": [
     {
@@ -17,12 +17,12 @@
     {
       "source": "assets/land-payment-study/catalog.mjs",
       "package": "public/assets/land-payment-study/catalog.mjs",
-      "sha256": "bfcc2e293afbb456ad56a0e6e9e4c8d6372e7d08b40cd4ba53505e5800829b0d"
+      "sha256": "84318295b1c6bbdecf84259c4e67d85bd08aae077391b98618cff1f26e397659"
     },
     {
       "source": "assets/land-payment-study/data.mjs",
       "package": "public/assets/land-payment-study/data.mjs",
-      "sha256": "94717e894df177f708a69d7dc361713576768229f80ec07cd42587a66f0f649a"
+      "sha256": "019ad67c6fbe7d1cf37b1136186d21b1f19d3a7024de6b3299be816e403686fe"
     },
     {
       "source": "assets/land-payment-study/domain.mjs",
@@ -75,11 +75,6 @@
       "sha256": "f5958576acbd03148602aac8db2f0802871e0800d07d489c4a6766259b9ebcbf"
     },
     {
-      "source": "assets/land-payment-study/line-qr/s20406484.svg",
-      "package": "public/assets/land-payment-study/line-qr/s20406484.svg",
-      "sha256": "712e4c38fbf8566d8d309d0209b5d364f42796ed374522ca9e0294b65774cf61"
-    },
-    {
       "source": "assets/land-payment-study/line-qr/s20499832.svg",
       "package": "public/assets/land-payment-study/line-qr/s20499832.svg",
       "sha256": "5946900bed474c19dbbf8dadd8f58b762d33498592a2c99ae3fe1946e51892e3"
@@ -120,11 +115,6 @@
       "sha256": "8c95bb1912f0c66432a66d302e858ea409f5ba89a5210abab305b5bc34108ca1"
     },
     {
-      "source": "assets/land-payment-study/line-qr/s21270706.svg",
-      "package": "public/assets/land-payment-study/line-qr/s21270706.svg",
-      "sha256": "21ce02cfb59f6ec68dea0a06de37dbe1e0c518bfda0646232daff63eb21997e0"
-    },
-    {
       "source": "assets/land-payment-study/line-qr/s21320158.svg",
       "package": "public/assets/land-payment-study/line-qr/s21320158.svg",
       "sha256": "632400db36da11582a18716dcea6bd741d88f473e2e2e22e2989feb2e90c7836"
@@ -145,11 +135,6 @@
       "sha256": "843bc175a688dd7a5fd6658b3cf8556a7db4a867eef4cea309090f77e41ec859"
     },
     {
-      "source": "assets/land-payment-study/line-qr/s21622737.svg",
-      "package": "public/assets/land-payment-study/line-qr/s21622737.svg",
-      "sha256": "ebb72d9248b8776d62fde48c123c86954e24a952837fee8f6ceb207957d914d3"
-    },
-    {
       "source": "assets/land-payment-study/line-qr/s70847516.svg",
       "package": "public/assets/land-payment-study/line-qr/s70847516.svg",
       "sha256": "e0b0e55e3c54996c6a5ea60db431a0723303d7c13e5b3d9c7d65b3ac536d42e3"
@@ -163,11 +148,6 @@
       "source": "assets/land-payment-study/line-qr/s72388512.svg",
       "package": "public/assets/land-payment-study/line-qr/s72388512.svg",
       "sha256": "eb0c8cd7dbbd95209f4fbb30657bf79f9f567d5ad5f185773f34f6765e041553"
-    },
-    {
-      "source": "assets/land-payment-study/line-qr/s73843407.svg",
-      "package": "public/assets/land-payment-study/line-qr/s73843407.svg",
-      "sha256": "445ed19f8ffc9a3c4013f010f001156fe32dda2657e54a52212895ad95afd3e7"
     },
     {
       "source": "assets/land-payment-study/line-qr/s74168777.svg",
@@ -185,29 +165,14 @@
       "sha256": "9864541e0bfe87749afacb58bc25be70fe5733766231dd58cac90b0f41904904"
     },
     {
-      "source": "assets/land-payment-study/line-qr/s76905419.svg",
-      "package": "public/assets/land-payment-study/line-qr/s76905419.svg",
-      "sha256": "4c87013aab9b73bca2fb6f7e9c5a97f36a674b5dcffc5483fc47c7a9eb02bac9"
-    },
-    {
       "source": "assets/land-payment-study/line-qr/s76905588.svg",
       "package": "public/assets/land-payment-study/line-qr/s76905588.svg",
       "sha256": "1d7f9c0fb726d73c4bd791d319481aaf22026204471d3675c5aef5e84733127c"
     },
     {
-      "source": "assets/land-payment-study/line-qr/s77151281.svg",
-      "package": "public/assets/land-payment-study/line-qr/s77151281.svg",
-      "sha256": "4a8cb8f2bfccfb9c4008d87d06d43c8cf51786237de3defada1ba2232d515b52"
-    },
-    {
       "source": "assets/land-payment-study/line-qr/s77151550.svg",
       "package": "public/assets/land-payment-study/line-qr/s77151550.svg",
       "sha256": "dd3b9b68178b608b6955e0cfa3a7d292fdba95b628b43edebb818212a4a12b52"
-    },
-    {
-      "source": "assets/land-payment-study/line-qr/s77268401.svg",
-      "package": "public/assets/land-payment-study/line-qr/s77268401.svg",
-      "sha256": "c74ea7952461579797c1c091d546a31f6e80d2e0f695cdcd8340baff725b069a"
     },
     {
       "source": "assets/land-payment-study/line-qr/s77306427.svg",
@@ -228,11 +193,6 @@
       "source": "assets/land-payment-study/line-qr/s78577683.svg",
       "package": "public/assets/land-payment-study/line-qr/s78577683.svg",
       "sha256": "828cf4aeec603e20a823c70b93b5dc218689fa62d386ee3e4fa1f6c7b76de4b2"
-    },
-    {
-      "source": "assets/land-payment-study/line-qr/s78578283.svg",
-      "package": "public/assets/land-payment-study/line-qr/s78578283.svg",
-      "sha256": "8d9b98f21493f1689e17ecf4e47fd00f98827f0d57532b5d62a0421c8069cb42"
     },
     {
       "source": "assets/land-payment-study/line-qr/s78581436.svg",
@@ -297,7 +257,7 @@
     {
       "source": "assets/land-payment-study/suumo-properties.mjs",
       "package": "public/assets/land-payment-study/suumo-properties.mjs",
-      "sha256": "e52e937dd2cb399188b3cc1664cd34a871e29e4ba6ceef82699673d43f026ec5"
+      "sha256": "a69a2541503be80f76f4097d870a6913d7fa02d9b001a6141db2d4acc5f54af7"
     },
     {
       "source": "assets/land-payment-study/ui.mjs",
@@ -348,15 +308,65 @@
       "source": "land-payment-study.html",
       "package": "public/land-payment-study.html",
       "sha256": "c42ac795105376caadac2130bdb8abb18257d72bb8f4a53dc33c5b698638fcdf"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s21867917.svg",
+      "package": "public/assets/land-payment-study/line-qr/s21867917.svg",
+      "sha256": "b370f96d371559bedf409deed18d09cc9e3243589a0e7a97fd80ae5f8114a05e"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s21956889.svg",
+      "package": "public/assets/land-payment-study/line-qr/s21956889.svg",
+      "sha256": "032a7e58f63c07936008c5c49a65e869e25a4ba4e1a2ce7e391b01dcf3079cd9"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s22069236.svg",
+      "package": "public/assets/land-payment-study/line-qr/s22069236.svg",
+      "sha256": "f5d75cd8354bf4f9389738ddd91d494c7101a5b446e1a8082a99402dddc1e164"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s22087910.svg",
+      "package": "public/assets/land-payment-study/line-qr/s22087910.svg",
+      "sha256": "fc8cf71efab05382b796c9ce5177ef46bcc4318a3bf593632f834018f03c6322"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s22268395.svg",
+      "package": "public/assets/land-payment-study/line-qr/s22268395.svg",
+      "sha256": "d16dfce2661a90a467837f50787248fc2ee38b8ea9396f5d1bfcbb39ecb5b5c4"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s22306066.svg",
+      "package": "public/assets/land-payment-study/line-qr/s22306066.svg",
+      "sha256": "f4717ca8258c6558db337a24f5d1d40369938b4930a1ac8ad61853aaa54761a1"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s22324749.svg",
+      "package": "public/assets/land-payment-study/line-qr/s22324749.svg",
+      "sha256": "7f7c1c378691b6769d29d3be4f7825be8b6b3f4523f384d81a5024a93ffc2a51"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s22324966.svg",
+      "package": "public/assets/land-payment-study/line-qr/s22324966.svg",
+      "sha256": "4d0c31f5c117c3f144e1c3435256a68df6e66634ac5936b510d189112a072af0"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s72541041.svg",
+      "package": "public/assets/land-payment-study/line-qr/s72541041.svg",
+      "sha256": "30619f9e0283df17f9d8d90093e0671f0fee07af357c6f6301d174a0a017208d"
+    },
+    {
+      "source": "assets/land-payment-study/line-qr/s78125859.svg",
+      "package": "public/assets/land-payment-study/line-qr/s78125859.svg",
+      "sha256": "37e91be37d96b6c2581f24526152bca93a385cc90dc9edcf259ce025310b61e8"
     }
   ],
   "deployment": null,
-  "revision": "suumo-20260908-v1",
+  "revision": "suumo-20261204-v1",
   "releaseStatus": "prepared",
-  "releaseRecord": "../../qa/map-suumo-refresh-20260908/RELEASE.md",
+  "releaseRecord": null,
   "sourceCommit": null,
   "productionVerifiedAt": null,
-  "parentSnapshot": "land-payment-20260908-suumo",
-  "catalogRevision": "suumo-20260911-review-v1",
-  "basedOnSnapshot": "20260911-review"
+  "parentSnapshot": "land-payment-20260912-line",
+  "catalogRevision": "suumo-20261204-v1",
+  "basedOnSnapshot": "20260912-line"
 }

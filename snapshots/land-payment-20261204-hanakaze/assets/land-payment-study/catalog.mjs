@@ -3,7 +3,7 @@ import {selectProperties, getEstimate} from './domain.mjs';
 export {houses, financialProducts, rateValidity};
 import {financeRevision,normalizeFinance} from './finance.mjs';
 export {financeRevision};
-export const catalogRevision='suumo-20260911-review-v1';
+export const catalogRevision='suumo-20261204-v1';
 export const properties=sourceProperties.map(p=>Object.freeze({...p,publicId:p.id,plotId:null,availability:'unverified',revision:catalogRevision}));
 const byId=new Map(properties.map(p=>[p.id,p]));
 export const property=id=>byId.get(id);

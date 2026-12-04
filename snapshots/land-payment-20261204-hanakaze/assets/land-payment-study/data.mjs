@@ -1,4 +1,4 @@
-export const checkedAt = '2026-09-08';
+export const checkedAt = '2026-12-04';
 import {properties as sourceProperties} from './suumo-properties.mjs';
 // Preserve source records; withhold contradictory facilities from every runtime consumer.
 export const properties=sourceProperties.map(p=>p.id==='s20080819'?Object.freeze({
