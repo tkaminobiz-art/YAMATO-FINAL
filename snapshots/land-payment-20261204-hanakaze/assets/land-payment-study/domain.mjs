@@ -21,7 +21,7 @@ export function getEstimate(input,productId,today=new Date().toLocaleDateString(
  if(principalYen<product.minYen||principalYen>product.maxYen||principalYen%product.stepYen!==0)throw Error(`この商品の借入額は${product.minYen/10000}〜${product.maxYen/10000}万円、${product.stepYen/10000}万円単位です。`);
  const settings=normalizeFinance(financeSettings),reduction=product.id==='nanto'?{reductions:[],points:0,unknowns:[]}:flatReduction(settings);
  const ltv=principalYen/totalYen;
- const baseRate=years<=20?(principalYen*10<=totalYen*9?3.14:3.25):(principalYen*10<=totalYen*9?3.46:3.57);
+ const baseRate=years<=20?(principalYen*10<=totalYen*9?3.53:3.64):(principalYen*10<=totalYen*9?3.85:3.96);
  const rate=product.id==='nanto'?Number((product.rate+settings.nantoIncrease).toFixed(3)):Number((baseRate+(product.id==='flat-b'?.2:0)).toFixed(3));
  const calculation=calculatePeriods(principalYen,years*12,rate,reduction.reductions);
  const feeYen=product.fixedFee??Math.max(product.minFee,Math.ceil(principalYen*Math.round(product.feeRate*10000)/10000));

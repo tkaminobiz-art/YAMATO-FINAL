@@ -1,5 +1,5 @@
 // Public reference rules. These inputs describe scenarios, never credit approval.
-export const financeRevision='2026-09-07-accuracy-1';
+export const financeRevision='2026-12-04-rates';
 export const financeSources={reductions:'https://www.flat35.com/simulation/simu_10.html',family:'https://www.flat35.com/loan/lineup/flat35kosodate-plus/',location:'https://www.flat35.com/loan/lineup/flat35s/ricchi_youken.html'};
 export const financeDefaults=()=>({flatMode:'standard',family:'unknown',performance:'unknown',maintenance:'unknown',region:'unknown',site:'unknown',nantoIncrease:0,otherCashMan:''});
 export const choices={

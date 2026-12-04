@@ -30,7 +30,7 @@ export function inquiryText(body){
    `土地の予算：${e.input.landMan}万円`, `建物プラン：${house?.name}（税込${e.input.buildingMan}万円）`,
    `頭金（土地・建物分）：${e.input.cashMan}万円`, `返済期間：${e.input.years}年`,
    `住宅ローン：${loan?.bank} ${loan?.name}`, `当初の返済額（目安）：${yen(e.paymentYen)}／月`,
-   e.assumption, '掲載金利：2026年9月（2026年9月7日確認）',
+   e.assumption, '掲載金利：2026年12月（2026年12月4日確認）',
    ...e.periods.map(p=>`${periodLabel(p)}：年${p.rate}%、${yen(p.paymentYen)}／月`),
    `最終回の返済額：${yen(e.lastPaymentYen)}`,
    ...(e.financeId==='nanto'?['','変動金利は、設定した金利が完済まで続くものとして計算しています。']:['','【フラット35の金利引下げ設定】',

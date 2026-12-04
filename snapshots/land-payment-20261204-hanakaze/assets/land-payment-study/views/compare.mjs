@@ -23,5 +23,5 @@ export function compareView(store){
  ${row('周辺のスーパー',items.map(p=>facility(p,'スーパー')))}
  ${row('周辺のコンビニ',items.map(p=>facility(p,'コンビニ')))}
  ${row('確認が必要なこと',items.map(p=>`<p class="note">${esc(sourceNote(p.issue))}</p>`))}
- <p class="note comparison-notes">価格と面積に幅がある物件は、両方の条件を満たす区画があるか担当者にご確認ください。建築できるプラン・通学区域・施設までの経路も確認が必要です。金利引下げの利用は保証されません。金利は2026年9月の情報です（9月7日確認）。未入力の諸費用は小計に含みません。</p><div class="form-actions"><button class="primary" data-inquiry-compare>この${items.length}件の相談内容を確認する ${icon('arrow')}</button><a href="#/saved" data-page="saved" class="secondary">比較する土地を変更</a></div></div>`;
+ <p class="note comparison-notes">価格と面積に幅がある物件は、両方の条件を満たす区画があるか担当者にご確認ください。建築できるプラン・通学区域・施設までの経路も確認が必要です。金利引下げの利用は保証されません。金利は2026年12月の情報です（12月4日確認）。未入力の諸費用は小計に含みません。</p><div class="form-actions"><button class="primary" data-inquiry-compare>この${items.length}件の相談内容を確認する ${icon('arrow')}</button><a href="#/saved" data-page="saved" class="secondary">比較する土地を変更</a></div></div>`;
 }
