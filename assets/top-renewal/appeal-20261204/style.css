@@ -115,6 +115,8 @@
 .ap26d__voice em{position:relative;font-style:normal;background:linear-gradient(transparent 72%,rgba(201,169,110,.55) 72%,rgba(201,169,110,.55) 92%,transparent 92%) no-repeat 0 0/100% 100%}
 .ap26d__voice figcaption{margin-top:clamp(28px,2.6vw,40px);font-family:var(--ap-min);font-size:16px;letter-spacing:.16em;color:#D9C08F}
 .ap26d__voice figcaption span{margin-left:2em}
+.ap26d__voice figcaption a{margin-left:2em;color:#D9C08F;text-decoration:none;border-bottom:1px solid currentColor}
+.ap26d__voice figcaption a span{margin:0}
 .ap26d__grid{width:var(--ap-w);margin:clamp(64px,6vw,96px) auto 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,3vw,56px);align-items:start}
 .ap26d__head .ap26__label{white-space:nowrap;gap:16px}
 .ap26d__head{padding-right:clamp(20px,2.4vw,40px);border-right:1px solid var(--ap-line);align-self:stretch}
@@ -238,7 +240,8 @@
 .km26__people li{display:flex;align-items:center;gap:14px}
 .km26__people img{width:clamp(84px,7.4vw,112px);flex:none;aspect-ratio:1;object-fit:cover;border-radius:10px}
 .km26__people li p{font-family:var(--ap-min);font-size:16px;letter-spacing:.1em;line-height:1.5;white-space:nowrap}
-.km26__people small{display:block;margin-top:4px;font-family:var(--ap-goth);font-size:13px;letter-spacing:.04em;color:var(--ap-sub)}
+.km26__nw{font-style:normal;white-space:nowrap}
+.km26__people small{white-space:normal;word-break:keep-all;display:block;margin-top:4px;font-family:var(--ap-goth);font-size:13px;letter-spacing:.04em;color:var(--ap-sub)}
 .km26__after{margin-top:40px}
 .km26__after p{margin-top:14px;font-size:15px;line-height:2;letter-spacing:.06em}
 
@@ -354,6 +357,8 @@
   .ap26d__ln{white-space:normal}
   .ap26d__voice figcaption{font-size:14px}
   .ap26d__voice figcaption span{display:block;margin:4px 0 0}
+  .ap26d__voice figcaption a{display:inline-block;margin:10px 0 0}
+  .ap26d__voice figcaption a span{display:inline;margin:0}
   .ap26d__grid{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:40px}
   .ap26d__text{padding-top:0}
   .ap26d__h{font-size:clamp(24px,6.8vw,29px)}
