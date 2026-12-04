@@ -315,7 +315,7 @@
   .ap26e__kitchen figcaption{margin:10px 0 0;font-size:13px}
   .ap26e__next{flex-direction:column;align-items:flex-start;gap:8px;font-size:15px}
   .ap26__b-note{text-align:left;font-size:15px}
-  .ap26e__h{font-size:calc((100vw - 48px) / 24.2);letter-spacing:0}
+  .ap26e__h{font-family:var(--ap-goth);font-weight:600;font-size:calc((100vw - 48px) / 23.1);letter-spacing:0;font-feature-settings:"palt";line-height:1.5;padding-bottom:8px;border-bottom:3px solid #BD1B21}
   .ap26e__side{display:contents}
   .ap26e__side>.ap26__label,.ap26e__side>.ap26e__h{order:1;width:calc(100% - 48px);margin-left:auto;margin-right:auto}
   .ap26e__side>.ap26__label{margin-top:64px}
