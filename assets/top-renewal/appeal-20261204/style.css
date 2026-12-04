@@ -104,9 +104,9 @@
 
 /* 04 明快なお見積もり（D3：左は生成り、右は緑の和紙） */
 .ap26d{background:var(--ap-paper);padding:0 0 clamp(88px,8vw,128px);overflow:hidden;--ap-deep:#33483A}
-.ap26d__voice{position:relative;background:var(--ap-deep);color:var(--ap-cream);padding:clamp(110px,9vw,150px) calc((100% - var(--ap-w))/2) clamp(90px,8vw,120px) calc((100% - var(--ap-w))/2 + clamp(56px,7vw,120px))}
+.ap26d__voice{position:relative;container-type:inline-size;background:var(--ap-deep);color:var(--ap-cream);padding:clamp(110px,9vw,150px) calc((100% - var(--ap-w))/2) clamp(90px,8vw,120px) calc((100% - var(--ap-w))/2 + clamp(56px,7vw,120px))}
 .ap26d__qm{position:absolute;left:calc((100% - var(--ap-w))/2);top:clamp(96px,8vw,136px);font-family:var(--ap-min);font-size:clamp(90px,9vw,150px);line-height:1;color:var(--ap-gold-l)}
-.ap26d__voice blockquote{font-family:var(--ap-goth);font-weight:500;font-size:clamp(40px,5vw,78px);line-height:1.42;letter-spacing:.06em;color:var(--ap-cream);font-feature-settings:"palt"}
+.ap26d__voice blockquote{font-family:var(--ap-goth);font-weight:500;font-size:min(clamp(40px,5vw,78px),calc(100cqi / 16.4));line-height:1.42;letter-spacing:.06em;color:var(--ap-cream);font-feature-settings:"palt"}
 .ap26d__ln{display:block;overflow:hidden;padding:.04em 0;white-space:nowrap}
 .ap26d__ln>span{display:inline-block}
 .ap26d__voice em{position:relative;font-style:normal;background:linear-gradient(transparent 72%,rgba(201,169,110,.55) 72%,rgba(201,169,110,.55) 92%,transparent 92%) no-repeat 0 0/100% 100%}
@@ -131,7 +131,7 @@
  .ap26-motion .ap26d__ln+.ap26d__ln>span{transition-delay:.16s}
  .ap26-motion .ap26d__voice em{background-size:0% 100%;transition:background-size 1s cubic-bezier(.6,0,.2,1) .95s}
  .ap26-motion .ap26d__qm,.ap26-motion .ap26d__voice figcaption{opacity:0;transform:translateY(14px);transition:opacity .9s ease .5s,transform .9s ease .5s}
- .ap26-motion  .ap26-motion .ap26d__grid>*{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+ .ap26-motion .ap26d__grid>*{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
  .ap26-motion .ap26d__grid>*:nth-child(2){transition-delay:.12s}
  .ap26-motion .ap26d__grid>*:nth-child(3){transition-delay:.24s}
  .ap26-motion .ap26d__grid>*:nth-child(4){transition-delay:.36s}
@@ -176,12 +176,12 @@
 .ld26__h{margin-top:26px;font-family:var(--ap-min);font-size:clamp(30px,2.9vw,44px);line-height:1.6;letter-spacing:.1em}
 .ld26__body{margin-top:26px;font-size:15px;line-height:2.1;letter-spacing:.06em;opacity:.92}
 .ld26__map{margin:36px auto 0;width:min(100%,460px)}
-.ld26__map-svg{display:block;width:100%;height:auto;overflow:visible}
+.ld26__map-svg{display:block;width:100%;height:auto;overflow:hidden}
 .ld26__map-areas .off{fill:none;stroke:rgba(201,169,110,.28);stroke-width:.6}
 .ld26__map-areas .on{fill:rgba(201,169,110,.07);stroke:var(--ap-gold-l);stroke-width:.9}
 .ld26__map-pins circle{fill:var(--ap-gold-l)}
 .ld26__map-pins text{fill:#E6D2A8;font-family:var(--ap-min);font-size:13px;letter-spacing:.08em;paint-order:stroke;stroke:var(--ap-night);stroke-width:3px}
-.ld26__map figcaption{margin-top:10px;font-size:12px;letter-spacing:.04em;opacity:.7;text-align:right}
+.ld26__map figcaption{margin-top:10px;font-size:13px;letter-spacing:.04em;opacity:.7;text-align:right}
 .ld26__nums{display:grid;grid-template-columns:1fr 1fr;font-family:var(--ap-min)}
 .ld26__nums div{padding:0 0 0 clamp(20px,3vw,48px)}
 .ld26__nums div+div{border-left:1px solid rgba(201,169,110,.5)}
@@ -289,7 +289,7 @@
   .ap26__toc span{font-size:24px;min-width:1.4em}
   .ap26__b{padding:64px 0 72px;border-top:0}
   .ap26__flow{margin-top:40px}
-  .ap26__flow li{font-size:12px;letter-spacing:0;padding-top:28px;gap:6px;text-align:center}
+  .ap26__flow li{font-size:13px;letter-spacing:0;padding-top:28px;gap:6px;text-align:center}
   .ap26__kan{font-size:19px}
   .ap26__flow-note span{font-size:13px;letter-spacing:.1em;padding:0 .8em}
   .ap26__b-photos{grid-template-columns:1fr;gap:0;margin-top:48px}
@@ -373,3 +373,5 @@
   .km26__people ul{column-gap:12px}
   .km26__people li p{font-size:15px;letter-spacing:.06em}
 }
+
+.ap26__nw{white-space:nowrap}
