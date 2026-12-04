@@ -6,8 +6,17 @@
   "functions": {
     "api/instagram.js": {
       "maxDuration": 30
+    },
+    "api/instagram-refresh.js": {
+      "maxDuration": 30
     }
   },
+  "crons": [
+    {
+      "path": "/api/instagram-refresh",
+      "schedule": "17 18 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/v1top/assets/:path*",

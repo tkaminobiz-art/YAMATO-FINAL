@@ -15,7 +15,7 @@ const redirectedHtml = new Set((routing.redirects || [])
   .map(source => source.slice(1)));
 // Preserve existing asset URLs until dynamic/external consumers have been audited.
 const compatibilityAssets = JSON.parse(readFileSync(resolve(root, 'scripts/compatibility-runtime-assets.json'), 'utf8'));
-const server = new Set(['api/instagram.js', 'lib/instagram.cjs']);
+const server = new Set(['api/instagram.js', 'lib/instagram.cjs', 'api/instagram-refresh.js', 'lib/instagram-token.cjs']);
 const files = new Set(), queue = [], missing = new Set();
 const contentExtensions = /\.(?:html|css|js|mjs|cjs|json|svg)$/i;
 function add(value, base = root) {
