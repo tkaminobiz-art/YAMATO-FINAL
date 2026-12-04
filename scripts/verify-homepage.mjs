@@ -35,12 +35,15 @@ export function verifyHomepage(html){
     assert(existsSync(asset),`Approved section dependency is missing: ${asset}`);
   }
   assert(!html.includes('assets/top-renewal/770-editorial.js'),'Retired 770 counter script must not be loaded');
-  for(const k of ['a','b','c','d','e'])assert.equal((built.match(new RegExp(`class="ap26__blk ap26__${k}"`,'g'))||[]).length,1,`Company appeal block ${k} must appear once`);
+  for(const id of ['ap-b','ap-c','ap-d','ap-e','koumu'])assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1,`Company appeal block #${id} must appear once`);
+  assert(built.includes('class="ap26__a"'),'Company appeal opening block must appear');
+  assert(html.indexOf('id="ap-e"')<html.indexOf('id="land"')&&html.indexOf('id="land"')<html.indexOf('id="koumu"'),'Koumu section must follow the own land section');
+  assert(html.indexOf('id="koumu"')<html.indexOf('id="voice"'),'Koumu section must precede the voice section');
   assert.equal((built.match(/<li><a href="lots-preview\.html\?view=list">/g)||[]).length,3,'Own land section must show three lots linking to the land list');
   assert(built.includes('<b>2,680</b>')&&built.includes('<b>2,380</b>'),'Company appeal must show the 花 and 風 prices');
-  assert(!/class="ap26__pname">京</.test(built),'Discontinued 京 must not be listed');
+  assert(!/class="ap26c__pname">京</.test(built),'Discontinued 京 must not be listed');
   assert(/<strong\b[^>]*>770<\/strong>/.test(built),'BUILT BY YAMATO must retain the approved 770 figure');
-  for(const label of ['自社一貫体制','この価格で<br class="ap26__sp">建てられる理由','明快なお見積もり','充実の標準装備','こだわりの自社分譲地'])assert(built.includes(label),`Company appeal is missing: ${label}`);
+  for(const label of ['自社一貫体制','この価格で建てられる理由','明快なお見積もり','充実の標準装備','こだわりの自社分譲地'])assert(built.includes(label),`Company appeal is missing: ${label}`);
   assert(!built.includes('class="gf-evidence"')&&!built.includes('id="builtTitle"'),'Keep the owner-removed explanation and quotation band absent');
   for(const src of [...built.matchAll(/\bsrc="([^"]+)"/g)].map(m=>m[1]))assert(existsSync(src),`BUILT BY YAMATO image is missing: ${src}`);
 
@@ -112,7 +115,7 @@ assert(readFileSync('kodawari.html','utf8').includes('assets/kodawari/editorial.
 if(process.argv.includes('--self-test')){
   assert.throws(()=>verifyHomepage(html.replace(readSection(html,builtOpening),'')));
   assert.throws(()=>verifyHomepage(html.replace('>770</strong>','>600</strong>')));
-  assert.throws(()=>verifyHomepage(html.replace('class="ap26__blk ap26__c"','class="removed-item"')));
+  assert.throws(()=>verifyHomepage(html.replace('id="ap-c"','id="removed-item"')));
   assert.throws(()=>verifyHomepage(html.replace('assets/top-renewal/generated-fv-20260909/style.css','missing.css')));
   assert.throws(()=>verifyHomepage(html.replace('wg-section wg-white vb26','voices section')));
   assert.throws(()=>verifyHomepage(html.replace('voice.html#v33','voice.html#missing')));
