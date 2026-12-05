@@ -64,6 +64,7 @@ a{color:inherit}
 .st-label{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--st-red);font-size:14px;font-weight:700;letter-spacing:.14em}
 .st-label::before{content:"";width:28px;height:2px;background:currentColor}
 .st-pc-hide{display:none}
+.st-ph{display:inline-block}
 .st-wish{background:#fff;color:var(--st-ink)}
 .st-wish__stage{position:relative;min-height:min(62.5vw,900px);overflow:hidden}
 .st-wish__photo{position:absolute;inset:0}
@@ -78,19 +79,20 @@ a{color:inherit}
 .st-wish__voices{margin:0;padding:0;list-style:none;display:grid;gap:18px}
 .st-wish__voices li{position:relative;padding:4px 0 4px 26px;border-left:3px solid var(--st-red);font-family:var(--st-mincho);font-size:clamp(16px,1.35vw,20px);font-weight:400;line-height:1.75;color:#333}
 .st-wish__text p{margin:0;font-size:clamp(15px,1.15vw,17px);line-height:2;color:#222}
-.st-wish__text .st-wish__lead{margin-bottom:14px;font-family:var(--st-mincho);font-size:clamp(22px,2vw,30px);font-weight:400;line-height:1.5;color:var(--st-ink)}
+.st-wish__text .st-wish__lead{margin-bottom:.4em}
 @media (max-width:767px){
   .st-pc-hide{display:inline}
-  .st-wish__stage{min-height:auto;display:flex;flex-direction:column}
-  .st-wish__photo{position:relative;order:2;height:72vw}
-  .st-wish__photo img{object-position:60% 60%}
-  .st-wish__photo::after{display:none}
-  .st-wish__head{order:1;padding:48px 20px 28px}
-  .st-wish__pre{font-size:21px}
-  .st-wish__main{font-size:clamp(30px,8.6vw,36px)}
-  .st-wish__body{grid-template-columns:1fr;gap:28px;padding:32px 20px 56px}
-  .st-wish__voices li{font-size:16px;padding-left:18px}
-  .st-wish__text .st-wish__lead{font-size:21px}
+  /* SP: PCと同じく写真を舞台にし、明るい天井側に見出しを重ねる */
+  .st-wish__stage{min-height:0;height:min(128vw,620px)}
+  .st-wish__photo img{object-position:74% 30%}
+  .st-wish__photo::after{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 26%,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 54%)}
+  .st-wish__head{padding:40px 20px 0}
+  .st-wish__head .st-label{margin-bottom:10px}
+  .st-wish__pre{font-size:clamp(18px,5vw,21px);margin-bottom:.3em}
+  .st-wish__main{font-size:clamp(31px,8.6vw,36px);line-height:1.32}
+  .st-wish__body{grid-template-columns:1fr;gap:28px;padding:36px 20px 72px}
+  .st-wish__voices{gap:14px}
+  .st-wish__voices li{font-size:16px;line-height:1.7;padding:2px 0 2px 16px;border-left-width:2px}
 }
 
 .st-todo{padding:64px 24px;text-align:center;color:#666;font-size:14px;background:#f2f2f2}
