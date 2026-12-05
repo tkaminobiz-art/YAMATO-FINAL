@@ -10,11 +10,12 @@
 */
 :root {
   /* 12/5 たかひろさん指示：書体と文字サイズを参考サイトに合わせる。
-     和文＝游ゴシック体の太字（スマホはヒラギノ角ゴ）、欧文・数字＝Futura系（参考サイトのJostに近い、OS標準の書体）。
-     Webフォントは読み込まない方針（12/3決定）を維持。 */
+     和文＝游ゴシック体の太字（スマホはヒラギノ角ゴ）、欧文・数字＝Jost（参考サイトと同じ）。
+     12/5 追記：無料のWebフォントは使ってよい（たかひろさん）。英字・数字＝Jost、ヘッダーのメニュー等＝Zen Kaku Gothic New（参考サイトと同じ）。 */
   --hb-gothic: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif;
   --hb-mincho: var(--hb-gothic);
-  --hb-latin: Futura, "Futura PT", "Jost", "Century Gothic", "Avenir Next", var(--hb-gothic);
+  --hb-latin: "Jost", Futura, "Century Gothic", var(--hb-gothic);
+  --hb-zen: "Zen Kaku Gothic New", var(--hb-gothic);
   --hb-lime: #bbd050;
   --hb-lime-deep: #8fa52a;
   --hb-ink: #17191a;
@@ -964,3 +965,7 @@ body { padding-left: var(--hb-rail); }
 @media (max-width: 767px) {
   .hb-fv__prices > div { flex: 1 1 0; min-width: 0; padding: 10px 8px; }
 }
+
+/* 参考サイトで Zen Kaku Gothic New を使っている箇所：ヘッダーのメニューとタブ、「new」の小さなラベル */
+.hb-nav, .hb-tab, .hb-voices__cat { font-family: var(--hb-zen); }
+.hb-voices__cat { font-weight: 900; }
