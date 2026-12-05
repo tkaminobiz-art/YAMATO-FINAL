@@ -26,7 +26,7 @@ html body :is(p, li, dd, td, blockquote, figcaption, small, span, label) { font-
 html body :is(p, li, dd, td, figcaption) { font-weight: 500; }
 html body :is(h1, h2, h3, h4) { font-family: var(--ty-latin) !important; }
 /* 英字ラベル・数字は Jost（和文はそのまま游ゴシック体に落ちる） */
-html body :is(.eyebrow, [class*="eyebrow"], [class*="__en"], [class*="-en"], [class*="num"], [class*="yen"], [class*="count"], [class*="__no"], [class*="price"] b, time, [class*="label"] > span:first-child, .ap26__num) { font-family: var(--ty-latin) !important; }
+html body :is(.eyebrow, [class*="eyebrow"], [class*="__en"], [class*="-en"], [class*="num"], [class*="yen"], [class*="count"], [class*="__no"]:not([class*="__note"]), [class*="price"] b, time, [class*="label"] > span:first-child, .ap26__num) { font-family: var(--ty-latin) !important; }
 
 /* ---------- 共通の大きさ（PC） ---------- */
 /* ボタン */
@@ -179,3 +179,93 @@ html body .gf-hero :is(.gf-thanks, .gf-count, .gf-count span, .gf-date) { font-f
 html body .voice-meta h3 { font-size: 14px !important; line-height: 1.6; letter-spacing: .04em; }
 @media (max-width: 700px) { html body .voice-item:not(.no-photo) .voice-tags { top: 74px; } html body .voice-item:not(.no-photo) .voice-meta { min-height: 128px; } }
 html body .ld26__label { max-width: 5.5em; }
+
+/* ---------- 改行を整える（12/5 「句点だけ・1文字だけの行をなくす」） ---------- */
+/* 本文：最後の行に1〜2文字だけ残る改行を避ける */
+html body :is(p, li, dd, blockquote, figcaption, td, small, label) { text-wrap: pretty; }
+/* 見出し・短いラベル：語の途中で折り返さず、句読点や文節で折り返す */
+html body :is(h1, h2, h3, h4, h5, h6, dt, th, button, figcaption, [role="tab"], .dp-planmeta) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+@supports (word-break: auto-phrase) {
+  html body :is(h1, h2, h3, h4, h5, h6, dt, th, button, figcaption, [role="tab"], .dp-planmeta) { word-break: auto-phrase; overflow-wrap: normal; }
+}
+html body .gf-hero * { word-break: normal; text-wrap: wrap; }
+html body :is(summary, .mh-room-index a) { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+@supports (word-break: auto-phrase) { html body :is(summary, .mh-room-index a) { word-break: auto-phrase; overflow-wrap: normal; } }
+html body .dp-table th { white-space: nowrap; }
+@media (max-width: 1000px) and (min-width: 768px) { html body .porch__in h1 { font-size: 36px !important; } }
+html body .cost-ledger dt { letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 1000px) { html body .cost-ledger dt { font-size: 11px; } }
+
+/* ======================================================================
+   Fable監査（12/5）を受けた修正
+   ====================================================================== */
+/* 見出しは700に統一（各ページのクラス指定に負けていたため） */
+html body :is(h1, h2, h3, h4):not(.gf-hero *) { font-weight: 700 !important; }
+html body :is(.hd__brand, .hd__back, .hd__tel b) { font-weight: 700 !important; }
+
+/* 数字・電話番号は Jost */
+html body :is(a[href^="tel:"], [class*="phone"], [class*="__tel"] b, #totalCount, .dp-price, .na26 strong, .na26 b, .na26__min, [class*="__years"], [class*="__year"] b, summary::before) { font-family: var(--ty-latin) !important; }
+
+/* 地図のラベル（SVG）も游ゴシック */
+html body svg text { font-family: var(--ty-ja) !important; font-weight: 500; }
+
+/* ヘッダーのメニュー・戻るリンク：Zen Kaku Gothic New 太字 */
+html body :is(.desktop-nav a, a.back-top, .hd__back, .iju-head a, header a:not([class*="brand"]):not([class*="logo"])) { font-family: var(--ty-nav) !important; font-weight: 700; }
+html body :is(.desktop-nav a, a.back-top, .hd__back) { font-size: 14px; }
+
+/* タブ・絞り込み：14px 太字 Zen Kaku */
+html body :is(button.topic, .role-filters button, .dp-jumps a, .cp-nav a, .mh-room-index a, .spec-tabs button) { font-family: var(--ty-nav) !important; font-weight: 700 !important; font-size: 14px; }
+
+/* ボタン：15px 太字（FVは除く） */
+html body :is(.va26__button, .wf26__all, .vb26__all, .na26__primary, .na26__secondary, #igBRetry, .reserve-link, #more, .full-link, .contact-link, .dp-book, .mh-book, .cp-book, .reserve) { font-size: 15px !important; font-weight: 700 !important; }
+
+/* 英字ラベル：PC 18px／400 Jost、スマホ 12px（大きな飾り文字は除く） */
+html body :is(.eyebrow, .dp-en, .cp-en, .mh-eyebrow, .porch__eyebrow, .koda-kicker, .na26__eyebrow, .en26__en, .product__en):not(h1):not(h2) { font-family: var(--ty-latin) !important; font-size: 18px; font-weight: 400; letter-spacing: .04em; }
+@media (max-width: 767px) { html body :is(.eyebrow, .dp-en, .cp-en, .mh-eyebrow, .porch__eyebrow, .koda-kicker, .na26__eyebrow, .en26__en, .product__en):not(h1):not(h2) { font-size: 12px; } }
+
+/* 節大見出しの取りこぼし（index） */
+html body :is(#voiceTitle, #worksTitle, .na26__intro h2, .na26__intro h2 span) { font-size: 58px !important; line-height: 1.2 !important; letter-spacing: .06em !important; }
+html body .na26__lead { font-size: 32px !important; font-weight: 700 !important; }
+@media (max-width: 1000px) { html body :is(#voiceTitle, #worksTitle, .na26__intro h2, .na26__intro h2 span) { font-size: 44px !important; } html body .na26__lead { font-size: 28px !important; } }
+@media (max-width: 767px) { html body :is(#voiceTitle, #worksTitle, .na26__intro h2, .na26__intro h2 span) { font-size: 30px !important; line-height: 1.3 !important; } html body .na26__lead { font-size: 22px !important; } }
+
+/* お客様の言葉 18px／カード見出し 22px */
+html body #voice .vb26__quote blockquote { font-size: 18px !important; }
+@media (max-width: 767px) { html body #voice .vb26__quote blockquote { font-size: 16px !important; } }
+html body :is(.en26 h3, .na26__route-title, .cp-promise h3) { font-size: 22px !important; }
+@media (max-width: 767px) { html body :is(.en26 h3, .na26__route-title, .cp-promise h3) { font-size: 18px !important; } }
+
+/* 注記13px・日付14px・コピーライト10px・フッターリンク14px */
+html body :is(.news .note, .lineup .note, .common-spec .note) { font-size: 13px !important; }
+html body .news-list time { font-size: 14px !important; }
+html body :is(.footer-bottom span, .footer-bottom small) { font-size: 10px !important; }
+html body .footer-nav a { font-size: 14px !important; font-weight: 700; }
+html body footer :is(a[href*="instagram"], a[href*="youtube"], a[href*="tiktok"]) { white-space: nowrap; }
+
+/* 本文の太さ400の残り → 500 */
+html body :is(.na26, .na26 *, .product__price small, .dp-table th, .dp-table td, .dp-planmeta, #archiveStatus, .mh-meta, .mh-room-index):not(h2):not(h3) { font-weight: 500; }
+
+/* 下層の一括指定に巻き込まれた小ラベル・飾り文字を戻す */
+html body .display-title { font-family: var(--ty-latin) !important; font-size: clamp(56px, 7.35vw, 106px) !important; line-height: .97 !important; letter-spacing: -.04em !important; font-weight: 500; }
+html body aside.filters > h2 { font-family: var(--ty-nav) !important; font-size: 14px !important; line-height: 1.6 !important; letter-spacing: .04em !important; }
+html body .staff-card h3 { font-size: 20px !important; line-height: 1.4 !important; }
+html body h3.staff-card__long-name { font-size: 17px !important; line-height: 1.3 !important; }
+@media (max-width: 767px) { html body .staff-card__intro { font-size: 14px !important; line-height: 1.8 !important; } html body .staff-card h3 { font-size: 17px !important; } html body h3.staff-card__long-name { font-size: 15px !important; } }
+
+/* 氏名・短い語を途中で割らない */
+html body :is(.cp-officers dd, .company-officers dd, [class*="officer"] dd, .dp-planmeta) { word-break: keep-all; overflow-wrap: anywhere; }
+html body .footer-social { flex-wrap: wrap; row-gap: 8px; }
+html body .contact-link { word-break: keep-all; overflow-wrap: anywhere; }
+@supports (word-break: auto-phrase) { html body .contact-link { word-break: auto-phrase; } }
+@media (max-width: 360px) { html body .contact-link { font-size: 14px !important; } }
+html body .na26__intro h2 span { font-weight: 700 !important; }
+
+/* こだわりページの4章（カタログの読み物部分は除く）：本文16px・見出し32/22px・英字ラベル18px */
+html body .koda-section :is(h2) { font-size: 32px !important; line-height: 1.5 !important; letter-spacing: .05em !important; }
+html body .koda-section :is(h3) { font-size: 22px !important; line-height: 1.6 !important; }
+html body .koda-section h4 { font-size: 18px !important; }
+html body .koda-section :is(p, li):not([class*="note"]):not([class*="kicker"]):not([class*="cap"]):not([class*="label"]) { font-size: 16px !important; line-height: 2 !important; }
+html body .koda-section [class*="note"] { font-size: 13px !important; }
+html body .koda-section .koda-kicker { font-family: var(--ty-latin) !important; font-size: 18px !important; font-weight: 400 !important; }
+@media (max-width: 1000px) { html body .koda-section h2 { font-size: 28px !important; } }
+@media (max-width: 767px) { html body .koda-section h2 { font-size: 22px !important; } html body .koda-section h3 { font-size: 18px !important; } html body .koda-section .koda-kicker { font-size: 12px !important; } }
