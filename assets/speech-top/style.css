@@ -1,7 +1,7 @@
 /* 別案TOP（スピーチ軸）2026-12-05 — Webフォントなし：OS標準の明朝（見出し）＋ゴシック（本文） */
 :root{
-  --st-mincho:"YuMincho","Yu Mincho","Hiragino Mincho ProN","Hiragino Mincho Pro","Noto Serif JP",serif;
-  --st-gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans JP",sans-serif;
+  --st-mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --st-gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic",sans-serif;
   --st-green:#1f3b2d;
   --st-green-deep:#17301f;
   --st-gold:#c2a265;
@@ -20,13 +20,13 @@ a{color:inherit}
 /* ヘッダー：写真の上に白い細帯 */
 .st-header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:28px;height:64px;padding:0 clamp(20px,2vw,40px) 0 clamp(24px,3vw,46px);background:#fff}
 .st-brand img{width:auto;height:34px}
-.st-nav{display:flex;align-items:center;margin-left:auto;font-family:var(--st-mincho);font-size:17px;font-weight:600;letter-spacing:.08em}
+.st-nav{display:flex;align-items:center;margin-left:auto;font-family:var(--st-mincho);font-size:17px;font-weight:400;letter-spacing:.08em}
 .st-nav a{padding:0 clamp(16px,2vw,30px);line-height:1.2}
 .st-nav a+a{border-left:1px solid #b9b9b9}
 .st-nav a:last-child{border-right:1px solid #b9b9b9}
 .st-nav a{text-decoration:none}
 .st-nav a:hover{color:var(--st-red)}
-.st-reserve{display:inline-flex;align-items:center;gap:14px;height:40px;padding:0 18px 0 26px;background:var(--st-red-deep);color:#fff;text-decoration:none;font-family:var(--st-mincho);font-size:16px;font-weight:600;letter-spacing:.1em}
+.st-reserve{display:inline-flex;align-items:center;gap:14px;height:40px;padding:0 18px 0 26px;background:var(--st-red-deep);color:#fff;text-decoration:none;font-family:var(--st-mincho);font-size:16px;font-weight:400;letter-spacing:.1em}
 .st-reserve::after{content:"›";font-size:13px}
 
 /* ファーストビュー */
@@ -35,7 +35,7 @@ a{color:inherit}
 .st-fv__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
 .st-fv__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,24,40,.38) 0%,rgba(12,24,40,.24) 38%,rgba(12,24,40,0) 62%)}
 .st-fv__copy{position:relative;z-index:1;align-self:start;padding:calc(64px + clamp(48px,9vh,110px)) 0 40px clamp(24px,3.4vw,56px);max-width:860px}
-.st-fv__quote{position:relative;margin:0;padding-left:.62em;font-family:var(--st-mincho);font-weight:700;font-size:clamp(42px,5.1vw,80px);line-height:1.4;letter-spacing:.02em;text-shadow:0 2px 6px rgba(0,0,0,.28),0 4px 24px rgba(0,0,0,.22)}
+.st-fv__quote{position:relative;margin:0;padding-left:.62em;font-family:var(--st-mincho);font-weight:400;font-size:clamp(42px,5.1vw,80px);line-height:1.4;letter-spacing:.02em;text-shadow:0 2px 6px rgba(0,0,0,.28),0 4px 24px rgba(0,0,0,.22)}
 .st-fv__line{display:block;white-space:nowrap}
 .st-fv__mark{font-weight:400;color:rgba(255,255,255,.92)}
 .st-fv__mark--open{position:absolute;left:0;top:0;font-weight:400}
@@ -50,11 +50,11 @@ a{color:inherit}
 .st-fv__price:first-child{padding-left:0}
 .st-fv__price+.st-fv__price{border-left:2px solid var(--st-gold)}
 .st-fv__price dt{display:flex;align-items:baseline;gap:clamp(12px,1.4vw,22px)}
-.st-fv__name{font-family:var(--st-mincho);font-size:clamp(30px,3vw,46px);font-weight:700;line-height:1}
-.st-fv__size{font-family:var(--st-mincho);font-size:clamp(16px,1.6vw,25px);font-weight:700}
+.st-fv__name{font-family:var(--st-mincho);font-size:clamp(30px,3vw,46px);font-weight:400;line-height:1}
+.st-fv__size{font-family:var(--st-mincho);font-size:clamp(16px,1.6vw,25px);font-weight:400}
 .st-fv__price dd{margin:0;white-space:nowrap}
-.st-fv__num{font-family:var(--st-mincho);font-size:clamp(40px,4.3vw,66px);font-weight:700;letter-spacing:0;line-height:1}
-.st-fv__unit{margin-left:2px;font-family:var(--st-mincho);font-size:clamp(20px,2.1vw,33px);font-weight:700}
+.st-fv__num{font-family:var(--st-mincho);font-size:clamp(40px,4.3vw,66px);font-weight:400;letter-spacing:0;line-height:1}
+.st-fv__unit{margin-left:2px;font-family:var(--st-mincho);font-size:clamp(20px,2.1vw,33px);font-weight:400}
 .st-fv__note{margin:0;font-size:clamp(12px,.95vw,14px);font-weight:500;letter-spacing:.04em;white-space:nowrap}
 .st-fv__cta{margin-left:auto;display:inline-flex;align-items:center;gap:10px;padding:6px 0;color:var(--st-red-light);text-decoration:none;font-size:clamp(16px,1.35vw,21px);font-weight:700;letter-spacing:.04em;border-bottom:2px solid var(--st-red-light);white-space:nowrap}
 .st-fv__cta span{transition:transform .2s}
@@ -70,15 +70,15 @@ a{color:inherit}
 .st-wish__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(1.12) contrast(1.04)}
 .st-wish__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.86) 22%,rgba(255,255,255,.5) 34%,rgba(255,255,255,0) 46%)}
 .st-wish__head{position:relative;z-index:1;padding:clamp(48px,5.4vw,84px) clamp(24px,6vw,96px) 0}
-.st-wish__title{margin:0;font-family:var(--st-mincho);font-weight:700;letter-spacing:.02em;line-height:1.3}
+.st-wish__title{margin:0;font-family:var(--st-mincho);font-weight:400;letter-spacing:.02em;line-height:1.3}
 .st-wish__pre{display:block;font-size:clamp(24px,2.5vw,38px);margin-bottom:.35em}
 .st-wish__main{display:block;font-size:clamp(40px,4.4vw,68px)}
 .st-wish__main em{font-style:normal;color:var(--st-red)}
 .st-wish__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,88px);padding:clamp(48px,5vw,80px) clamp(24px,6vw,96px) clamp(64px,7vw,112px);max-width:1440px;margin:0 auto}
 .st-wish__voices{margin:0;padding:0;list-style:none;display:grid;gap:18px}
-.st-wish__voices li{position:relative;padding:4px 0 4px 26px;border-left:3px solid var(--st-red);font-family:var(--st-mincho);font-size:clamp(16px,1.35vw,20px);font-weight:600;line-height:1.75;color:#333}
+.st-wish__voices li{position:relative;padding:4px 0 4px 26px;border-left:3px solid var(--st-red);font-family:var(--st-mincho);font-size:clamp(16px,1.35vw,20px);font-weight:400;line-height:1.75;color:#333}
 .st-wish__text p{margin:0;font-size:clamp(15px,1.15vw,17px);line-height:2;color:#222}
-.st-wish__text .st-wish__lead{margin-bottom:14px;font-family:var(--st-mincho);font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.5;color:var(--st-ink)}
+.st-wish__text .st-wish__lead{margin-bottom:14px;font-family:var(--st-mincho);font-size:clamp(22px,2vw,30px);font-weight:400;line-height:1.5;color:var(--st-ink)}
 @media (max-width:767px){
   .st-pc-hide{display:inline}
   .st-wish__stage{min-height:auto;display:flex;flex-direction:column}
