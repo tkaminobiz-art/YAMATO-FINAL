@@ -1,0 +1,88 @@
+/* 別案TOP（スピーチ軸）2026-12-05 — Webフォントなし：OS標準の明朝（見出し）＋ゴシック（本文） */
+:root{
+  --st-mincho:"YuMincho","Yu Mincho","Hiragino Mincho ProN","Hiragino Mincho Pro","Noto Serif JP",serif;
+  --st-gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans JP",sans-serif;
+  --st-green:#1f3b2d;
+  --st-green-deep:#17301f;
+  --st-gold:#c2a265;
+  --st-red:#c8402e;
+  --st-ink:#1b1b1b;
+  --st-white:#fff;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--st-gothic);color:var(--st-ink);font-feature-settings:"palt";letter-spacing:.02em;line-height:1.8;background:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+
+/* ヘッダー：写真の上に白い細帯 */
+.st-header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:32px;height:72px;padding:0 clamp(20px,3.4vw,48px);background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
+.st-brand img{width:auto;height:34px}
+.st-nav{display:flex;gap:clamp(20px,2.4vw,36px);margin-left:auto;font-size:15px;font-weight:500}
+.st-nav a{text-decoration:none}
+.st-nav a:hover{color:var(--st-red)}
+.st-reserve{display:inline-flex;align-items:center;height:40px;padding:0 20px;background:var(--st-red);color:#fff;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.08em}
+
+/* ファーストビュー */
+.st-fv{position:relative;display:grid;grid-template-rows:1fr auto;min-height:max(640px,100svh);overflow:hidden;color:var(--st-white);background:#5d7ea8}
+.st-fv__photo{position:absolute;inset:0;z-index:0}
+.st-fv__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.st-fv__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,24,40,.62) 0%,rgba(12,24,40,.42) 36%,rgba(12,24,40,.08) 60%,rgba(12,24,40,0) 70%)}
+.st-fv__copy{position:relative;z-index:1;align-self:center;padding:120px 0 40px clamp(24px,6.5vw,104px);max-width:760px}
+.st-fv__quote{position:relative;margin:0;font-family:var(--st-mincho);font-weight:600;font-size:clamp(40px,4.9vw,76px);line-height:1.42;letter-spacing:.04em;text-shadow:0 2px 18px rgba(0,0,0,.28)}
+.st-fv__line{display:block;white-space:nowrap}
+.st-fv__mark{font-weight:400;color:rgba(255,255,255,.92)}
+.st-fv__mark--open{position:absolute;left:-.62em;top:-.62em;font-size:1.9em;line-height:1}
+.st-fv__mark--close{margin-left:.02em}
+.st-fv__lead span{display:block}
+.st-fv__lead{margin:28px 0 0;font-size:clamp(15px,1.15vw,17px);font-weight:500;letter-spacing:.06em;line-height:1.9;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+
+/* 価格の帯 */
+.st-fv__band{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(20px,3vw,48px);padding:22px clamp(24px,6.5vw,104px);background:var(--st-green)}
+.st-fv__prices{display:flex;align-items:center;margin:0}
+.st-fv__price{display:flex;align-items:baseline;gap:18px;padding:0 clamp(24px,3vw,44px)}
+.st-fv__price:first-child{padding-left:0}
+.st-fv__price+.st-fv__price{border-left:1px solid var(--st-gold)}
+.st-fv__price dt{display:flex;align-items:baseline;gap:10px}
+.st-fv__name{font-family:var(--st-mincho);font-size:clamp(24px,2vw,30px);font-weight:600;color:var(--st-gold)}
+.st-fv__size{font-size:14px;letter-spacing:.08em;opacity:.85}
+.st-fv__price dd{margin:0;white-space:nowrap}
+.st-fv__num{font-family:var(--st-mincho);font-size:clamp(36px,3.3vw,52px);font-weight:600;letter-spacing:.01em;line-height:1}
+.st-fv__unit{margin-left:4px;font-family:var(--st-mincho);font-size:clamp(17px,1.4vw,21px);font-weight:600}
+.st-fv__note{margin:0;font-size:13px;letter-spacing:.06em;opacity:.8;white-space:nowrap}
+.st-fv__cta{margin-left:auto;display:inline-flex;align-items:center;gap:12px;padding:14px 0;color:#fff;text-decoration:none;font-size:16px;font-weight:600;letter-spacing:.08em;border-bottom:2px solid var(--st-red);white-space:nowrap}
+.st-fv__cta span{color:var(--st-red);transition:transform .2s}
+.st-fv__cta:hover span{transform:translateX(4px)}
+
+.st-todo{padding:64px 24px;text-align:center;color:#666;font-size:14px;background:#f2f2f2}
+
+@media (max-width:1100px){
+  .st-fv__band{flex-wrap:wrap;row-gap:10px}
+  .st-fv__cta{margin-left:0}
+}
+
+/* スマホ */
+@media (max-width:767px){
+  .st-header{height:56px;gap:12px;padding:0 16px}
+  .st-brand img{height:26px}
+  .st-nav{display:none}
+  .st-reserve{margin-left:auto;height:34px;padding:0 14px;font-size:13px}
+  .st-sp-hide{display:none}
+  .st-fv{min-height:auto;grid-template-rows:auto auto}
+  .st-fv__photo{position:relative;grid-row:1;grid-column:1;height:min(118vw,560px)}
+  .st-fv__photo img{object-position:68% 50%}
+  .st-fv__photo::after{background:linear-gradient(180deg,rgba(14,28,46,.5) 0%,rgba(14,28,46,.18) 46%,rgba(14,28,46,0) 70%)}
+  .st-fv__copy{grid-row:1;grid-column:1;align-self:start;padding:104px 20px 0 34px}
+  .st-fv__quote{font-size:clamp(30px,8.6vw,38px);line-height:1.45}
+  .st-fv__lead{margin-top:16px;font-size:14px;line-height:1.8}
+  .st-fv__lead span{display:block}
+  .st-fv__mark--open{left:-.5em;top:-.45em;font-size:1.5em}
+  .st-fv__band{grid-row:2;display:block;padding:22px 20px 26px}
+  .st-fv__prices{justify-content:space-between}
+  .st-fv__price{flex-direction:column;gap:4px;padding:0 0 0 18px;flex:1}
+  .st-fv__price:first-child{padding:0 18px 0 0}
+  .st-fv__num{font-size:clamp(34px,9.6vw,42px)}
+  .st-fv__note{margin-top:12px;font-size:12px;white-space:normal}
+  .st-fv__cta{display:flex;justify-content:center;margin-top:16px;padding:14px;background:var(--st-red);border:0;font-size:15px}
+  .st-fv__cta span{color:#fff}
+}
