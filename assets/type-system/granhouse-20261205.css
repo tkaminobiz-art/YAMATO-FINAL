@@ -1,0 +1,181 @@
+/*
+  サイト共通の書体と文字サイズ（2026-12-05 たかひろさん指示。12/3「OS標準の明朝＋ゴシック」を置き換え）
+  ・和文：游ゴシック体の太字（見出し700・本文500）。スマホ（767px以下）はヒラギノ角ゴを先頭に。
+  ・英字・数字のラベルと大きな数字：Jost、ヘッダーのメニュー：Zen Kaku Gothic New（どちらもGoogle Fonts。12/5 Webフォント可に変更）。
+  ・明朝の見出しは廃止。
+  ・数値は入口型TOP（hub-top）の指定に合わせる：PC 節大見出し58px／語りかけ見出し32px（最大37px）／本文16px・行間2／ボタン15px太字、
+    1000px以下 見出し28px（最大32px）、スマホ 節大見出し30px／見出し22px／本文16px。
+  各ページのCSSの後に読み込む。文言は変えない。
+*/
+
+:root {
+  --ty-ja: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --ty-latin: "Jost", Futura, "Century Gothic", var(--ty-ja);
+  --ty-nav: "Zen Kaku Gothic New", var(--ty-ja);
+}
+@media (max-width: 767px) {
+  :root { --ty-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", YuGothic, "Yu Gothic", Meiryo, sans-serif; }
+}
+
+/* ---------- 書体（全ページ共通） ---------- */
+html body { font-family: var(--ty-ja) !important; font-weight: 500; font-synthesis: none; }
+html body *:not(svg):not(svg *) { font-family: inherit !important; }
+html body :is(input, select, textarea, button) { font-family: var(--ty-ja) !important; }
+html body :is(h1, h2, h3, h4, h5, h6, summary, th, dt, b, strong) { font-weight: 700; }
+html body :is(p, li, dd, td, blockquote, figcaption, small, span, label) { font-weight: inherit; }
+html body :is(p, li, dd, td, figcaption) { font-weight: 500; }
+html body :is(h1, h2, h3, h4) { font-family: var(--ty-latin) !important; }
+/* 英字ラベル・数字は Jost（和文はそのまま游ゴシック体に落ちる） */
+html body :is(.eyebrow, [class*="eyebrow"], [class*="__en"], [class*="-en"], [class*="num"], [class*="yen"], [class*="count"], [class*="__no"], [class*="price"] b, time, [class*="label"] > span:first-child, .ap26__num) { font-family: var(--ty-latin) !important; }
+
+/* ---------- 共通の大きさ（PC） ---------- */
+/* ボタン */
+html body :is(.glass-button, .text-button, .link-arrow, [class*="__btn"], [class*="-btn"], [class*="button"]:not(button[class*="hero"]), [class*="__cta"]) { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+/* ヘッダーのナビ16px太字、フッターのリンク14px太字 */
+html body :is(.header-links a, header nav a, .menu__links a, .menu__nav a, .hd a) { font-family: var(--ty-nav) !important; }
+/* タブ・絞り込み（hub-topの .hb-tab と同じくZen Kaku Gothic New・太字） */
+html body :is([role="tab"], [role="tab"] *, .room-filter, .room-filter *) { font-family: var(--ty-nav) !important; font-weight: 700; }
+html body .room-filter { font-size: 14px; }
+html body .header-links a { font-size: 16px; font-weight: 700; letter-spacing: 0; }
+html body footer a { font-size: 14px; font-weight: 700; }
+html body footer :is(small, [class*="copy"]) { font-size: 10px; font-weight: 700; }
+/* よくある質問 */
+html body .faq-list summary { font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+html body .faq-list details p { font-size: 16px; line-height: 2; }
+
+/* =========================================================
+   トップページ
+   ========================================================= */
+/* 節の大見出し：58px／行間1.2／字間0.06em */
+html body :is(.wf26__intro h2, .en26__head h2, .news h2, .igb__head h2, .lineup .section-head h2, .vb26 h2#voiceTitle, .na26__intro h2, .va26__header h2, #faq h2, .ld26__label, .km26__intro > .ap26__label) {
+  font-size: 58px; line-height: 1.2; letter-spacing: .06em; font-weight: 700; }
+html body :is(.news, .lineup, #faq) .eyebrow { font-size: 18px; font-weight: 400; letter-spacing: 0; }
+html body .km26__intro > .ap26__label .ap26__swallow { width: 52px; }
+/* 会社の魅力の小見出し（01〜05）：小さめの大見出し32px、番号は欧文 */
+html body .ap26 .ap26__label:not(.km26__intro > .ap26__label), html body :is(.ap26c, .ap26d, .ap26e) .ap26__label { font-size: 32px; line-height: 1.7; letter-spacing: .06em; font-weight: 700; }
+html body .ap26__label .ap26__num { font-size: 32px; font-weight: 500; letter-spacing: 0; }
+html body .ap26__toc a { font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+html body .ap26__toc span { font-family: var(--ty-latin) !important; font-size: 27px; font-weight: 700; }
+/* 語りかける見出し：32px／行間1.5／字間0.05em、いちばん大きいもの37px／行間1.46 */
+html body .ap26__a-h { font-size: 37px; line-height: 1.46; letter-spacing: .02em; white-space: normal; }
+html body :is(.ap26 .ap26__h, .ap26d__h, .ld26__h, .km26__h) { font-size: 32px; line-height: 1.5; letter-spacing: .05em; font-weight: 700; }
+html body .ap26e__h { font-size: 32px; line-height: 1.5; letter-spacing: .05em; white-space: normal; }
+html body .ap26c__answer { font-size: 24px; line-height: 1.85; letter-spacing: .06em; font-weight: 700; }
+html body .na26__lead { font-size: 32px; line-height: 1.5; letter-spacing: .05em; font-weight: 700; }
+/* 本文：16px／500／行間2、語りかけの本文18px／字間0.04em */
+html body :is(.ap26__body, .ap26e__lead, .ld26__body, .km26__after p, .ap26__depts ~ p, .product__detail, .common-spec p:not(.note)) { font-size: 16px; font-weight: 500; line-height: 2; }
+html body :is(.ap26__lead, .ap26__a-sub, .km26__lead, .ap26__a-lead p) { font-size: 18px; font-weight: 500; line-height: 2; letter-spacing: .04em; }
+html body :is(.ap26c__pnote, .ld26__note, .ap26__a-photo figcaption, .common-spec .note, .ld26__map figcaption) { font-size: 13px; font-weight: 500; line-height: 1.85; }
+/* 価格・数字 */
+html body .ap26c__yen b { font-family: var(--ty-latin) !important; font-weight: 500; letter-spacing: -.01em; }
+html body .ap26c__pname { font-weight: 700; }
+html body .ap26__facts b, html body .ld26 [class*="stat"] b, html body .ld26__total b { font-family: var(--ty-latin) !important; font-weight: 500; }
+/* 価格の理由：項目名18px太字、説明14px */
+html body .ap26c__group h3 { font-size: 20px; letter-spacing: .04em; }
+html body .ap26c__group li span { font-family: var(--ty-latin) !important; font-size: 27px; font-weight: 700; letter-spacing: -.02em; }
+html body .ap26c__group li p b { font-size: 18px; font-weight: 700; letter-spacing: .04em; line-height: 1.44; }
+html body .ap26c__group li p small { font-size: 14px; font-weight: 500; line-height: 1.6; letter-spacing: 0; }
+/* お客様の言葉：18px／太字／字間0.04em、名前14px（会社の魅力の大きな引用は承認済みの特大表示のまま） */
+html body :is(.ap26d__small blockquote, .ap26e__voice blockquote, .ld26 blockquote, .vb26 blockquote) { font-size: 18px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; }
+html body .ap26d__voice blockquote { font-weight: 700; }
+html body :is(.ap26d__small figcaption, .ap26e__voice figcaption, .ld26 blockquote ~ *, .vb26__customer) { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+/* 標準装備 */
+html body .ap26e__cards p { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+html body .ap26e__cards p b { font-size: 16px; font-weight: 700; }
+html body .ap26e__list dt { font-size: 14px; font-weight: 700; }
+html body .ap26e__list dd { font-size: 16px; font-weight: 700; }
+html body .ap26e__band p { font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+html body .ap26e__kitchen figcaption { font-size: 13px; }
+/* 土地のカード：20px、交通・内訳13px */
+html body .ld26 h3 { font-size: 20px; line-height: 1.5; letter-spacing: .04em; }
+html body :is(.ld26__calc, .ld26__access) { font-size: 13px; font-weight: 500; }
+/* 工務 */
+html body .km26__care h3 { font-size: 22px; line-height: 1.6; letter-spacing: .04em; }
+html body .km26__care li { font-size: 18px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; }
+html body .km26__care li > span { font-family: var(--ty-latin) !important; font-size: 27px; font-weight: 700; letter-spacing: -.02em; }
+html body .km26__cap { font-size: 22px; letter-spacing: .04em; }
+html body .km26__people li p { font-size: 15px; font-weight: 700; }
+html body .km26__people small { font-size: 12px; font-weight: 500; }
+html body .km26__after h3 { font-size: 22px; line-height: 1.6; }
+/* 商品ラインナップ：商品名52px、価格44px */
+html body .product__name h3 { font-size: 52px; letter-spacing: .04em; line-height: 1.2; }
+html body .product__lead { font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+html body .product__price { font-family: var(--ty-latin) !important; font-weight: 500; }
+html body .product__facts :is(dt, dd) { font-size: 14px; font-weight: 700; }
+/* 施工事例・入口・お知らせ */
+html body .wf26 h3 { font-size: 22px; line-height: 1.6; }
+html body .en26 h3 { font-size: 22px; line-height: 1.6; }
+html body .news-list span { font-size: 14px; font-weight: 700; }
+html body .news-list time { font-family: var(--ty-latin) !important; font-size: 14px; font-weight: 500; }
+html body .vb26__topic { font-size: 13px; font-weight: 700; }
+
+/* =========================================================
+   下層ページ（施工事例・モデルハウス・お客様の声・スタッフ・会社案内・お問い合わせ・間取り・通勤・こだわり）
+   ========================================================= */
+/* 下層ページだけに当てる（トップは上の個別指定） */
+/* ページ名の大見出し：58px／行間1.2／字間0.06em */
+html body:not(:has(#appeal)):not(:has(.folio-content)) h1 { font-size: 58px; line-height: 1.2; letter-spacing: .06em; }
+/* 語りかける見出し：32px／行間1.5／字間0.05em */
+html body:not(:has(#appeal)):not(:has(.folio-content)) h2:not([class*="eyebrow"]) { font-size: 32px; line-height: 1.5; letter-spacing: .05em; }
+/* カード見出し：22px／行間1.6 */
+html body:not(:has(#appeal)):not(:has(.folio-content)) h3 { font-size: 22px; line-height: 1.6; letter-spacing: .02em; }
+/* 本文：16px／500／行間2 */
+html body:not(:has(#appeal)):not(:has(.folio-content)) main p:not([class*="note"]):not([class*="caption"]):not([class*="source"]):not([class*="eyebrow"]):not([class*="__en"]):not([class*="-en"]):not([class*="price"]):not([class*="label"]):not([class*="meta"]):not([class*="tag"]):not([class*="nickname"]):not([class*="role"]) { font-size: 16px; line-height: 2; }
+html body:not(:has(#appeal)):not(:has(.folio-content)) main :is([class*="note"], [class*="caption"], [class*="source"]) { font-size: 13px; line-height: 1.85; }
+html body:not(:has(#appeal)):not(:has(.folio-content)) main blockquote { font-size: 18px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; }
+
+/* =========================================================
+   1000px以下：見出し28px、いちばん大きい見出し32px
+   ========================================================= */
+@media (max-width: 1000px) {
+  html body :is(.ap26 .ap26__h, .ap26d__h, .ld26__h, .km26__h, .ap26e__h, .na26__lead) { font-size: 28px; }
+  html body .ap26__a-h { font-size: 32px; }
+  html body:not(:has(#appeal)):not(:has(.folio-content)) h2:not([class*="eyebrow"]) { font-size: 28px; }
+  html body :is(.wf26__intro h2, .en26__head h2, .news h2, .igb__head h2, .lineup .section-head h2, .vb26 h2#voiceTitle, .na26__intro h2, .va26__header h2, #faq h2, .ld26__label, .km26__intro > .ap26__label),
+  html body:not(:has(#appeal)):not(:has(.folio-content)) h1 { font-size: 44px; }
+}
+
+/* =========================================================
+   スマホ（767px以下）：節大見出し30px（英字12px）、見出し22px、大見出し24px、本文16px、お客様の言葉16px
+   ========================================================= */
+@media (max-width: 767px) {
+  html body :is(.wf26__intro h2, .en26__head h2, .news h2, .igb__head h2, .lineup .section-head h2, .vb26 h2#voiceTitle, .na26__intro h2, .va26__header h2, #faq h2, .ld26__label, .km26__intro > .ap26__label),
+  html body:not(:has(#appeal)):not(:has(.folio-content)) h1 { font-size: 30px; line-height: 1.3; letter-spacing: .04em; }
+  html body :is(.news, .lineup, #faq) .eyebrow { font-size: 12px; }
+  html body .km26__intro > .ap26__label .ap26__swallow { width: 36px; }
+  html body .ap26 .ap26__label:not(.km26__intro > .ap26__label), html body :is(.ap26c, .ap26d, .ap26e) .ap26__label { font-size: 22px; line-height: 1.5; }
+  html body .ap26__label .ap26__num { font-size: 24px; }
+  html body .ap26__a-h { font-size: 24px; letter-spacing: .02em; }
+  html body :is(.ap26 .ap26__h, .ap26d__h, .ld26__h, .km26__h, .na26__lead) { font-size: 22px; letter-spacing: .04em; }
+  /* 標準装備の見出しは承認済みの「スマホで一行」の指定を保つ */
+  html body .ap26e .ap26__h.ap26e__h { font-size: calc((100vw - 48px) / 23.1); letter-spacing: 0; line-height: 1.5; white-space: nowrap; }
+  html body .ap26c__answer { font-size: 18px; letter-spacing: .04em; }
+  html body:not(:has(#appeal)):not(:has(.folio-content)) h2:not([class*="eyebrow"]) { font-size: 22px; letter-spacing: .04em; }
+  html body:not(:has(#appeal)):not(:has(.folio-content)) h3 { font-size: 18px; }
+  html body :is(.ap26__lead, .ap26__a-sub, .km26__lead, .ap26__a-lead p) { font-size: 16px; letter-spacing: .02em; }
+  html body :is(.ap26d__small blockquote, .ap26e__voice blockquote, .ld26 blockquote, .vb26 blockquote),
+  html body:not(:has(#appeal)):not(:has(.folio-content)) main blockquote { font-size: 16px; }
+  html body .ap26c__group li span, html body .km26__care li > span { font-size: 22px; }
+  html body .ap26c__group li p b { font-size: 15px; }
+  html body .ap26c__group li p small { font-size: 13px; }
+  html body .km26__care li { font-size: 16px; }
+  html body :is(.km26__care h3, .km26__cap, .km26__after h3) { font-size: 18px; }
+  html body .ld26 h3 { font-size: 17px; }
+  html body .product__name h3 { font-size: 40px; }
+  html body .product__lead { font-size: 16px; }
+  html body .ap26__toc span { font-size: 20px; }
+  html body .ap26__toc a { font-size: 14px; }
+  html body .faq-list summary { font-size: 16px; }
+  html body .faq-list details p { font-size: 15px; }
+  html body :is(.wf26 h3, .en26 h3) { font-size: 15px; }
+}
+html body .ty-nw { display: inline-block; white-space: nowrap; }
+
+/* ---------- FV（トップの最初の画面）は変えない：公開中の書体に戻す ---------- */
+html body .gf-hero, html body .gf-hero :is(.gf-stage, .gf-hero__copy, .gf-stat, .gf-sr) { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif !important; font-weight: 400; }
+html body .gf-hero :is(.gf-brandline, .gf-count strong, .gf-scroll, .gf-scroll span) { font-family: "Times New Roman", Times, serif !important; font-weight: 400; }
+html body .gf-hero :is(.gf-thanks, .gf-count, .gf-count span, .gf-date) { font-family: "Shippori Mincho", "Yu Mincho", serif !important; font-weight: 500; }
+/* お客様の声一覧：お名前は14px（タグの位置が固定のため） */
+html body .voice-meta h3 { font-size: 14px !important; line-height: 1.6; letter-spacing: .04em; }
+@media (max-width: 700px) { html body .voice-item:not(.no-photo) .voice-tags { top: 74px; } html body .voice-item:not(.no-photo) .voice-meta { min-height: 128px; } }
+html body .ld26__label { max-width: 5.5em; }
