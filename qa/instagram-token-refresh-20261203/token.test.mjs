@@ -13,7 +13,8 @@ const json=(data,status=200)=>({ok:status>=200&&status<300,status,json:async()=>
 const record=(over={})=>({token:storedToken,expiresAt:new Date(T0+40*DAY).toISOString(),refreshedAt:new Date(T0-20*DAY).toISOString(),seed:seedOf(seedToken),...over});
 
 test('edge config connection string is parsed strictly',()=>{
-  assert.deepEqual(parseEdgeConfig(EDGE),{id:'ecfg_abc123',token:'read-token-test'});
+  assert.deepEqual(parseEdgeConfig(EDGE),{id:'ecfg_abc123',token:'read-token-test',host:'edge-config.vercel.com'});
+  assert.deepEqual(parseEdgeConfig('https://global-config.vercel.com/ecfg_abc123?token=t'),{id:'ecfg_abc123',token:'t',host:'global-config.vercel.com'});
   for(const bad of ['', 'http://edge-config.vercel.com/ecfg_a?token=x','https://evil.test/ecfg_a?token=x','https://edge-config.vercel.com/ecfg_a','https://edge-config.vercel.com/../x?token=x'])assert.equal(parseEdgeConfig(bad),null);
 });
 test('stored token wins only for the current seed and before expiry',()=>{
@@ -34,7 +35,7 @@ function harness({stored=null,refresh=json({access_token:newToken,token_type:'be
   const fetchImpl=async(url,options={})=>{
     calls.push({url,options});
     const u=new URL(url);
-    if(u.hostname==='edge-config.vercel.com')return stored?json(stored):json({error:{code:'not_found'}},404);
+    if(['edge-config.vercel.com','global-config.vercel.com'].includes(u.hostname))return stored?json(stored):json({error:{code:'not_found'}},404);
     if(u.hostname==='graph.instagram.com')return refresh;
     if(u.hostname==='api.vercel.com'){stored=JSON.parse(options.body).items[0].value;return json({status:'ok'});}
     throw Error('unexpected host');
@@ -93,4 +94,17 @@ test('refresh handler rejects missing or wrong cron secret without touching upst
     assert.equal((await call({method:'GET',headers:{}})).status,401);
     assert.equal((await call({method:'GET',headers:{authorization:'Bearer wrong'}})).status,401);
   }finally{process.env=saved;}
+});
+test('missing write configuration fails before spending a refresh',async()=>{
+  for(const env of [{VERCEL_API_TOKEN:''},{EDGE_CONFIG:''}]){
+    const h=harness({env});
+    await assert.rejects(h.store.refreshIfDue(),e=>e.stage.startsWith('store_configuration_'));
+    assert.ok(!h.calls.some(c=>c.url.includes('graph.instagram.com')));
+  }
+});
+test('global-config connection string is read from its own host',async()=>{
+  const h=harness({env:{EDGE_CONFIG:'https://global-config.vercel.com/ecfg_abc123?token=t'}});
+  await h.store.refreshIfDue();
+  assert.ok(h.calls.some(c=>new URL(c.url).hostname==='global-config.vercel.com'));
+  assert.equal(h.stored.token,newToken);
 });
