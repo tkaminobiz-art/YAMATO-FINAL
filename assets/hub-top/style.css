@@ -9,8 +9,12 @@
   色：やまとのロゴの黄緑 #BBD050 を、帯・タグ・マーカーに使う。暗い節は深緑と墨を交互に。
 */
 :root {
-  --hb-mincho: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "BIZ UDPMincho", serif;
-  --hb-gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", "Meiryo", sans-serif;
+  /* 12/5 たかひろさん指示：書体と文字サイズを参考サイトに合わせる。
+     和文＝游ゴシック体の太字（スマホはヒラギノ角ゴ）、欧文・数字＝Futura系（参考サイトのJostに近い、OS標準の書体）。
+     Webフォントは読み込まない方針（12/3決定）を維持。 */
+  --hb-gothic: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif;
+  --hb-mincho: var(--hb-gothic);
+  --hb-latin: Futura, "Futura PT", "Jost", "Century Gothic", "Avenir Next", var(--hb-gothic);
   --hb-lime: #bbd050;
   --hb-lime-deep: #8fa52a;
   --hb-ink: #17191a;
@@ -28,8 +32,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hb-head-h) + 12px); -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; color: var(--hb-text); background: #fff;
-  font-family: var(--hb-gothic); font-size: 16px; line-height: 1.9; letter-spacing: .03em;
+  margin: 0; color: #333; background: #fff;
+  font-family: var(--hb-gothic); font-size: 16px; font-weight: 500; line-height: 2; letter-spacing: 0;
   font-feature-settings: "palt" 1; -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -708,4 +712,255 @@ body { padding-left: var(--hb-rail); }
   .hb-bar__land { background: var(--hb-lime); color: var(--hb-ink); }
   .hb-bar__reserve { background: var(--hb-ink); color: #fff; }
   .hb-bar__tel svg { width: 22px; height: 22px; fill: var(--hb-ink); }
+}
+
+
+/* =========================================================
+   書体と文字サイズ：参考サイトの実測値（PC 1440px／スマホは同サイトの767px以下の指定）に合わせる
+   ========================================================= */
+.hb-num { font-family: var(--hb-latin); font-weight: 500; letter-spacing: 0; }
+/* 見出しはすべて太字のゴシック */
+.hb-h2, .hb-label, .hb-fv__title, .hb-tile__t, .hb-std__state, .hb-feature__t, .hb-model__name, .hb-lot h3,
+.hb-close__title, .hb-banner__t, .hb-sim__title, .hb-info__title, .hb-lineup__lead, .hb-band__label, .hb-quote p { font-family: var(--hb-gothic); font-weight: 700; }
+
+/* 節の大見出し（施工事例 [ works ]）：58px／太字／行間1.2／字間0.06em、英字18px */
+.hb-label { font-size: 58px; line-height: 1.2; letter-spacing: .06em; }
+.hb-label span { font-family: var(--hb-latin); font-weight: 400; font-size: 18px; letter-spacing: 0; margin-left: 10px; vertical-align: baseline; color: #333; }
+.hb-dark .hb-label span, .hb-ink .hb-label span { color: rgba(255, 255, 255, .85); }
+/* 小さめの大見出し（施工エリアの型）：32px、英字15px */
+.hb-label--sm { font-size: 32px; line-height: 1.7; letter-spacing: .06em; }
+.hb-label--sm span { font-size: 15px; }
+/* 語りかける見出し（設計士と話すと、…の型）：32px／行間1.5／字間0.05em */
+.hb-h2 { font-size: 32px; line-height: 1.5; letter-spacing: .05em; }
+/* いちばん大きい語りかけ見出し（“設計士とつくる”とは？の型）：37px／行間1.46 */
+.hb-h2--xl { font-size: 37px; line-height: 1.46; letter-spacing: .02em; }
+/* 本文：16px／500／行間2。語りかけの本文は18px／字間0.04em */
+.hb-head__lead, .hb-promise__grid > div > p, .hb-design__grid > div > p, .hb-pay__grid > div > p:not(.hb-kicker),
+.hb-staffcard__body > p:not(.hb-kicker), .hb-std__proof > p:nth-child(2) { font-size: 16px; font-weight: 500; line-height: 2; }
+.hb-intro__text > p { font-size: 18px; font-weight: 500; line-height: 2; letter-spacing: .04em; }
+.hb-intro__text mark { font-weight: 700; }
+.hb-kicker { font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+.hb-kicker span { font-family: var(--hb-latin); font-weight: 500; }
+.hb-small { font-size: 13px; font-weight: 500; line-height: 1.85; }
+
+/* ヘッダー：ナビ16px／太字、タブ14px／太字 */
+.hb-nav { font-size: 16px; font-weight: 700; letter-spacing: 0; gap: 30px; }
+.hb-tab { font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.hb-menu-btn__t, .hb-rail__scroll { font-family: var(--hb-latin); }
+.hb-menu-btn__t { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: lowercase; }
+.hb-rail__scroll { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: lowercase; }
+.hb-menu__nav a { font-size: 18px; font-weight: 700; letter-spacing: .02em; }
+
+/* ボタン：15px／太字 */
+.hb-pill { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.hb-pill--lg { font-size: 16px; }
+
+/* ファーストビュー（参考サイトは手書き文字の画像。同じ大きさ感の約60pxで） */
+.hb-fv__title { font-size: 58px; line-height: 1.5; letter-spacing: .08em; }
+.hb-fv__eyebrow { font-size: 16px; font-weight: 700; letter-spacing: .2em; }
+.hb-fv__prices dt { font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.hb-fv__prices dt b { font-family: var(--hb-gothic); font-weight: 700; font-size: 24px; }
+.hb-fv__prices dd { font-size: 14px; font-weight: 700; }
+.hb-fv__prices dd .hb-num { font-size: 34px; }
+.hb-fv__note { font-size: 12px; font-weight: 700; }
+
+/* お知らせ：見出しは欧文24px／500、日付は欧文14px／300、件名14px／太字 */
+.hb-info__title { font-family: var(--hb-latin); font-weight: 500; font-size: 24px; letter-spacing: 0; }
+.hb-info__list time { font-family: var(--hb-latin); font-weight: 300; font-size: 14px; letter-spacing: 0; color: #333; }
+.hb-info__list a { font-size: 14px; font-weight: 700; }
+
+/* 770 */
+.hb-count__k { font-size: 16px; font-weight: 700; letter-spacing: .06em; }
+.hb-count__v .hb-num { font-weight: 500; font-size: 120px; letter-spacing: -.02em; }
+.hb-count__u { font-family: var(--hb-gothic); font-weight: 700; font-size: 32px; letter-spacing: .04em; }
+.hb-count__as { font-size: 13px; font-weight: 500; }
+.hb-steps li { font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.hb-steps li::before { font-family: var(--hb-latin); font-weight: 500; font-size: 12px; }
+
+/* 帯のタイル：大タイル37px、小タイル20px／行間1.55、番号は欧文27px／太字 */
+.hb-band__label { font-size: 20px; letter-spacing: .04em; }
+.hb-band__label span { font-family: var(--hb-latin); font-weight: 400; font-size: 15px; opacity: 1; }
+.hb-tile__no { font-family: var(--hb-latin); font-weight: 700; font-size: 27px; letter-spacing: -.02em; }
+.hb-tile--main .hb-tile__no { font-size: 27px; }
+.hb-tile__t { font-size: 20px; line-height: 1.55; letter-spacing: 0; }
+.hb-tile--main .hb-tile__t { font-size: 37px; line-height: 1.46; letter-spacing: 0; }
+.hb-tile__s { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.hb-tile__k { font-size: 14px; letter-spacing: .04em; }
+
+/* 標準装備 */
+.hb-std__card figcaption { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.hb-std__card figcaption span { font-size: 13px; letter-spacing: .04em; }
+.hb-std__list li { font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.hb-std__list span { font-size: 13px; letter-spacing: .04em; }
+.hb-std__state { font-size: 24px; letter-spacing: .06em; line-height: 1.7; }
+
+/* 価格の理由：項目名20px／太字（小タイルの型）、説明14px */
+.hb-price__tags p { font-size: 14px; font-weight: 700; }
+.hb-price__tags p span { font-family: var(--hb-gothic); font-weight: 700; font-size: 22px; }
+.hb-price__tags b { font-family: var(--hb-latin); font-weight: 500; font-size: 36px; }
+.hb-reasons__no { font-family: var(--hb-latin); font-weight: 700; font-size: 27px; letter-spacing: -.02em; }
+.hb-reasons h3 { font-size: 18px; letter-spacing: .04em; line-height: 1.44; }
+.hb-reasons p { font-size: 14px; font-weight: 500; line-height: 1.6; }
+
+/* お客様の言葉：18px／太字／字間0.04em、名前14px */
+.hb-promise__voices p, .hb-voices p { font-size: 18px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; }
+.hb-promise__voices span, .hb-voices__who { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.hb-voices__cat { font-family: var(--hb-gothic); font-size: 13px; font-weight: 900; letter-spacing: 0; }
+.hb-quote p { font-size: 18px; line-height: 1.8; letter-spacing: .04em; }
+.hb-quote footer { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.hb-quote--card p { font-size: 16px; }
+
+/* 見学バナー（参考サイトの「無料相談会」バナーと同じ大きさ感）、副題24px */
+.hb-banner__tag { font-size: 18px; font-weight: 700; letter-spacing: 0; }
+.hb-banner__t { font-size: 64px; letter-spacing: .06em; }
+.hb-banner__s { font-size: 20px; font-weight: 700; letter-spacing: .04em; top: 190px; }
+.hb-banner__go { font-size: 18px; font-weight: 700; letter-spacing: 0; }
+.hb-cta__video { font-size: 20px; font-weight: 700; }
+
+/* 土地 */
+.hb-land__facts dt, .hb-design__facts dt { font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+.hb-land__facts dd, .hb-design__facts dd { font-size: 16px; font-weight: 700; }
+.hb-sim__kicker { font-size: 15px; letter-spacing: .04em; }
+.hb-sim__title { font-size: 32px; letter-spacing: .05em; }
+.hb-sim__step legend { font-size: 16px; letter-spacing: 0; }
+.hb-sim__chips button { font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.hb-sim__chips--house button { font-size: 16px; }
+.hb-sim__chips--house b { font-family: var(--hb-gothic); font-weight: 700; }
+.hb-sim__formula { font-size: 14px; font-weight: 500; }
+.hb-sim__eq, .hb-sim__unit { font-size: 16px; font-weight: 700; }
+.hb-sim__total .hb-num { font-size: 60px; }
+.hb-sim__count { font-size: 14px; font-weight: 700; }
+.hb-sim__count b { font-family: var(--hb-latin); font-weight: 500; }
+.hb-sim__note, .hb-land__note { font-size: 13px; font-weight: 500; }
+.hb-lot h3 { font-size: 20px; letter-spacing: .04em; line-height: 1.5; }
+.hb-lot__calc, .hb-lot__access { font-size: 13px; font-weight: 500; }
+.hb-lot__total { font-size: 15px; font-weight: 700; }
+
+/* 施工事例：大きい事例30px／行間1.7、カード22px／行間1.6、地名・タグ14px */
+.hb-feature__t { font-size: 30px; line-height: 1.7; letter-spacing: 0; }
+.hb-card__t { font-size: 22px; line-height: 1.6; letter-spacing: 0; }
+.hb-feature__place, .hb-card__place { font-size: 14px; font-weight: 500; letter-spacing: 0; color: #333; }
+.hb-tags { font-size: 14px; font-weight: 500; color: #333; }
+
+/* 建物のつくり */
+.hb-build__list span { font-family: var(--hb-latin); font-weight: 700; font-size: 27px; letter-spacing: -.02em; }
+.hb-build__list p { font-size: 18px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; }
+.hb-build__list small { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+
+/* 花と風 */
+.hb-lineup__lead { font-size: 24px; letter-spacing: .06em; }
+.hb-model__tag { font-size: 14px; letter-spacing: .04em; }
+.hb-model__name { font-size: 52px; letter-spacing: .04em; }
+.hb-model__name small { font-family: var(--hb-latin); font-weight: 500; font-size: 18px; letter-spacing: .04em; }
+.hb-model__price { font-size: 16px; font-weight: 700; }
+.hb-model__price b { font-family: var(--hb-latin); font-weight: 500; font-size: 44px; }
+.hb-model__spec li { font-size: 14px; font-weight: 700; }
+
+/* 工務・アフター（スタッフ紹介の型）：見出し34px／行間1.7／字間0.06em、本文16px／行間2 */
+.hb-staffcard .hb-h2 { font-size: 34px; line-height: 1.7; letter-spacing: .06em; }
+.hb-faces span { font-size: 15px; }
+.hb-faces small { font-size: 12px; font-weight: 500; }
+.hb-warranty__v { font-size: 16px; }
+.hb-warranty__v b { font-family: var(--hb-latin); font-weight: 500; font-size: 40px; }
+
+/* 見学・通勤・支払い */
+.hb-visit__points li { font-size: 16px; font-weight: 700; }
+.hb-visit__tel { font-size: 14px; font-weight: 500; }
+.hb-visit__tel a { font-family: var(--hb-latin); font-weight: 500; font-size: 28px; }
+.hb-commute__stat { font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+.hb-commute__stat b { font-size: 52px; }
+.hb-commute__from { font-size: 18px; letter-spacing: .04em; }
+.hb-commute__times li { font-size: 15px; font-weight: 700; }
+.hb-commute__times li span { font-size: 15px; }
+.hb-commute__times li b { font-size: 48px; }
+
+/* SNSのタイル（LINE公式アカウントの型）：18px／太字、副題16px */
+.hb-sns__tile b { font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+.hb-sns__tile span { font-size: 16px; font-weight: 500; letter-spacing: .04em; }
+
+/* よくある質問 */
+.hb-faq__list summary { font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+.hb-faq__list summary::before { font-family: var(--hb-latin); font-weight: 500; }
+.hb-faq__list details p { font-size: 16px; font-weight: 500; }
+
+/* 締め */
+.hb-close__pre { font-size: 24px; letter-spacing: .06em; }
+.hb-close__main { font-size: 52px; letter-spacing: .06em; }
+
+/* フッター：リンク14px／太字、©10px／太字 */
+.hb-footer__co p { font-size: 13px; font-weight: 500; }
+.hb-footer__nav a { font-size: 14px; font-weight: 700; }
+.hb-footer__bar { font-family: var(--hb-gothic); font-size: 10px; font-weight: 700; letter-spacing: 0; }
+
+/* 1000px以下（参考サイトの中間サイズの指定） */
+@media (max-width: 1000px) {
+  .hb-h2 { font-size: 28px; }
+  .hb-h2--xl, .hb-tile--main .hb-tile__t { font-size: 32px; }
+  .hb-info__title { font-size: 2.4vw; }
+}
+
+/* スマホ（参考サイトの767px以下の指定：大見出し30px・英字12px、見出し22px、本文16px、タイル24px） */
+@media (max-width: 767px) {
+  body { font-family: "Hiragino Sans", YuGothic, "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", sans-serif; font-size: 16px; }
+  .hb-label { font-size: 30px; }
+  .hb-label span { font-size: 12px; margin: 4px 0 0; }
+  .hb-label--sm { font-size: 24px; }
+  .hb-h2 { font-size: 22px; letter-spacing: .04em; }
+  .hb-h2--xl, .hb-staffcard .hb-h2 { font-size: 24px; letter-spacing: .02em; }
+  .hb-intro__text > p, .hb-head__lead, .hb-promise__grid > div > p, .hb-design__grid > div > p,
+  .hb-pay__grid > div > p:not(.hb-kicker), .hb-staffcard__body > p:not(.hb-kicker) { font-size: 16px; }
+  .hb-fv__title { font-size: 30px; letter-spacing: .06em; }
+  .hb-fv__eyebrow { font-size: 13px; }
+  .hb-fv__prices dt b { font-size: 18px; }
+  .hb-fv__prices dd .hb-num { font-size: 24px; }
+  .hb-fv__prices dt, .hb-fv__prices dd { font-size: 12px; }
+  .hb-info__title { font-size: 12px; }
+  .hb-info__list time { font-size: 10px; }
+  .hb-info__list a { font-size: 14px; }
+  .hb-count__v .hb-num { font-size: 88px; }
+  .hb-count__u { font-size: 24px; }
+  .hb-steps li { font-size: 11px; }
+  .hb-tile--main .hb-tile__t { font-size: 24px; }
+  .hb-tile__no, .hb-tile--main .hb-tile__no { font-size: 20px; }
+  .hb-tile__t { font-size: 16px; }
+  .hb-tile__s { font-size: 11px; }
+  .hb-std__state { font-size: 20px; }
+  .hb-std__list li { font-size: 14px; }
+  .hb-std__card figcaption { font-size: 12px; }
+  .hb-std__card figcaption span { font-size: 11px; }
+  .hb-reasons h3 { font-size: 15px; }
+  .hb-reasons p { font-size: 13px; }
+  .hb-reasons__no { font-size: 22px; }
+  .hb-promise__voices p, .hb-voices p, .hb-quote p { font-size: 16px; }
+  .hb-banner__tag { font-size: 13px; }
+  .hb-banner__t { font-size: 36px; }
+  .hb-banner__s { font-size: 14px; top: 126px; }
+  .hb-banner__go { font-size: 15px; }
+  .hb-cta__video { font-size: 15px; }
+  .hb-sim__title { font-size: 22px; }
+  .hb-sim__total .hb-num { font-size: 48px; }
+  .hb-lot h3 { font-size: 17px; }
+  .hb-feature__t { font-size: 22px; }
+  .hb-card__t { font-size: 15px; }
+  .hb-feature__place, .hb-card__place, .hb-card .hb-tags { font-size: 12px; }
+  .hb-build__list p { font-size: 16px; }
+  .hb-build__list span { font-size: 22px; }
+  .hb-lineup__lead { font-size: 18px; }
+  .hb-model__name { font-size: 40px; }
+  .hb-model__price b { font-size: 36px; }
+  .hb-faces span { font-size: 12px; }
+  .hb-faces small { font-size: 10px; }
+  .hb-commute__stat { font-size: 16px; }
+  .hb-commute__stat b { font-size: 40px; }
+  .hb-commute__times li b { font-size: 36px; }
+  .hb-sns__tile b { font-size: 17px; }
+  .hb-sns__tile span { font-size: 14px; }
+  .hb-faq__list summary { font-size: 16px; }
+  .hb-faq__list details p { font-size: 15px; }
+  .hb-close__pre { font-size: 18px; }
+  .hb-close__main { font-size: 30px; }
+  .hb-nav { display: none; }
+}
+@media (max-width: 767px) {
+  .hb-fv__prices > div { flex: 1 1 0; min-width: 0; padding: 10px 8px; }
 }
