@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 
 const root = process.cwd();
 const entries = [
-  'index.html', 'kodawari.html', 'works.html', 'staff.html', 'move-to-nara-preview.html',
+  'index.html', 'kodawari.html', 'works.html', 'staff.html', 'move-to-nara-preview.html', 'top-v3-preview.html', 'top-v4-preview.html',
 ];
 const routing = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'));
 // Vercel owns these URLs. Their obsolete HTML must not seed dependencies or be copied.
