@@ -36,7 +36,7 @@ export function verifyHomepage(html){
   }
   assert(!html.includes('assets/top-renewal/770-editorial.js'),'Retired 770 counter script must not be loaded');
   for(const id of ['ap-b','ap-c','ap-d','ap-e','koumu'])assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1,`Company appeal block #${id} must appear once`);
-  assert(built.includes('class="ap26__a"'),'Company appeal opening block must appear');
+  assert(/class="ap26__a(?: [^"]*)?"/.test(built),'Company appeal opening block must appear');
   assert(html.indexOf('id="ap-e"')<html.indexOf('id="land"')&&html.indexOf('id="land"')<html.indexOf('id="koumu"'),'Koumu section must follow the own land section');
   assert(html.indexOf('id="koumu"')<html.indexOf('id="voice"'),'Koumu section must precede the voice section');
   assert.equal((built.match(/<li><a href="lots-preview\.html\?view=list">/g)||[]).length,3,'Own land section must show three lots linking to the land list');

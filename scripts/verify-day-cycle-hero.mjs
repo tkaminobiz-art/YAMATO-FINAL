@@ -29,7 +29,7 @@ export function verifyDayCycleHero(html){
  for(const text of ['自社分譲地','自社一貫体制','一括仕入れ'])assert(reasons.includes(text),`Missing reason: ${text}`);
  // 2026-12-04 議事録の新構成: FV直下は「会社の魅力」(#appeal)。旧約束カードは置き換え、見出しは改修案どおり後続の節へ移す。
  const appeal=html.match(/<section\b[^>]*id="appeal"[\s\S]*?<\/section>/)?.[0];
- assert(appeal&&appeal.includes('えっ、この金額で、'),'Retain the approved company-appeal headline below the FV');
+ assert(appeal&&appeal.includes('あきらめかけた方にこそ、')&&appeal.includes('ご相談ください。'),'Retain the approved company-appeal headline (2026-12-06) below the FV');
  const js=readFileSync(player,'utf8');
  for(const capability of ['navigator.connection?.saveData','prefers-reduced-motion','visibilitychange','IntersectionObserver'])assert(js.includes(capability),`FV preference/lifecycle handler missing: ${capability}`);
  return {player:1,video:1,stills:6,loopSeconds:18,automatic:true,manualControls:0};
