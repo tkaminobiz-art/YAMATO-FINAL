@@ -424,7 +424,7 @@
       <div class="contact-row">
         <div class="contact-row__label">LINEでのご相談<small>夜間もお気軽にどうぞ</small></div>
         <div class="contact-row__action">
-          <a class="btn-form" style="background:#06C755;box-shadow:0 6px 22px rgba(6,199,85,.3)" href="contact.html#line">LINEで友だち追加<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn-form" style="background:#06C755;box-shadow:0 6px 22px rgba(6,199,85,.3)" href="https://lin.ee/ryZ9EPi" target="_blank" rel="noopener noreferrer" data-line-place="menu">LINEで友だち追加<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -460,15 +460,15 @@
       <div class="porch__lineblk" id="line">
         <div class="porch__linebody">
           <span class="k">LINEのご案内</span>
-          <a class="linebtn" id="lineBtn" href="#" aria-disabled="true">
+          <a class="linebtn" id="lineBtn" href="https://lin.ee/ryZ9EPi" target="_blank" rel="noopener noreferrer" data-line-place="contact_page">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.36 1.5 11.1c0 4.25 3.74 7.81 8.79 8.49.34.07.81.23.93.52.1.27.07.68.03.95l-.15.9c-.04.27-.21 1.05.92.57 1.13-.47 6.1-3.6 8.33-6.16 1.53-1.68 2.15-3.39 2.15-5.27 0-4.74-4.7-8.6-10.5-8.6z"/></svg>
             LINEで友だち追加
-            <span class="soon" id="lineSoon">準備中</span>
+            
           </a>
-          <p class="porch__linenote">LINEでのご相談は準備中です。お電話でお問い合わせください。</p>
+          <p class="porch__linenote">見学のご予約やご質問は LINE でも承ります。定休日や夜間もメッセージを受け付けています。お返事は営業時間（9:00〜19:00）にいたします。</p>
         </div>
         <div class="lineqr" id="lineQr" aria-label="LINE友だち追加QRコード">
-          <span class="ph"><b>QR</b>準備中</span>
+          <img src="assets/top-renewal/line-20261206/line-qr.png" alt="LINE友だち追加QRコード" width="120" height="120">
         </div>
       </div>
     </div>
@@ -618,8 +618,8 @@
 
   /* ---- LINE公式: QR/URLが届いたらここに設定（LINE_URL='https://lin.ee/xxxx' /
          QR画像を assets/contact/line_qr.png に配置）。未設定の間は「準備中」表示。 ---- */
-  var LINE_URL='';
-  var LINE_QR='assets/contact/line_qr.png';
+  var LINE_URL='https://lin.ee/ryZ9EPi';
+  var LINE_QR='assets/top-renewal/line-20261206/line-qr.png';
   (function(){
     var btn=d.getElementById('lineBtn'), soon=d.getElementById('lineSoon'), qr=d.getElementById('lineQr');
     if(LINE_URL){
@@ -785,5 +785,6 @@
   window.addEventListener('pageshow',function(event){if(event.persisted)closeMenu(false);});
 })();
 </script>
+<script src="assets/top-renewal/appeal-line-20261206/line-track.js" defer></script>
 </body>
 </html>
