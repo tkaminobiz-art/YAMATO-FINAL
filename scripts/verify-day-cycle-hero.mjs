@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
 export function verifyDayCycleHero(html){
- const hero=html.match(/<section class="gf-hero"[\s\S]*?<\/section>/)?.[0];
+ const hero=html.match(/<section class="gf-hero[^"]*"[\s\S]*?<\/section>/)?.[0];
  assert(hero,'Canonical day-cycle FV missing');
  const player='assets/top-renewal/generated-fv-20260909/cycle.js';
  assert.equal(html.split(`src="${player}"`).length-1,1,'Load the accepted FV player once');
@@ -19,7 +19,14 @@ export function verifyDayCycleHero(html){
   const path='assets/top-renewal/fv-day-cycle-2026/'+file;
   assert(hero.includes(path)&&existsSync(path),`Missing approved FV media: ${path}`);
  }
- for(const text of ['2026年7月10日現在','data-built-count="770"','href="#appeal"'])assert(hero.includes(text),`Missing FV evidence or reading route: ${text}`);
+ // 2026-12-06 採用: FVは額装した映像＋お客様の言葉＋価格の銘板。770棟はFV直下の帯(#built)、その下に理由3つ(#reasons)。
+ for(const text of ['えっ、この金額で、','モデルハウスにご来場いただいた','2,680','2,380','税込・建物本体価格'])assert(hero.includes(text),`Missing approved FV copy or price: ${text}`);
+ const built=html.match(/<section class="rc26"[\s\S]*?<\/section>/)?.[0];
+ assert(built,'770 band below the FV missing');
+ for(const text of ['2026年7月10日現在','data-built-count="770"'])assert(built.includes(text),`Missing 770 evidence: ${text}`);
+ const reasons=html.match(/<section class="rs26"[\s\S]*?<\/section>/)?.[0];
+ assert(reasons&&html.indexOf('class="rc26"')<html.indexOf('class="rs26"')&&html.indexOf('class="rs26"')<html.indexOf('id="appeal"'),'Reasons must follow the 770 band and precede the company appeal');
+ for(const text of ['自社分譲地','自社一貫体制','一括仕入れ'])assert(reasons.includes(text),`Missing reason: ${text}`);
  // 2026-12-04 議事録の新構成: FV直下は「会社の魅力」(#appeal)。旧約束カードは置き換え、見出しは改修案どおり後続の節へ移す。
  const appeal=html.match(/<section\b[^>]*id="appeal"[\s\S]*?<\/section>/)?.[0];
  assert(appeal&&appeal.includes('えっ、この金額で、'),'Retain the approved company-appeal headline below the FV');
