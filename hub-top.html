@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>入口型TOP（プレビュー）｜株式会社やまと不動産</title>
+  <!--
+    このページは参考サイトのデザインにインスパイアされたオリジナル実装です。
+    デザイン要素（レイアウト・配色・余白設計）を参考にしていますが、
+    コードはすべてゼロから書かれており、参考サイトのコードを複製したものではありません。
+    文章・写真はすべて、やまと不動産のものです。
+  -->
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/top-renewal/art-direction/garden-exterior-2000.webp">
+  <!-- 12/5 たかひろさん指示：Google Fontsなど無料の書体は使ってよい。参考サイトと同じ Jost（英字・数字）と Zen Kaku Gothic New（ヘッダーのメニュー・小さなラベル）を読み込む -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+  <link rel="stylesheet" href="assets/hub-top/style.css?v=20261205c">
+</head>
+<body>
+<a class="hb-skip" href="#main">本文へ移動</a>
+
+<header class="hb-header" id="hbHeader">
+  <a class="hb-brand" href="index.html" aria-label="株式会社やまと不動産 トップへ">
+    <img src="assets/brand/logo_original.png" alt="株式会社やまと不動産" width="293" height="65">
+  </a>
+  <nav class="hb-nav" aria-label="グローバルナビゲーション">
+    <a href="#standard">標準装備</a>
+    <a href="#land">分譲地</a>
+    <a href="#works">施工事例</a>
+    <a href="#lineup">花と風</a>
+    <a href="#voice">お客様の声</a>
+    <a href="company.html">会社案内</a>
+  </nav>
+  <div class="hb-tabs">
+    <a class="hb-tab hb-tab--lime" href="contact.html?type=docs">資料請求<i aria-hidden="true">↗</i></a>
+    <a class="hb-tab hb-tab--ink" href="contact.html?type=reserve"><span>来場予約</span><i aria-hidden="true">↗</i></a>
+  </div>
+  <button class="hb-menu-btn hb-menu-btn--sp" type="button" aria-controls="hbMenu" aria-expanded="false" data-menu-open><span class="hb-burger" aria-hidden="true"></span><span class="hb-menu-btn__t">MENU</span></button>
+</header>
+
+<!-- PC：左端のメニュー -->
+<div class="hb-rail" aria-hidden="false">
+  <button class="hb-menu-btn" type="button" aria-controls="hbMenu" aria-expanded="false" data-menu-open><span class="hb-burger" aria-hidden="true"></span><span class="hb-menu-btn__t">MENU</span></button>
+  <span class="hb-rail__scroll" aria-hidden="true">SCROLL</span>
+</div>
+
+<div class="hb-menu" id="hbMenu" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+  <button class="hb-menu__close" type="button" data-menu-close aria-label="メニューを閉じる"><span aria-hidden="true">×</span></button>
+  <nav class="hb-menu__nav" aria-label="メニュー">
+    <a href="#standard">上質な標準装備</a>
+    <a href="#price">この価格の理由</a>
+    <a href="#land">自社の分譲地</a>
+    <a href="#sim">土地と建物の合計</a>
+    <a href="#works">施工事例</a>
+    <a href="#lineup">花と風</a>
+    <a href="#design">設計</a>
+    <a href="#staff">工務・アフター</a>
+    <a href="#voice">お客様の声</a>
+    <a href="#faq">よくある質問</a>
+    <a href="company.html">会社案内</a>
+  </nav>
+  <div class="hb-menu__cta">
+    <a class="hb-pill hb-pill--lime" href="contact.html?type=reserve">来場予約<i aria-hidden="true">↗</i></a>
+    <a class="hb-pill hb-pill--line" href="contact.html?type=docs">資料請求<i aria-hidden="true">↗</i></a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- 1 ファーストビュー：家の写真いっぱいに、ひとこと -->
+  <section class="hb-fv" aria-labelledby="fvTitle">
+    <div class="hb-fv__media">
+      <img src="assets/top-renewal/art-direction/garden-exterior-2000.webp" alt="青空の下、植栽と石積みの外構に囲まれた黒い外壁の二階建て" width="2000" height="1500" fetchpriority="high">
+    </div>
+    <div class="hb-fv__copy">
+      <p class="hb-fv__eyebrow">奈良・京都南部の家づくり</p>
+      <h1 id="fvTitle" class="hb-fv__title"><span class="hb-ph">えっ、この金額で、</span><span class="hb-ph">ここまでの家が</span><span class="hb-ph">建つんですか？</span></h1>
+    </div>
+    <dl class="hb-fv__prices">
+      <div><dt><b>花</b>31坪</dt><dd><span class="hb-num">2,680</span>万円</dd></div>
+      <div><dt><b>風</b>30坪</dt><dd><span class="hb-num">2,380</span>万円</dd></div>
+      <p class="hb-fv__note">税込・建物本体価格（土地代は別）</p>
+    </dl>
+  </section>
+
+  <!-- 2 お知らせ（明・灰） -->
+  <section class="hb-info" aria-labelledby="infoTitle">
+    <div class="hb-info__inner">
+      <h2 id="infoTitle" class="hb-info__title">Information</h2>
+      <ul class="hb-info__list">
+        <li><time datetime="2026-08-30">2026.08.30</time><a href="lots-preview.html?view=list">「花鳥風月やまとの家～法蓮町～」販売情報を更新しました</a></li>
+        <li><time datetime="2026-08-30">2026.08.30</time><a href="lots-preview.html?view=list">「花鳥風月やまとの家～船橋町～」全3区画の販売情報を更新しました</a></li>
+      </ul>
+      <a class="hb-pill hb-pill--line" href="lots-preview.html?view=list">お知らせ一覧<i aria-hidden="true">↗</i></a>
+    </div>
+  </section>
+
+  <!-- 3 会社の魅力：770棟と、全部自社（明・方眼） -->
+  <section class="hb-sec hb-grid-bg hb-intro" id="record" aria-labelledby="introTitle">
+    <div class="hb-wrap hb-intro__grid">
+      <div class="hb-intro__photos" aria-hidden="true">
+        <img data-reveal src="assets/top-renewal/appeal-20261204/design-meeting.webp" alt="" width="520" height="390" loading="lazy" decoding="async">
+        <img data-reveal src="assets/top-renewal/appeal-20261204/team-meeting.webp" alt="" width="736" height="552" loading="lazy" decoding="async">
+        <img data-reveal src="assets/top-renewal/appeal-20261204/site-check.webp" alt="" width="602" height="401" loading="lazy" decoding="async">
+      </div>
+      <div class="hb-intro__text">
+        <div class="hb-count" data-reveal>
+          <p class="hb-count__k">これまでに建てた家</p>
+          <p class="hb-count__v" aria-label="770棟以上"><span class="hb-num" data-count="770" aria-hidden="true">770</span><span class="hb-count__u" aria-hidden="true">棟以上</span></p>
+          <p class="hb-count__as">2026年7月10日現在</p>
+        </div>
+        <h2 id="introTitle" class="hb-h2" data-reveal><span class="hb-ph">土地から、住んだ後まで。</span><span class="hb-ph">全部、自社でやっています。</span></h2>
+        <svg class="hb-tail" viewBox="0 0 320 16" aria-hidden="true"><path d="M0 8H150l10 7 10-7h150" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        <p data-reveal><mark>大工も、設計士も、当社の社員です。</mark><br>創業は2011年。<br><br>間に別の会社が入らないので、<br class="hb-pc"><mark>お客様のお話が、最後までそのまま伝わります。</mark></p>
+        <ol class="hb-steps" aria-label="自社で担当している工程" data-reveal>
+          <li>仕入れ</li><li>造成</li><li>区画割り</li><li>設計</li><li>施工</li><li>外構</li><li>アフター</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 3つの強みの入口（鮮やかな黄緑の帯・ベント状のタイル） -->
+  <section class="hb-band" aria-labelledby="bandTitle">
+    <div class="hb-wrap">
+      <h2 id="bandTitle" class="hb-band__label">やまと不動産の家づくり<span>[ strengths ]</span></h2>
+      <div class="hb-bento">
+        <a class="hb-tile hb-tile--main" href="#standard" data-reveal>
+          <img src="assets/speech-top/sakyo-ldk-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="hb-tile__no">01</span>
+          <span class="hb-tile__body"><span class="hb-tile__k">上質な標準装備</span><span class="hb-tile__t">「これも、<br>標準なんですか？」</span></span>
+          <i class="hb-tile__arrow" aria-hidden="true">↗</i>
+        </a>
+        <a class="hb-tile" href="#land" data-reveal>
+          <img src="assets/top-renewal/appeal-20261204/l_tanabe.webp" alt="" width="640" height="480" loading="lazy" decoding="async">
+          <span class="hb-tile__no">02</span>
+          <span class="hb-tile__body"><span class="hb-tile__t">自社の分譲地</span><span class="hb-tile__s">常時150区画ほどを保有</span></span>
+          <i class="hb-tile__arrow" aria-hidden="true">↗</i>
+        </a>
+        <a class="hb-tile" href="#price" data-reveal>
+          <img src="assets/top-renewal/real-photo/payment-802.webp" alt="" width="802" height="535" loading="lazy" decoding="async">
+          <span class="hb-tile__no">03</span>
+          <span class="hb-tile__body"><span class="hb-tile__t">この価格の理由</span><span class="hb-tile__s">届けるまでの費用を乗せていません</span></span>
+          <i class="hb-tile__arrow" aria-hidden="true">↗</i>
+        </a>
+        <a class="hb-tile" href="#promise" data-reveal>
+          <img src="assets/top-renewal/appeal-20261204/design-meeting.webp" alt="" width="520" height="390" loading="lazy" decoding="async">
+          <span class="hb-tile__no">04</span>
+          <span class="hb-tile__body"><span class="hb-tile__t">契約金額のまま</span><span class="hb-tile__s">ご契約の後から金額が増えません</span></span>
+          <i class="hb-tile__arrow" aria-hidden="true">↗</i>
+        </a>
+        <a class="hb-tile" href="#sim" data-reveal>
+          <img src="assets/top-renewal/appeal-20261204/l_nabata.webp" alt="" width="640" height="480" loading="lazy" decoding="async">
+          <span class="hb-tile__no">05</span>
+          <span class="hb-tile__body"><span class="hb-tile__t">土地＋建物の合計</span><span class="hb-tile__s">30秒でわかるシミュレーター</span></span>
+          <i class="hb-tile__arrow" aria-hidden="true">↗</i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 標準装備（暗・深緑） -->
+  <section class="hb-sec hb-dark hb-std" id="standard" aria-labelledby="stdTitle">
+    <div class="hb-wrap">
+      <header class="hb-head hb-head--split" data-reveal>
+        <div>
+          <p class="hb-kicker"><span>01</span>上質な標準装備</p>
+          <h2 id="stdTitle" class="hb-h2 hb-h2--xl">「これも、<br class="hb-sp">標準なんですか？」</h2>
+        </div>
+        <p class="hb-head__lead"><span class="hb-ph">モデルハウスにお越しのお客様から、</span><span class="hb-ph">何度もいただく言葉です。</span></p>
+      </header>
+      <div class="hb-std__grid">
+        <figure class="hb-std__card hb-std__card--main" data-reveal>
+          <img src="assets/top-renewal/appeal-20261204/kitchen.webp" alt="モデルハウスのキッチン。黒い天板のキッチンと一枚板のカウンター" width="1920" height="1280" loading="lazy" decoding="async">
+          <figcaption><span>キッチン</span>花｜クリナップ　風｜LIXIL</figcaption>
+        </figure>
+        <figure class="hb-std__card" data-reveal>
+          <img src="assets/top-renewal/appeal-20261204/std-bath.webp" alt="モデルハウスの浴室" width="1100" height="619" loading="lazy" decoding="async">
+          <figcaption><span>浴室</span>TOTO サザナ</figcaption>
+        </figure>
+        <figure class="hb-std__card" data-reveal>
+          <img src="assets/top-renewal/appeal-20261204/std-wall.webp" alt="横目地のある外壁材のアップ" width="1100" height="619" loading="lazy" decoding="async">
+          <figcaption><span>外壁</span>旭化成 ヘーベルパワーボード 厚さ37mm</figcaption>
+        </figure>
+      </div>
+      <ul class="hb-std__list" data-reveal>
+        <li><span>窓</span>LIXIL サーモスL</li>
+        <li><span>断熱材</span>アクアフォーム LITE</li>
+        <li><span>玄関（花）</span>顔認証の親子ドア</li>
+        <li><span>窓ガラス（花）</span>防犯ガラス</li>
+      </ul>
+      <div class="hb-std__proof" data-reveal>
+        <p class="hb-std__state"><span class="hb-ph">モデルハウスは、</span><span class="hb-ph">標準の仕様で建てています。</span></p>
+        <p><span class="hb-ph">見ていただいた家が、</span><span class="hb-ph">そのまま皆さまの家になります。</span></p>
+        <a class="hb-pill hb-pill--lime" href="contact.html?type=reserve">標準仕様の家を見学する<i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 価格の理由（明・方眼） -->
+  <section class="hb-sec hb-grid-bg hb-price" id="price" aria-labelledby="priceTitle">
+    <div class="hb-wrap">
+      <header class="hb-head hb-head--split" data-reveal>
+        <div>
+          <p class="hb-kicker"><span>03</span>この価格の理由</p>
+          <h2 id="priceTitle" class="hb-h2 hb-h2--xl"><span class="hb-ph">家にかかるお金は、</span><span class="hb-ph">大手と変わりません。</span><br><mark><span class="hb-ph">違うのは、</span><span class="hb-ph">届けるまでの費用です。</span></mark></h2>
+        </div>
+        <div class="hb-price__tags">
+          <p><span>花<small>31坪</small></span><b class="hb-num">2,680</b>万円</p>
+          <p><span>風<small>30坪</small></span><b class="hb-num">2,380</b>万円</p>
+          <small>税込・建物本体価格（土地代は別）</small>
+        </div>
+      </header>
+      <ol class="hb-reasons">
+        <li data-reveal><span class="hb-reasons__no">01</span><h3>仲介手数料なし</h3><p>自社分譲地のため、土地の仲介手数料はかかりません。</p></li>
+        <li data-reveal><span class="hb-reasons__no">02</span><h3>工事しやすい分譲地</h3><p>工事車両が入れる道路や作業スペースまで考えて造成しています。</p></li>
+        <li data-reveal><span class="hb-reasons__no">03</span><h3>地盤改良費は当社負担</h3><p>地盤の改良工事が必要になった場合も、当社が負担します。</p></li>
+        <li data-reveal><span class="hb-reasons__no">04</span><h3>中間マージンなし</h3><p>設計から施工まで自社で行うため、下請け会社への中間マージンがかかりません。</p></li>
+        <li data-reveal><span class="hb-reasons__no">05</span><h3>つなぎ融資の負担を軽減</h3><p>土地と建物をセットでご提供するため、つなぎ融資の負担を抑えられます。</p></li>
+        <li data-reveal><span class="hb-reasons__no">06</span><h3>現場管理費の上乗せなし</h3><p>お見積もりに表れない形で、費用を上乗せすることはありません。</p></li>
+        <li data-reveal><span class="hb-reasons__no">07</span><h3>建材・設備の一括仕入れ</h3><p>一括で大量に仕入れることで、仕入れ価格を抑えています。</p></li>
+        <li data-reveal><span class="hb-reasons__no">08</span><h3>大規模な広告なし</h3><p>テレビCMなどを行わず、広告費を抑えています。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7 契約金額のまま（暗・墨） -->
+  <section class="hb-sec hb-ink hb-promise" id="promise" aria-labelledby="promiseTitle">
+    <div class="hb-wrap hb-promise__grid">
+      <div data-reveal>
+        <p class="hb-kicker"><span>04</span>明快なお見積もり</p>
+        <h2 id="promiseTitle" class="hb-h2 hb-h2--xl"><span class="hb-ph">ご契約の後から、</span><span class="hb-ph">金額が増えることは</span><span class="hb-ph">ありません。</span></h2>
+        <p><span class="hb-ph">はじめから良い設備を標準でご用意しているため、</span><span class="hb-ph">打ち合わせを重ねても、</span><span class="hb-ph">あとから設備を足していく必要がありません。</span></p>
+        <p class="hb-small">ご契約後に間取りや仕様の変更・追加をご希望の場合は、内容と費用をご確認いただいたうえで進めます。</p>
+      </div>
+      <ul class="hb-promise__voices" aria-label="お客様の声">
+        <li data-reveal><p>実際に掛かる本当の費用を提示して頂ける点が魅力的でした。</p><span>奈良市 S様邸</span></li>
+        <li data-reveal><p>オプション工事については、一つ一つの値段設定表があったので、資金計画がしやすい点も良かったです。</p><span>奈良市 N様邸</span></li>
+        <li data-reveal><p>どれが標準仕様ＯＲオプションなのか、はっきり教えてくれたのが好印象でした。</p><span>奈良市 A様邸</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8 見学のご案内バナー（明・灰・縦の線） -->
+  <section class="hb-sec hb-gray hb-cols hb-cta" aria-label="モデルハウス見学のご案内">
+    <div class="hb-wrap">
+      <a class="hb-banner" href="contact.html?type=reserve" data-reveal>
+        <img src="assets/works/sakyo_living_03.webp" alt="" width="2200" height="1467" loading="lazy" decoding="async">
+        <span class="hb-banner__tag">見学無料・予約制</span>
+        <span class="hb-banner__t">モデルハウス見学</span>
+        <span class="hb-banner__s">標準仕様の家を、実際に歩いてご覧ください。</span>
+        <span class="hb-banner__go">ご予約はこちら<i aria-hidden="true">→</i></span>
+      </a>
+      <p class="hb-cta__video"><a href="https://www.instagram.com/reel/DeqO7zKvFCp/" target="_blank" rel="noopener">ルームツアーの動画を見る（Instagram）<i aria-hidden="true">↗</i></a></p>
+    </div>
+  </section>
+
+  <!-- 9 土地（暗・深緑）＋30秒シミュレーター -->
+  <section class="hb-sec hb-dark hb-land" id="land" aria-labelledby="landTitle">
+    <div class="hb-wrap">
+      <header class="hb-head hb-head--split" data-reveal>
+        <div>
+          <p class="hb-kicker"><span>02</span>自社の分譲地</p>
+          <h2 id="landTitle" class="hb-h2 hb-h2--xl"><span class="hb-ph">土地は、</span><span class="hb-ph">私たちが持っています。</span></h2>
+        </div>
+        <p class="hb-head__lead"><span class="hb-ph">家づくりで最初につまずくのは、</span><span class="hb-ph">家ではなく土地です。</span><span class="hb-ph">土地と建物を、同じ担当者に</span><span class="hb-ph">まとめてご相談いただけます。</span></p>
+      </header>
+      <dl class="hb-land__facts" data-reveal>
+        <div><dt>保有する分譲地</dt><dd>常時<span class="hb-num">150</span>区画ほど</dd></div>
+        <div><dt>販売中</dt><dd><span class="hb-num">30</span>か所以上</dd></div>
+        <div><dt>自社分譲地の仲介手数料</dt><dd><span class="hb-num">0</span>円</dd></div>
+      </dl>
+
+      <div class="hb-sim" id="sim" data-reveal>
+        <div class="hb-sim__head">
+          <p class="hb-sim__kicker">30秒でわかる</p>
+          <h3 class="hb-sim__title">土地と建物の合計</h3>
+        </div>
+        <div class="hb-sim__body">
+          <fieldset class="hb-sim__step">
+            <legend><span>1</span>エリアを選ぶ</legend>
+            <div class="hb-sim__chips" id="simArea" role="radiogroup" aria-label="エリア"></div>
+          </fieldset>
+          <fieldset class="hb-sim__step">
+            <legend><span>2</span>家を選ぶ</legend>
+            <div class="hb-sim__chips hb-sim__chips--house" id="simHouse" role="radiogroup" aria-label="家">
+              <button type="button" role="radio" aria-checked="true" data-house="hana"><b>花</b>31坪・2,680万円</button>
+              <button type="button" role="radio" aria-checked="false" data-house="kaze"><b>風</b>30坪・2,380万円</button>
+            </div>
+          </fieldset>
+          <div class="hb-sim__result" aria-live="polite">
+            <p class="hb-sim__formula"><span>土地 <b id="simLand">1,180</b>万円〜</span><span class="hb-sim__op">＋</span><span>建物「<b id="simHouseName">花</b>」<b id="simHousePrice">2,680</b>万円</span></p>
+            <p class="hb-sim__total"><span class="hb-sim__eq">合計</span><b class="hb-num" id="simTotal">3,860</b><span class="hb-sim__unit">万円〜<small>（税込）</small></span></p>
+            <p class="hb-sim__count"><span id="simCity">奈良市</span>で掲載中の分譲地　<b id="simSites">18</b>か所</p>
+            <a class="hb-pill hb-pill--lime" href="lots-preview.html?view=list">分譲地の一覧を見る<i aria-hidden="true">↗</i></a>
+          </div>
+        </div>
+        <p class="hb-sim__note">合計金額は、そのエリアで最も価格の低い区画の土地代金と、建物の本体価格（税込）を合わせたものです。外構・諸費用は含みません。土地の価格は2026年12月4日時点のSUUMO掲載情報によります。</p>
+      </div>
+
+      <div class="hb-lots">
+        <article class="hb-lot" data-reveal>
+          <img src="assets/top-renewal/appeal-20261204/l_tanabe.webp" alt="京田辺市田辺勇田の分譲地の現地写真" width="640" height="480" loading="lazy" decoding="async">
+          <div class="hb-lot__body">
+            <h3>京田辺市田辺勇田</h3>
+            <p class="hb-lot__calc">土地 2,280万円〜 ＋ 建物「花」2,680万円</p>
+            <p class="hb-lot__total">合計<b class="hb-num">4,960</b>万円〜<small>（税込）</small></p>
+            <p class="hb-lot__access">近鉄京都線「新田辺」駅 徒歩6分</p>
+          </div>
+        </article>
+        <article class="hb-lot" data-reveal>
+          <img src="assets/top-renewal/appeal-20261204/l_nabata.webp" alt="生駒市中菜畑2丁目の分譲地の現地写真" width="640" height="480" loading="lazy" decoding="async">
+          <div class="hb-lot__body">
+            <h3>生駒市中菜畑2丁目</h3>
+            <p class="hb-lot__calc">土地 1,880万円〜 ＋ 建物「花」2,680万円</p>
+            <p class="hb-lot__total">合計<b class="hb-num">4,560</b>万円〜<small>（税込）</small></p>
+            <p class="hb-lot__access">近鉄生駒線「菜畑」駅 徒歩9分</p>
+          </div>
+        </article>
+        <article class="hb-lot" data-reveal>
+          <img src="assets/top-renewal/appeal-20261204/l_komyo.webp" alt="生駒市小明町の造成済みの分譲地" width="640" height="480" loading="lazy" decoding="async">
+          <div class="hb-lot__body">
+            <h3>生駒市小明町</h3>
+            <p class="hb-lot__calc">土地 1,880万円 ＋ 建物「花」2,680万円</p>
+            <p class="hb-lot__total">合計<b class="hb-num">4,560</b>万円<small>（税込）</small></p>
+            <p class="hb-lot__access">近鉄奈良線「東生駒」駅 バス6分・稲倉バス停 徒歩7分</p>
+          </div>
+        </article>
+      </div>
+      <p class="hb-land__note">合計金額は、最も価格の低い区画の土地代金と建物「花」の本体価格（税込）を合わせたものです。外構・諸費用は含みません。価格は2026年12月4日時点のものです。</p>
+      <div class="hb-land__foot" data-reveal>
+        <blockquote class="hb-quote">
+          <p>２年近く土地を探していたのですが、なかなか思うような土地が見つかりませんでした。そしてやっと見つけた納得のいく土地がやまと不動産の分譲地でした。</p>
+          <footer>奈良市 M様邸</footer>
+        </blockquote>
+        <div class="hb-land__btns">
+          <a class="hb-pill hb-pill--lime" href="lots-preview.html?view=list">分譲地を探す<i aria-hidden="true">↗</i></a>
+          <a class="hb-pill hb-pill--wline" href="contact.html?type=request">希望の条件を伝える<i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 施工事例（明） -->
+  <section class="hb-sec hb-works" id="works" aria-labelledby="worksTitle">
+    <div class="hb-wrap">
+      <header class="hb-label-head" data-reveal>
+        <h2 id="worksTitle" class="hb-label">施工事例<span>[ works ]</span></h2>
+        <a class="hb-pill hb-pill--line" href="works.html">施工事例 一覧<i aria-hidden="true">↗</i></a>
+      </header>
+    </div>
+    <a class="hb-feature" href="works.html#home" data-reveal>
+      <span class="hb-feature__photo"><img src="assets/works/jittei_living_02.webp" alt="奈良市の注文住宅。黒いキッチンと木の床" width="2200" height="1238" loading="lazy" decoding="async"></span>
+      <span class="hb-feature__body">
+        <span class="hb-feature__place">奈良市｜注文住宅</span>
+        <span class="hb-feature__t">黒いキッチンと木の床</span>
+        <span class="hb-tags"><span>#注文住宅</span><span>#黒いキッチン</span><span>#木の床</span></span>
+        <i class="hb-arrow" aria-hidden="true">↗</i>
+      </span>
+    </a>
+    <div class="hb-cards">
+      <a class="hb-card" href="works.html#saki" data-reveal>
+        <span class="hb-card__photo"><img src="assets/works/20260907/saki-5766-thumb.webp" alt="佐紀町の平屋のテラスに面したダイニング" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="hb-card__place">奈良市｜平屋</span>
+        <span class="hb-card__t">佐紀町の平屋</span>
+        <span class="hb-tags"><span>#平屋</span><span>#木目の天井</span><span>#テラス</span></span>
+        <i class="hb-arrow" aria-hidden="true">↗</i>
+      </a>
+      <a class="hb-card" href="works.html#shijo" data-reveal>
+        <span class="hb-card__photo"><img src="assets/works/20260907/shijo-5908-thumb.webp" alt="四条大路の建売住宅の夜の外観" width="800" height="600" loading="lazy" decoding="async"></span>
+        <span class="hb-card__place">奈良市｜建売住宅</span>
+        <span class="hb-card__t">四条大路の建売住宅</span>
+        <span class="hb-tags"><span>#建売住宅</span><span>#夜の外観</span><span>#書斎</span></span>
+        <i class="hb-arrow" aria-hidden="true">↗</i>
+      </a>
+      <a class="hb-card" href="works.html#models" data-reveal>
+        <span class="hb-card__photo"><img src="assets/works/sakyo_ext_02.webp" alt="左京モデルハウスの外観。黒い外壁と木の縦格子" width="2200" height="1467" loading="lazy" decoding="async"></span>
+        <span class="hb-card__place">奈良市｜モデルハウス</span>
+        <span class="hb-card__t">左京モデルハウス</span>
+        <span class="hb-tags"><span>#花</span><span>#吹き抜け</span><span>#木格子</span></span>
+        <i class="hb-arrow" aria-hidden="true">↗</i>
+      </a>
+      <a class="hb-card" href="works.html#models" data-reveal>
+        <span class="hb-card__photo"><img src="assets/works/miyamaki_living_01.webp" alt="三山木モデルハウスのLDK。黒いソファと隣接する和室" width="2200" height="1467" loading="lazy" decoding="async"></span>
+        <span class="hb-card__place">モデルハウス</span>
+        <span class="hb-card__t">三山木モデルハウス</span>
+        <span class="hb-tags"><span>#和室</span><span>#リビング</span></span>
+        <i class="hb-arrow" aria-hidden="true">↗</i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 11 建物のつくり（暗・墨） -->
+  <section class="hb-sec hb-ink hb-build" id="build" aria-labelledby="buildTitle">
+    <div class="hb-wrap hb-build__grid">
+      <div class="hb-build__photo" data-reveal>
+        <img src="assets/top-renewal/appeal-20261204/site-check.webp" alt="建築中の木造の現場で、書類を手に構造を確かめる工務部の社員" width="602" height="401" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <p class="hb-kicker" data-reveal>建物のつくり</p>
+        <h2 id="buildTitle" class="hb-h2" data-reveal><span class="hb-ph">見えなくなるところにこそ、</span><span class="hb-ph">手をかけています。</span></h2>
+        <ol class="hb-build__list">
+          <li data-reveal><span>01</span><p>外壁材は、内側に空気が通るように張っています</p></li>
+          <li data-reveal><span>02</span><p>外壁の塗装は、推奨量10に対して12を目安に塗っています</p></li>
+          <li data-reveal><span>03</span><p>構造は、木造軸組工法に金物工法を組み合わせたハイブリッド工法です</p></li>
+          <li data-reveal><span>04</span><p>基礎と構造は、第三者の検査機関が検査します</p></li>
+          <li data-reveal><span>05</span><p>花・風ともに、耐震の最高等級です<small>「花」は、制振装置「エボルツ」を組み合わせます。</small></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 花と風（明・灰・方眼） -->
+  <section class="hb-sec hb-gray hb-grid-bg hb-lineup" id="lineup" aria-labelledby="lineupTitle">
+    <div class="hb-wrap">
+      <header class="hb-label-head" data-reveal>
+        <h2 id="lineupTitle" class="hb-label">花と風<span>[ lineup ]</span></h2>
+        <a class="hb-pill hb-pill--line" href="madori.html#plans">間取り・仕様を見る<i aria-hidden="true">↗</i></a>
+      </header>
+      <p class="hb-lineup__lead" data-reveal><span class="hb-ph">完全自由設計の「花」と、</span><span class="hb-ph">オリジナル仕様の「風」。</span></p>
+      <div class="hb-models">
+        <article class="hb-model" data-reveal>
+          <img src="assets/top-renewal/hana-concept-840.webp" srcset="assets/top-renewal/hana-concept-560.webp 560w,assets/top-renewal/hana-concept-840.webp 840w,assets/top-renewal/hana-concept-1280.webp 1280w" sizes="(max-width:767px) 92vw,46vw" alt="花の外観イメージ（生成画像）" width="840" height="560" loading="lazy" decoding="async">
+          <div class="hb-model__body">
+            <p class="hb-model__tag">最上位モデル｜完全自由設計</p>
+            <h3 class="hb-model__name">花<small>HANA</small></h3>
+            <p class="hb-model__price"><span>31坪・4LDK</span><b class="hb-num">2,680</b>万円<small>税込・建物本体</small></p>
+            <ul class="hb-model__spec"><li>クリナップのキッチン</li><li>顔認証の親子ドア</li><li>防犯ガラス</li><li>耐震等級3＋制振装置「エボルツ」</li></ul>
+          </div>
+        </article>
+        <article class="hb-model" data-reveal>
+          <img src="assets/top-renewal/kaze-concept-840.webp" srcset="assets/top-renewal/kaze-concept-560.webp 560w,assets/top-renewal/kaze-concept-840.webp 840w,assets/top-renewal/kaze-concept-1280.webp 1280w" sizes="(max-width:767px) 92vw,46vw" alt="風の外観イメージ（生成画像）" width="840" height="560" loading="lazy" decoding="async">
+          <div class="hb-model__body">
+            <p class="hb-model__tag">オリジナル仕様｜セミオーダー</p>
+            <h3 class="hb-model__name">風<small>KAZE</small></h3>
+            <p class="hb-model__price"><span>30坪・4LDK</span><b class="hb-num">2,380</b>万円<small>税込・建物本体</small></p>
+            <ul class="hb-model__spec"><li>LIXILのキッチン</li><li>一枚板の無垢のキッチンテーブル付き</li><li>長期優良住宅に対応</li><li>耐震等級3</li></ul>
+          </div>
+        </article>
+      </div>
+      <p class="hb-small">外観は生成画像によるイメージです。構造・断熱・外壁・屋根は花・風共通です。価格・面積・仕様は2026年12月時点のものです。</p>
+    </div>
+  </section>
+
+  <!-- 13 設計（暗・深緑） -->
+  <section class="hb-sec hb-dark hb-design" id="design" aria-labelledby="designTitle">
+    <div class="hb-wrap hb-design__grid">
+      <div data-reveal>
+        <p class="hb-kicker">設計</p>
+        <h2 id="designTitle" class="hb-h2"><span class="hb-ph">大手であきらめた間取りを、</span><span class="hb-ph">設計士と一緒に。</span></h2>
+        <p><span class="hb-ph">「花」は完全自由設計です。</span><span class="hb-ph">当社の設計士が最初の打ち合わせから同席し、</span><span class="hb-ph">一から間取りを考えます。</span></p>
+        <dl class="hb-design__facts">
+          <div><dt>間取りの打ち合わせ</dt><dd>約<span class="hb-num">3</span>か月</dd></div>
+          <div><dt>ショールーム</dt><dd>LIXIL・TOTO・クリナップに同行します</dd></div>
+        </dl>
+      </div>
+      <figure class="hb-design__photo" data-reveal>
+        <img src="assets/top-renewal/appeal-20261204/design-meeting.webp" alt="お客様と素材サンプルを見ながら話す設計担当者" width="520" height="390" loading="lazy" decoding="async">
+        <blockquote class="hb-quote hb-quote--card">
+          <p>担当者や設計士さんに相談しながら、理想通りのピットリビングが完成し、毎日この空間で一家団欒の時間が過ごせています。</p>
+          <footer>奈良市 S様邸　<a href="voice.html#v01">回答全文を読む</a></footer>
+        </blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 14 工務・アフター（明・角丸の大きなカード） -->
+  <section class="hb-sec hb-staff" id="staff" aria-labelledby="staffTitle">
+    <div class="hb-wrap">
+      <div class="hb-staffcard" data-reveal>
+        <div class="hb-staffcard__photo"><img src="assets/top-renewal/appeal-20261204/team-meeting.webp" alt="図面を囲んで打ち合わせをする社員" width="736" height="552" loading="lazy" decoding="async"></div>
+        <div class="hb-staffcard__body">
+          <p class="hb-kicker">工務・アフター</p>
+          <h2 id="staffTitle" class="hb-h2"><span class="hb-ph">家族のために、</span><span class="hb-ph">建てるように。</span></h2>
+          <p><span class="hb-ph">設計士が描いた図面を、</span><span class="hb-ph">自社の工務部が現場で形にしています。</span></p>
+          <ul class="hb-faces">
+            <li><img src="assets/top-renewal/appeal-20261204/staff-92140.webp" width="640" height="426" alt="" loading="lazy" decoding="async" style="object-position:54% 31%"><span>入江<small>工務部 責任者</small></span></li>
+            <li><img src="assets/top-renewal/appeal-20261204/staff-159106.webp" width="640" height="479" alt="" loading="lazy" decoding="async" style="object-position:25% 50%"><span>稲塚<small>工務部 部長</small></span></li>
+            <li><img src="assets/top-renewal/appeal-20261204/staff-58990.webp" width="640" height="426" alt="" loading="lazy" decoding="async" style="object-position:56% 29%"><span>澤<small>本店工務部</small></span></li>
+            <li><img src="assets/top-renewal/appeal-20261204/staff-258809.webp" width="640" height="480" alt="" loading="lazy" decoding="async" style="object-position:37% 50%"><span>尾田<small>工務部</small></span></li>
+          </ul>
+          <div class="hb-warranty">
+            <p class="hb-warranty__v">建物の保証　最長<b class="hb-num">30</b>年</p>
+            <p class="hb-small">はじめは10年。点検とメンテナンスを続けていただくと、10年ごとに延長できます。</p>
+          </div>
+          <a class="hb-pill hb-pill--line" href="staff.html">スタッフ紹介<i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 お客様の声（暗・墨） -->
+  <section class="hb-sec hb-ink hb-voice" id="voice" aria-labelledby="voiceTitle">
+    <div class="hb-wrap">
+      <header class="hb-label-head" data-reveal>
+        <h2 id="voiceTitle" class="hb-label">お客様の声<span>[ voice ]</span></h2>
+        <a class="hb-pill hb-pill--wline" href="voice.html">お客様の声 一覧<i aria-hidden="true">↗</i></a>
+      </header>
+      <ul class="hb-voices">
+        <li data-reveal><a href="voice.html#v01"><span class="hb-voices__cat">費用の説明</span><p>実際に掛かる本当の費用を提示して頂ける点が魅力的でした。</p><span class="hb-voices__who">奈良市 S様邸</span><i class="hb-arrow" aria-hidden="true">↗</i></a></li>
+        <li data-reveal><a href="voice.html#v02"><span class="hb-voices__cat">自由設計</span><p>希望の間取りを実現できるということが決め手の一つになりました。</p><span class="hb-voices__who">奈良市 N様邸</span><i class="hb-arrow" aria-hidden="true">↗</i></a></li>
+        <li data-reveal><a href="voice.html#v12"><span class="hb-voices__cat">担当者</span><p>家を売るというよりも、家族の家を建てるかのように親身になって……相談も聞いてくださり、ここで建てようと決めました。</p><span class="hb-voices__who">奈良市 I様邸</span><i class="hb-arrow" aria-hidden="true">↗</i></a></li>
+        <li data-reveal><a href="voice.html#v33"><span class="hb-voices__cat">完成後の対応</span><p>完成後もカーポートの設置や追加の外構工事で相談に乗ってもらっています。</p><span class="hb-voices__who">生駒市 H様邸</span><i class="hb-arrow" aria-hidden="true">↗</i></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 16 モデルハウス見学（写真） -->
+  <section class="hb-visit" id="visit" aria-labelledby="visitTitle">
+    <img class="hb-visit__bg" src="assets/speech-top/sakyo-ldk-2400.webp" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+    <div class="hb-wrap">
+      <div class="hb-visit__card" data-reveal>
+        <p class="hb-kicker">モデルハウス見学のご案内</p>
+        <h2 id="visitTitle" class="hb-h2"><span class="hb-ph">まずは、モデルハウスで</span><span class="hb-ph">実物をご覧ください。</span></h2>
+        <ul class="hb-visit__points">
+          <li>見学は無料・予約制です</li>
+          <li>土地のご相談も、同じ担当者が承ります</li>
+          <li>ご案内する会場は、ご予約の際にお知らせします</li>
+        </ul>
+        <div class="hb-visit__btns">
+          <a class="hb-pill hb-pill--ink hb-pill--lg" href="contact.html?type=reserve">来場を予約する<i aria-hidden="true">↗</i></a>
+          <a class="hb-pill hb-pill--line hb-pill--lg" href="contact.html?type=docs">資料を請求する<i aria-hidden="true">↗</i></a>
+        </div>
+        <p class="hb-visit__tel">お電話でのご相談 <a href="tel:0742361123">0742-36-1123</a><small>9:00〜19:00／火曜・水曜定休</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 通勤（明・方眼） -->
+  <section class="hb-sec hb-grid-bg hb-commute" id="commute" aria-labelledby="commuteTitle">
+    <div class="hb-wrap hb-commute__grid">
+      <div data-reveal>
+        <p class="hb-kicker">奈良からの通勤</p>
+        <h2 id="commuteTitle" class="hb-h2"><span class="hb-ph">大阪で働きながら、</span><span class="hb-ph">奈良に一戸建てを。</span></h2>
+        <p class="hb-commute__stat">奈良県に住んで働いている人の<br><mark>約<b class="hb-num">5</b>人に<b class="hb-num">1</b>人は、</mark>大阪で働いています。</p>
+        <p class="hb-small">奈良県に住む15歳以上の就業者が対象。2020年国勢調査／奈良県・大阪府公表値から算出</p>
+      </div>
+      <div class="hb-commute__times" data-reveal>
+        <p class="hb-commute__from">大阪難波から<small>平日夕方の快速急行の一例・乗り換えなし</small></p>
+        <ol>
+          <li><span>生駒</span><b class="hb-num">22</b>分</li>
+          <li><span>学園前</span><b class="hb-num">28</b>分</li>
+          <li><span>近鉄奈良</span><b class="hb-num">41</b>分</li>
+        </ol>
+        <p class="hb-small">駅間の所要時間です。列車・時間帯で異なります。勤務先から駅・駅から住まいの移動は含みません。</p>
+        <a class="hb-pill hb-pill--line" href="move-to-nara-preview.html">大阪・奈良のアクセスを見る<i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 SNS（暗・深緑・色のタイル） -->
+  <section class="hb-sec hb-dark hb-sns" aria-labelledby="snsTitle">
+    <div class="hb-wrap">
+      <h2 id="snsTitle" class="hb-label hb-label--sm">公式SNS<span>[ sns ]</span></h2>
+      <div class="hb-sns__tiles">
+        <a class="hb-sns__tile hb-sns__tile--ig" href="https://www.instagram.com/yamatonoie/" target="_blank" rel="noopener" data-reveal>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+          <span><b>Instagram</b>住まいの写真と動画</span><i aria-hidden="true">↗</i>
+        </a>
+        <a class="hb-sns__tile hb-sns__tile--yt" href="https://www.youtube.com/@user-ed2cw4tx9o" target="_blank" rel="noopener" data-reveal>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#e1251b"/></svg>
+          <span><b>YouTube</b>動画で家を見る</span><i aria-hidden="true">↗</i>
+        </a>
+        <a class="hb-sns__tile hb-sns__tile--tt" href="https://www.tiktok.com/@yamatofudosan" target="_blank" rel="noopener" data-reveal>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.3 3.3 0 1 1-3.3-3.3V8.1A6.1 6.1 0 1 0 16.8 14V8.6A6.6 6.6 0 0 0 21 10V7.2A4.3 4.3 0 0 1 16.8 3Z" fill="currentColor"/></svg>
+          <span><b>TikTok</b>短い動画で見る</span><i aria-hidden="true">↗</i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 よくある質問（明） -->
+  <section class="hb-sec hb-faq" id="faq" aria-labelledby="faqTitle">
+    <div class="hb-wrap hb-faq__grid">
+      <h2 id="faqTitle" class="hb-label hb-label--sm" data-reveal>よくある質問<span>[ faq ]</span></h2>
+      <div class="hb-faq__list" data-reveal>
+        <details><summary>ご契約後に追加料金は発生しますか？</summary><p>ご契約内容の変更がなければ、追加料金は発生しません。ご契約後の間取り・仕様の変更・追加には、別途費用がかかります。</p></details>
+        <details><summary>建物本体価格に含まれないものはありますか？</summary><p>土地代は別途必要です。カーテンレールと居室照明は含みません。敷地条件や選択仕様による別途費用は、ご契約前のお見積もりに明示します。</p></details>
+        <details><summary>土地だけのご相談もできますか？</summary><p>はい、承ります。自社分譲地のご紹介、お客様の所有地での建築のどちらにも対応しています。</p></details>
+        <details><summary>モデルハウスの見学に費用はかかりますか？</summary><p>無料・予約制です。ご来場前にご予約ください。</p></details>
+        <details><summary>見学後に営業連絡はありますか？</summary><p>必要な情報はお送りしますが、ご契約を急かすようなご連絡はいたしません。</p></details>
+        <details><summary>京都府南部でも建てられますか？</summary><p>対応しています。木津川市・京田辺市などは、宇治市の京都支店でも承ります。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 お支払いシミュレーション（暗・墨） -->
+  <section class="hb-sec hb-ink hb-pay" id="payment" aria-labelledby="payTitle">
+    <div class="hb-wrap hb-pay__grid">
+      <div class="hb-pay__photo" data-reveal><img src="assets/top-renewal/real-photo/payment-802.webp" alt="図面と電卓を使って確認する打ち合わせの手元" width="802" height="535" loading="lazy" decoding="async"></div>
+      <div data-reveal>
+        <p class="hb-kicker">お支払いシミュレーション</p>
+        <h2 id="payTitle" class="hb-h2"><span class="hb-ph">月々いくらで建てられるか、</span><span class="hb-ph">土地を選んで試算できます。</span></h2>
+        <p><span class="hb-ph">販売中の分譲地と、花・風を選ぶだけ。</span><span class="hb-ph">金融機関ごとの金利で、</span><span class="hb-ph">月々の返済額の目安をご確認いただけます。</span></p>
+        <a class="hb-pill hb-pill--lime hb-pill--lg" href="lots-preview.html?view=estimate">お支払いを試算する<i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 締め（夜の写真） -->
+  <section class="hb-close" aria-labelledby="closeTitle">
+    <img class="hb-close__bg" src="assets/works/20260907/shijo-5908.webp" alt="" width="1920" height="1440" loading="lazy" decoding="async">
+    <div class="hb-wrap hb-close__inner" data-reveal>
+      <h2 id="closeTitle" class="hb-close__title">
+        <span class="hb-close__pre">大手であきらめた夢を、</span>
+        <span class="hb-close__main">やまと不動産と<br class="hb-sp">叶えませんか？</span>
+      </h2>
+      <div class="hb-close__btns">
+        <a class="hb-pill hb-pill--lime hb-pill--lg" href="contact.html?type=reserve">モデルハウスを見学する<i aria-hidden="true">↗</i></a>
+        <a class="hb-pill hb-pill--wline hb-pill--lg" href="lots-preview.html?view=list">分譲地を探す<i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="hb-footer">
+  <div class="hb-wrap hb-footer__grid">
+    <div class="hb-footer__co">
+      <img src="assets/brand/logo_original.png" alt="株式会社やまと不動産" width="293" height="65" loading="lazy">
+      <p>〒630-8115 奈良県奈良市大宮町1丁目6番21<br><a href="tel:0742361123">0742-36-1123</a>　9:00〜19:00／火曜・水曜定休</p>
+      <p class="hb-footer__lic">宅地建物取引業 国土交通大臣（1）第10516号</p>
+    </div>
+    <nav class="hb-footer__nav" aria-label="フッターナビゲーション">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="kodawari.html">家づくりのこだわり</a></li>
+        <li><a href="madori.html#plans">商品ラインナップ</a></li>
+        <li><a href="works.html">施工事例</a></li>
+        <li><a href="model.html">モデルハウス</a></li>
+      </ul>
+      <ul>
+        <li><a href="lots-preview.html?view=list">分譲地・物件</a></li>
+        <li><a href="move-to-nara-preview.html">奈良からの通勤</a></li>
+        <li><a href="voice.html">お客様の声</a></li>
+        <li><a href="staff.html">スタッフ紹介</a></li>
+        <li><a href="company.html">会社案内</a></li>
+        <li><a href="contact.html">ご相談・ご予約</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="hb-footer__bar">© YAMATO FUDOSAN Co., Ltd.</p>
+</footer>
+
+<!-- スマホ：画面下の固定帯 -->
+<nav class="hb-bar" id="hbBar" aria-label="ご予約と分譲地">
+  <a class="hb-bar__land" href="lots-preview.html?view=list">分譲地を探す</a>
+  <a class="hb-bar__reserve" href="contact.html?type=reserve">来場予約</a>
+  <a class="hb-bar__tel" href="tel:0742361123" aria-label="電話をかける 0742-36-1123"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.7 2.2 2.8 3.8c-1.2.7-.7 4.2 1.2 7.7 2.5 4.7 6.1 8.2 10.8 9.8 2.1.7 4.1.8 4.7-.2l2.1-3.3c.3-.5.2-1.1-.4-1.4l-4.1-2.2c-.5-.3-1.1-.2-1.4.3l-1.2 1.7c-2.8-1.2-5.1-3.5-6.5-6.2l1.7-1.5c.4-.4.5-.9.2-1.4L7.1 2.5c-.3-.6-.9-.7-1.4-.3Z"/></svg></a>
+</nav>
+
+<script src="assets/hub-top/main.js?v=20261205a" defer></script>
+</body>
+</html>
