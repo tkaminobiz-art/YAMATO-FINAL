@@ -292,3 +292,36 @@ html body .ln26 .ln26__h{color:#fff}
 .ln26__promise{color:#fff}
 .ln26__can li{background:rgba(255,255,255,.96)}
 @media(max-width:767px){.ln26::after{background:rgba(26,18,12,.78)}}
+
+/* ===== スマホ：各節は「見出し・写真か図・ボタン」の3点（詳しい中身は下層ページ・LINEへ） ===== */
+.sp-go{display:none}
+@media(max-width:767px){
+ .sp-go{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;margin-top:22px;border:1px solid var(--x-gold);color:var(--x-gold-d)!important;font-size:15px;font-weight:700;letter-spacing:.1em;text-decoration:none;background:#fff}
+ .sp-go i{position:relative;width:16px;height:1px;background:currentColor}
+ .sp-go i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg)}
+ /* 01 */
+ .a01__body.is-clamped{-webkit-line-clamp:2}
+ .a01__facts{display:none}
+ .a01__h::after{display:none}
+ /* 02：写真は横にめくる・説明と部署は省く */
+ .b02__photos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+ .b02__photos::-webkit-scrollbar{display:none}
+ .b02__photos figure{flex:0 0 82%;scroll-snap-align:center}
+ .b02__arrow{display:none}
+ .b02__note,.b02__note+.sp-more,.b02__depts p,.b02__depts ul{display:none}
+ .b02__depts{margin-top:28px}
+ /* 03：答え→図→LINE。価格と補足は省く */
+ .c03__sub,.c03__prices{display:none}
+ /* 04：お客様の声→見出し→ボタン */
+ .ap26d__text .ap26__body,.ap26d__photo,.ap26d__small{display:none!important}
+ /* 05：キッチン→見出し→標準装備を横にめくる→動画を横にめくる→予約 */
+ .ap26e__lead,.ap26e__list,.ap26e__voice,.ap26e__band p{display:none!important}
+ .ap26e__cards{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .ap26e__cards li{flex:0 0 78%;scroll-snap-align:start}
+ .rl26__head p{display:none}
+ .rl26__list{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:8px 20px;scrollbar-width:none}
+ .rl26__list li{flex:0 0 46%;scroll-snap-align:start}
+ /* LINE：補足の箇条は省く */
+ .ln26__notes{display:none}
+}
+@media(max-width:767px){.ap26e__cards li p b{word-break:keep-all;overflow-wrap:anywhere}}
