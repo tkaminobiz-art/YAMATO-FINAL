@@ -239,3 +239,35 @@ html body .cp26__big b{font-family:"Jost",Futura,sans-serif!important;font-weigh
 @media(prefers-reduced-motion:reduce){.cp26__btn{transition:none}}
 .cp26__gift,.ln26__gift-v{word-break:keep-all}
 .cp26__nw{white-space:nowrap}
+
+/* ===== スマホで文字ばかりにしない（2026-12-06） ===== */
+.c03__more>summary{display:none}
+.ln26__ic{display:none}
+[data-sp-clamp] + .sp-more{display:none}
+@media(max-width:767px){
+ /* 01・02：長い本文は4行で畳み「続きを読む」 */
+ .is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+ .sp-more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;padding:0;border:0;background:none;font:inherit;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--x-gold-d);cursor:pointer}
+ .b02 .sp-more{color:#e5c88f}
+ .sp-more::after{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translateY(-2px)}
+ /* 03：答え→図→（畳んだ）8つの理由 の順に */
+ .c03__in{display:flex;flex-direction:column;gap:0}
+ .c03__left{display:contents}
+ .c03__label{order:1}.c03__answer{order:2}.c03__sub{order:3}.c03__prices{order:4}
+ .c03__chart{order:5;margin-top:32px}
+ .c03__more{order:6;margin-top:28px;border:1px solid rgba(168,130,74,.5);border-radius:10px;background:rgba(255,255,255,.6)}
+ .c03__more>summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 20px;font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--x-gold-d);cursor:pointer;list-style:none}
+ .c03__more>summary::-webkit-details-marker{display:none}
+ .c03__more>summary::after{content:"";width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);transition:transform .2s}
+ .c03__more[open]>summary::after{transform:rotate(-135deg)}
+ .c03__more .c03__groups{margin:0;padding:0 18px 6px}
+ .c03__more .c03__group:last-child{border-bottom:0}
+ /* LINE：できることはアイコン＋名前だけの4枚 */
+ .ln26__can{grid-template-columns:1fr 1fr;gap:10px}
+ .ln26__can li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;text-align:center}
+ .ln26__ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e7f7ed}
+ .ln26__ic svg{width:22px;height:22px;fill:none;stroke:var(--ln-green-t);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .ln26__can b{margin:0;font-size:15px}
+ .ln26__d{display:none}
+}
+@media(max-width:767px){.c03__more,.c03__chart{align-self:stretch;width:100%}}
