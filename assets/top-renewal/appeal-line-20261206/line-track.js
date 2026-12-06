@@ -19,10 +19,10 @@ document.addEventListener('click',function(e){
   });
 })();
 
-/* 途中で1回だけ出るLINEカード：01〜05を読み終えた所（#land が見えた時）。1回の訪問で1回。
+/* 途中で1回だけ出るLINEカード：FVを過ぎて01（#appeal）が見えた時。1回の訪問で1回。
    キャンペーン帯・LINEの節が見えている間は出さない。×・Escで閉じる。 */
 (function(){
-  var card=document.getElementById('lineCard'), land=document.getElementById('land');
+  var card=document.getElementById('lineCard'), land=document.getElementById('appeal');
   if(!card||!land||!('IntersectionObserver' in window))return;
   var KEY='yamato_line_card_seen', seen=false;
   try{seen=sessionStorage.getItem(KEY)==='1';}catch(e){}
