@@ -562,6 +562,42 @@ a{color:inherit;text-decoration:none}
  .fv .price.sp{display:flex}.acts.sp{display:flex}
 }
 
+.ds .in{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;margin-top:56px;align-items:start}
+.ds .big{font-size:120px}.ds .big span{color:var(--lime)}
+.ds ol{list-style:none;margin-top:36px;border-top:1px solid #111}
+.ds li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:20px 0;border-bottom:1px solid #ddd;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:20px;line-height:1.5}
+.ds li b{font-family:Jost;font-weight:500;font-size:15px;color:#999;padding-top:4px}
+.ds li small{display:block;font-size:13px;font-weight:700;color:#777;margin-top:4px;grid-column:2}
+.ds .vis{position:relative;padding-bottom:120px}
+.ds .pl{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 0 0 1px #111;aspect-ratio:1/1}
+.ds .pl img{width:100%;height:100%;object-fit:contain;display:block;padding:18px;background:#fff}
+.ds .sk{position:absolute;left:-56px;bottom:0;width:58%}
+.ds .sk .rnd{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:1.15/1;box-shadow:0 0 0 6px #fff}
+.ds .sk img{width:100%;height:100%;object-fit:cover;display:block}
+.ds .sk figcaption{font-size:11px;color:#777;margin-top:10px}
+.ds .dsr{display:grid;grid-template-columns:1.25fr 1.25fr .8fr;gap:28px;margin-top:72px;align-items:end;border-top:1px solid #111;padding-top:32px}
+.ds .dsr figure{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
+.ds .dsr .capsule{aspect-ratio:1/1.25;border-radius:999px;overflow:hidden}
+.ds .dsr .capsule img{width:100%;height:100%;object-fit:cover;display:block}
+.ds .dsr figcaption span{display:block;font-family:Jost;font-size:12px;letter-spacing:.06em;color:#888}
+.ds .dsr figcaption b{display:block;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:24px;margin:4px 0 8px}
+.ds .dsr q{display:block;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;font-size:14px;font-weight:700;line-height:1.7;quotes:"「" "」"}
+.ds .dsr q::before{content:open-quote}.ds .dsr q::after{content:close-quote}
+.ds .go{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media (max-width:768px){
+ .ds .in{display:block;margin-top:30px}
+ .ds .big{font-size:64px}
+ .ds li{font-size:16px;grid-template-columns:40px 1fr;padding:14px 0}
+ .ds ol{margin-top:24px}
+ .ds .vis{margin-top:32px;padding-bottom:90px}
+ .ds .sk{left:-8px;width:62%}
+ .ds .dsr{grid-template-columns:1fr;gap:18px;margin-top:40px;padding-top:22px}
+ .ds .dsr figure{grid-template-columns:88px 1fr;gap:14px}
+ .ds .dsr figcaption b{font-size:20px}
+ .ds .go{flex-direction:row;flex-wrap:wrap;margin-top:6px}
+ .ds ol,.ds .go .pill.w{display:none}
+ .ds .ld{margin-bottom:0}
+}
 /* ===== motion ===== */
 @media (prefers-reduced-motion:no-preference){
 .js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
@@ -891,8 +927,33 @@ a{color:inherit;text-decoration:none}
  <p class="small" style="margin-top:16px">外観画像は生成画像によるイメージです。価格・面積・仕様は2026年12月時点のものです。土地代は別途必要です。</p>
 </section>
 
+<section class="sec gridbg ds">
+ <div class="idx"><span class="no">(10)</span><span class="chip">設計・自由設計</span><span class="r">DESIGN</span></div>
+ <div class="in">
+  <div class="tx">
+   <p class="ben big">Drawn<br>by <span>us.</span></p>
+   <h2 class="h2" style="margin-top:34px">設計士と考える、<br>注文住宅の家。</h2>
+   <p class="ld">打ち合わせには、自社の設計士が最初から同席します。花は完全自由設計、風はセミオーダーです。</p>
+   <ol>
+    <li><b>01</b>敷地を読むところから始めます</li>
+    <li><b>02</b>いまの暮らしも、設計のヒントです</li>
+    <li><b>03</b>間取りが決まってから、建物のご契約へ<small>間取りの打ち合わせは約3か月</small></li>
+   </ol>
+  </div>
+  <div class="vis">
+   <div class="pl rnd"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-plan.webp" alt="設計士が描いた間取り図（1階）"></div>
+   <figure class="sk"><div class="rnd"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-site.webp" alt="敷地の光と風を考えるスケッチ"></div><figcaption>敷地の考え方のスケッチです（実在の区画ではありません）</figcaption></figure>
+  </div>
+ </div>
+ <div class="dsr">
+  <figure><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-kurino.webp" alt="設計士 栗野 佑也"></div><figcaption><span>KURINO Yuya ／ 設計士</span><b>栗野 佑也</b><q>家族が違えば、<wbr>心地いい暮らし方も<wbr>違います。</q></figcaption></figure>
+  <figure><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-iwasa.webp" alt="住宅デザイナー 岩佐 篤志"></div><figcaption><span>IWASA Atsushi ／ 住宅デザイナー</span><b>岩佐 篤志</b><q>最初から、<wbr>上手に希望を<wbr>伝えなくても<wbr>大丈夫です。</q></figcaption></figure>
+  <div class="go"><a class="pill k" href="jiyusekkei.html">自由設計について見る<i>→</i></a><a class="pill w" href="staff.html">スタッフ紹介を見る<i>→</i></a></div>
+ </div>
+</section>
+
 <section class="sec km">
- <div class="idx"><span class="no">(10)</span><span class="chip">工務・現場監督</span><span class="r">CRAFTSMANSHIP</span></div>
+ <div class="idx"><span class="no">(11)</span><span class="chip">工務・現場監督</span><span class="r">CRAFTSMANSHIP</span></div>
  <div class="in">
   <div>
    <p class="ben big">Built<br>by <span>us.</span></p>
@@ -919,7 +980,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <section class="sec dark vo">
- <div class="idx"><span class="no">(11)</span><span class="chip">お客様の声</span><span class="r">VOICE</span></div>
+ <div class="idx"><span class="no">(12)</span><span class="chip">お客様の声</span><span class="r">VOICE</span></div>
  <div class="hd2">
   <p class="ben b150">Voices.</p>
   <div><h2 class="h2">お引き渡し後の<br>アンケートから。</h2><div class="acts" style="margin-top:22px"><a class="pill w" href="voice.html">お客様の声一覧<i>→</i></a></div></div>
@@ -939,7 +1000,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <section class="sec ln">
- <div class="idx"><span class="no">(12)</span><span class="chip">やまと不動産 公式LINE</span><span class="r">LINE</span></div>
+ <div class="idx"><span class="no">(13)</span><span class="chip">やまと不動産 公式LINE</span><span class="r">LINE</span></div>
  <div class="in">
   <div>
    <p class="ben big">Just<br><span>LINE.</span></p>
@@ -960,7 +1021,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <section class="sec dark na">
- <div class="idx"><span class="no">(13)</span><span class="chip">奈良に移住する選択肢</span><span class="r">MOVE TO NARA</span></div>
+ <div class="idx"><span class="no">(14)</span><span class="chip">奈良に移住する選択肢</span><span class="r">MOVE TO NARA</span></div>
  <div class="in">
   <div class="rnd ph"><img loading="lazy" decoding="async" src="assets/top-v2-preview/house-exterior.webp"></div>
   <div>
@@ -980,7 +1041,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <section class="sec vs">
- <div class="idx"><span class="no">(14)</span><span class="chip">モデルハウス見学</span><span class="r">VISIT &amp; CONTACT</span></div>
+ <div class="idx"><span class="no">(15)</span><span class="chip">モデルハウス見学</span><span class="r">VISIT &amp; CONTACT</span></div>
  <div class="in">
   <div class="rnd ph"><img loading="lazy" decoding="async" src="assets/top-v2-preview/sakyo-living-1440.webp"></div>
   <div>
@@ -994,7 +1055,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <section class="sec gridbg faq">
- <div class="idx"><span class="no">(15)</span><span class="chip">よくある質問</span><span class="r">FAQ</span></div>
+ <div class="idx"><span class="no">(16)</span><span class="chip">よくある質問</span><span class="r">FAQ</span></div>
  <div class="in">
   <div><p class="ben big">FAQ.</p><div class="acts pc"><a class="pill k" href="kodawari.html">ほかの質問を見る<i>→</i></a></div></div>
   <dl class="qa">
@@ -1045,10 +1106,10 @@ $('.ben, .s02 .big, .s03 .big, .ft .cta').forEach(function(el){
   walk(el);
 });
 // reveal targets
-$('.ld,.small,.acts,.stats,.reels,.areas,.news,.ig,.after,.camp,.fn,.qa,.rate,.vcard,.lot,.prod,.gt,.tile,.vc figure,.pc-card,.st .h,.card .n,.card p,.s05 .it.txt,.who,.s01 .stats,.ft nav,.km ol li,.s770 .meta,.fv .say p').forEach(function(e){e.classList.add('rv')});
-$('.rnd,.capsule,.s05 .it:not(.txt),.st .m,.lot .m,.s04v .cap').forEach(function(e){e.classList.add('ph-rv')});
+$('.ld,.small,.acts,.stats,.reels,.areas,.news,.ig,.after,.camp,.fn,.qa,.rate,.vcard,.lot,.prod,.gt,.tile,.vc figure,.pc-card,.st .h,.card .n,.card p,.s05 .it.txt,.who,.s01 .stats,.ft nav,.km ol li,.ds ol li,.ds .dsr figure,.ds .go,.s770 .meta,.fv .say p').forEach(function(e){e.classList.add('rv')});
+$('.rnd,.capsule,.ds .pl,.s05 .it:not(.txt),.st .m,.lot .m,.s04v .cap').forEach(function(e){e.classList.add('ph-rv')});
 // stagger siblings
-['.cards','.lots','.grid4','.two','.tiles','.fn','.gal','.flow','.staff','.ig','.km ol','.prices'].forEach(function(q){$(q).forEach(function(p){Array.prototype.slice.call(p.children).forEach(function(c,i){c.style.transitionDelay=(i*0.12)+'s';$('.ph-rv,.rv',c).forEach(function(x){x.style.transitionDelay=(i*0.12)+'s'})})})});
+['.cards','.lots','.grid4','.two','.tiles','.fn','.gal','.flow','.staff','.ig','.km ol','.ds ol','.ds .dsr','.prices'].forEach(function(q){$(q).forEach(function(p){Array.prototype.slice.call(p.children).forEach(function(c,i){c.style.transitionDelay=(i*0.12)+'s';$('.ph-rv,.rv',c).forEach(function(x){x.style.transitionDelay=(i*0.12)+'s'})})})});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:0.05});
 $('.rv,.ph-rv,.ln-wrap,.ben,.s02 .big,.s03 .big,.ft .cta,.idx,.ledger,.na .time,.fv').forEach(function(e){io.observe(e)});
 setTimeout(function(){document.querySelector('.fv').classList.add('is-in')},80);
