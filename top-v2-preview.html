@@ -598,6 +598,35 @@ a{color:inherit;text-decoration:none}
  .ds ol,.ds .go .pill.w{display:none}
  .ds .ld{margin-bottom:0}
 }
+
+/* ===== SP carousels & menu ===== */
+body{word-break:auto-phrase}
+.ben,.ben *{word-break:normal}
+@media (max-width:767px){
+ .rs .cards,.s02 .flow,.lots,.lu .two,.vo .grid4,.reels{overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
+ .rs .cards::-webkit-scrollbar,.s02 .flow::-webkit-scrollbar,.lots::-webkit-scrollbar,.lu .two::-webkit-scrollbar,.vo .grid4::-webkit-scrollbar,.reels::-webkit-scrollbar{display:none}
+ .rs .cards>*,.s02 .flow>*,.lots>*,.lu .two>*,.vo .grid4>*,.reels>*{scroll-snap-align:start}
+ .flow .st{transform:none!important}
+ .cdots{display:flex;gap:6px;justify-content:center;margin-top:16px}
+ .cdots i{width:6px;height:6px;border-radius:6px;background:currentColor;opacity:.25;transition:width .3s,opacity .3s}
+ .cdots i.on{width:22px;opacity:1;background:var(--lime)}
+}
+@media (min-width:768px){.cdots{display:none}}
+@media (hover:none){.lot:hover,.vcard:hover{transform:none}.card:hover .capsule img,.lot:hover .m img,.prod:hover .m img{transform:none}}
+.hdr .menu{cursor:pointer;border:1px solid #111;background:#fff;padding:0}
+.spm{position:fixed;inset:0;z-index:1200;overflow-y:auto;background:#0A0A0A;color:#fff;display:flex;flex-direction:column;padding:20px var(--gut) 32px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.spm.open{opacity:1;visibility:visible;transition:opacity .35s}
+.spm .top{display:flex;justify-content:space-between;align-items:center;height:44px}
+.spm .top b{font-family:Jost;font-weight:500;letter-spacing:.08em;font-size:13px;color:#999}
+.spm .x{width:44px;height:44px;border-radius:50%;border:1px solid #444;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.spm nav{display:flex;flex-direction:column;margin-top:24px;border-top:1px solid #333}
+.spm nav a{color:#fff;text-decoration:none;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:20px;padding:13px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;transform:translateY(16px);opacity:0;transition:transform .5s cubic-bezier(.19,1,.22,1),opacity .4s}
+.spm.open nav a{transform:none;opacity:1}
+.spm nav a::after{content:"→";font-family:Jost;color:var(--lime)}
+.spm .acts2{margin-top:auto;padding-top:20px;display:grid;gap:10px}
+.spm .acts2 a{display:flex;justify-content:center;align-items:center;height:54px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.spm .acts2 .v{background:var(--lime);color:#111}.spm .acts2 .l{background:var(--line);color:#fff}.spm .acts2 .t{border:1px solid #444;color:#fff;font-family:Jost;font-size:18px}
+html.menu-open{overflow:hidden}
 /* ===== motion ===== */
 @media (prefers-reduced-motion:no-preference){
 .js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
@@ -669,7 +698,7 @@ a{color:inherit;text-decoration:none}
  <p class="tel">0742-36-1123<small>9:00〜19:00 ／ 火・水定休</small></p>
  <a class="pill k" href="model.html">来場予約<i>→</i></a>
  <a class="lineb" href="https://lin.ee/ryZ9EPi">LINE</a>
- <span class="menu"><span></span></span>
+ <button class="menu" type="button" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
 </header>
 
 <section class="fv">
@@ -1131,7 +1160,7 @@ function measure(){vh=innerHeight;var y=scrollY;docH=Math.max(1,document.documen
  if(s01){var r=s01.getBoundingClientRect();miniY=r.bottom+y-vh*0.6}}
 function onScroll(){ticking=false;var y=scrollY;bar.style.transform='scaleX('+(y/docH)+')';
  if(y<vh*1.2)fvPz.forEach(function(w){w.style.transform='translate3d(0,'+(y*0.12).toFixed(1)+'px,0)'});
- flow.forEach(function(st,i){var c=flowY[i]-y-vh/2;var d=Math.max(-50,Math.min(50,c*(i%2?-0.06:0.04)));st.style.transform='translate3d(0,'+d.toFixed(1)+'px,0)'});
+ if(innerWidth>=768)flow.forEach(function(st,i){var c=flowY[i]-y-vh/2;var d=Math.max(-50,Math.min(50,c*(i%2?-0.06:0.04)));st.style.transform='translate3d(0,'+d.toFixed(1)+'px,0)'});
  if(hdr){hdr.classList.toggle('sc',y>10);hdr.classList.toggle('hide',y>600&&y>last)}last=y;
  if(m&&!shown&&y>miniY){shown=true;m.style.position='fixed';m.style.zIndex='50';m.hidden=false;m.classList.add('pop');try{sessionStorage.setItem('lineMini','1')}catch(e){}}}
 function req(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}}
@@ -1145,6 +1174,25 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){var cu=document.creat
  document.addEventListener('mouseover',function(e){cu.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,dt')))},{passive:true});}
 // magnetic buttons
 $('.pill').forEach(function(b){var r=null;b.addEventListener('mouseenter',function(){r=b.getBoundingClientRect()});b.addEventListener('mousemove',function(e){if(!r)r=b.getBoundingClientRect();b.style.transform='translate3d('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px,0)'},{passive:true});b.addEventListener('mouseleave',function(){r=null;b.style.transform=''})});
+
+// SP carousels: reveal all items together, dots
+var CQ='.rs .cards,.s02 .flow,.lots,.lu .two,.vo .grid4,.reels';
+$(CQ).forEach(function(c){
+ var items=Array.prototype.slice.call(c.children);
+ var cio2=new IntersectionObserver(function(es){if(es[0].isIntersecting){$('.rv,.ph-rv',c).concat(items.filter(function(x){return x.classList.contains('rv')||x.classList.contains('ph-rv')})).forEach(function(x){x.classList.add('is-in')});cio2.disconnect()}},{threshold:.15});cio2.observe(c);
+ if(items.length<2)return;var d=document.createElement('div');d.className='cdots';d.setAttribute('aria-hidden','true');
+ items.forEach(function(){d.appendChild(document.createElement('i'))});c.parentNode.insertBefore(d,c.nextSibling);
+ var dots=d.children,rq=false;function upd(){rq=false;d.style.display=c.scrollWidth>c.clientWidth+4?'':'none';var x=c.scrollLeft,best=0,bd=1e9;items.forEach(function(it,i){var dd=Math.abs(it.offsetLeft-c.offsetLeft-x-parseFloat(getComputedStyle(c).paddingLeft||0));if(dd<bd){bd=dd;best=i}});if(c.scrollLeft+c.clientWidth>=c.scrollWidth-4)best=items.length-1;for(var i=0;i<dots.length;i++)dots[i].className=i===best?'on':''}
+ c.addEventListener('scroll',function(){if(!rq){rq=true;requestAnimationFrame(upd)}},{passive:true});upd();
+});
+// menu
+(function(){var btn=document.querySelector('.hdr .menu');if(!btn)return;var m=document.createElement('div');m.className='spm';m.setAttribute('role','dialog');m.setAttribute('aria-label','メニュー');
+ var links=$('.hdr nav a').map(function(a){return '<a href="'+a.getAttribute('href')+'">'+a.textContent+'</a>'}).join('');
+ m.innerHTML='<div class="top"><b>MENU</b><button class="x" type="button" aria-label="メニューを閉じる">×</button></div><nav>'+links+'<a href="company.html">会社案内</a><a href="voice.html">お客様の声</a></nav><div class="acts2"><a class="v" href="model.html">モデルハウスの来場予約</a><a class="l" href="https://lin.ee/ryZ9EPi">LINEで相談する</a><a class="t" href="tel:0742361123">0742-36-1123</a></div>';
+ document.body.appendChild(m);$('nav a',m).forEach(function(a,i){a.style.transitionDelay=(0.05+i*0.04)+'s'});
+ function set(o){m.classList.toggle('open',o);document.documentElement.classList.toggle('menu-open',o);btn.setAttribute('aria-expanded',o)}
+ btn.addEventListener('click',function(){set(true)});m.querySelector('.x').addEventListener('click',function(){set(false)});
+ $('a',m).forEach(function(a){a.addEventListener('click',function(){set(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
 // FAQ accordion
 $('.qa > div').forEach(function(d){var dt=d.querySelector('dt');dt.style.cursor='pointer';dt.addEventListener('click',function(){d.classList.toggle('open');var dd=d.querySelector('dd');if(dd)dd.style.display=d.classList.contains('open')?'':'none'})});
 })();
