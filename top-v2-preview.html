@@ -201,7 +201,7 @@ a{color:inherit;text-decoration:none}
 /* FV */
 .fv{padding:8px var(--gut) 0;background:#fff}
 .fv .frame{position:relative;height:760px;border-radius:var(--r);overflow:hidden}
-.fv .frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fv .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fv .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,0) 75%)}
 .fv .say{position:absolute;z-index:2;left:56px;bottom:150px;color:#fff}
 .fv .say q{display:block;quotes:none;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:72px;line-height:1.24;letter-spacing:-.02em}
@@ -569,36 +569,38 @@ a{color:inherit;text-decoration:none}
 .js .ln-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
 .js .ln-mask>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.19,1,.22,1)}
 .js .is-in .ln-mask>span,.js .ln-wrap.is-in .ln-mask>span{transform:none}
-.js .ch{display:inline-block;transform:translateY(105%) rotate(6deg);opacity:0;transition:transform 1.1s cubic-bezier(.19,1,.22,1),opacity .6s}
+.js .ch{display:inline-block;transform:translate3d(0,105%,0) rotate(6deg);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}
 .js .chw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
-.js .is-in .ch{transform:none;opacity:1}
-.js .ph-rv img{clip-path:inset(100% 0 0 0);transform:scale(1.25);transition:clip-path 1.4s cubic-bezier(.77,0,.18,1),transform 2.2s cubic-bezier(.19,1,.22,1)}
-.js .ph-rv.is-in img{clip-path:inset(0 0 0 0);transform:scale(1)}
+.js .is-in .ch{transform:none}
+.js .ph-rv{overflow:hidden}
+.js .ph-rv img{opacity:0;transform:translate3d(0,12%,0) scale(1.18);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.8s cubic-bezier(.19,1,.22,1)}
+.js .ph-rv.is-in img{opacity:1;transform:none}
 .js .row .t::after{transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.65,0,.35,1)}
 .js .ledger.is-in .row .t::after{transform:scaleX(1)}
 .js .ledger .row:nth-child(2) .t::after{transition-delay:.15s}.js .ledger .row:nth-child(3) .t::after{transition-delay:.3s}.js .ledger .row:nth-child(4) .t::after{transition-delay:.45s}.js .ledger .row:nth-child(5) .t::after{transition-delay:.6s}.js .ledger .row:nth-child(6) .t::after{transition-delay:.75s}.js .ledger .row:nth-child(7) .t::after{transition-delay:.9s}
 .js .row .s{transform:scale(.4);opacity:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s}
 .js .ledger.is-in .row .s{transform:none;opacity:1}
 .js .ledger .row:nth-child(2) .s{transition-delay:.45s}.js .ledger .row:nth-child(3) .s{transition-delay:.6s}.js .ledger .row:nth-child(4) .s{transition-delay:.75s}.js .ledger .row:nth-child(5) .s{transition-delay:.9s}.js .ledger .row:nth-child(6) .s{transition-delay:1.05s}.js .ledger .row:nth-child(7) .s{transition-delay:1.2s}.js .ledger .row:nth-child(8) .s{transition-delay:1.4s}
-.js .idx{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.77,0,.18,1)}
-.js .idx.is-in{clip-path:inset(0 0 0 0)}
-.js .fv .frame{clip-path:inset(6% 8% 6% 8% round 60px);transition:clip-path 1.6s cubic-bezier(.77,0,.18,1)}
-.js .fv.is-in .frame{clip-path:inset(0 0 0 0 round var(--r))}
-.js .fv .frame>img{transform:scale(1.18);transition:transform 2.6s cubic-bezier(.19,1,.22,1)}
+.js .idx{opacity:0;transform:translate3d(-24px,0,0);transition:opacity .8s ease,transform 1s cubic-bezier(.19,1,.22,1)}
+.js .idx.is-in{opacity:1;transform:none}
+.js .fv .frame{transform:scale(.9);opacity:0;transition:transform 1.6s cubic-bezier(.19,1,.22,1),opacity .8s ease}
+.js .fv.is-in .frame{transform:none;opacity:1}
+.fv .frame .pz{position:absolute;inset:-14% 0 0 0;will-change:transform}
+.js .fv .frame img{transform:scale(1.18);transition:transform 2.6s cubic-bezier(.19,1,.22,1)}
 .js .fv.is-in .frame>img{transform:scale(1.04)}
 .js .fv .price{transform:translateY(100%);transition:transform 1.1s cubic-bezier(.19,1,.22,1) .9s}
 .js .fv.is-in .price{transform:none}
-.js .fv .tagr span{opacity:0;transform:translateY(-12px);transition:all .6s ease}
+.js .fv .tagr span{opacity:0;transform:translateY(-12px);transition:opacity .6s ease,transform .6s ease}
 .js .fv.is-in .tagr span{opacity:1;transform:none}
 .js .fv.is-in .tagr span:nth-child(1){transition-delay:1.2s}.js .fv.is-in .tagr span:nth-child(2){transition-delay:1.32s}.js .fv.is-in .tagr span:nth-child(3){transition-delay:1.44s}
 .marq{display:flex}
-.marq .trk{display:inline-flex;flex:none;animation:marq 32s linear infinite;padding-right:0}
-@keyframes marq{to{transform:translateX(-50%)}}
+.marq .trk{display:inline-flex;flex:none;animation:marq 32s linear infinite;padding-right:0;will-change:transform}
+@keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .na .time li i{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
 .na .time.is-in li i{transform:scaleX(1)}
 .na .time.is-in li:nth-child(2) i{transition-delay:.15s}.na .time.is-in li:nth-child(3) i{transition-delay:.3s}
-.st{transition:transform .2s linear}
-.pill{position:relative;overflow:hidden;isolation:isolate;transition:color .4s}
+.flow .st{will-change:transform}
+.pill{position:relative;overflow:hidden;isolation:isolate;transition:color .4s,transform .35s cubic-bezier(.19,1,.22,1)}
 .pill i{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .pill:hover i{transform:rotate(-45deg) scale(1.08)}
 .pill::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lime);transform:translateY(101%);transition:transform .5s cubic-bezier(.19,1,.22,1);border-radius:inherit}
@@ -611,9 +613,10 @@ a{color:inherit;text-decoration:none}
 .lot{transition:transform .5s cubic-bezier(.19,1,.22,1),box-shadow .5s}
 .lot:hover{transform:translateY(-6px)}
 .vcard{transition:transform .5s cubic-bezier(.19,1,.22,1),border-color .3s}.vcard:hover{transform:translateY(-6px);border-color:var(--lime)}
-.cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--lime);pointer-events:none;z-index:999;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .3s,height .3s}
-.cursor.big{width:64px;height:64px}
-.progress{position:fixed;left:0;top:0;height:3px;background:var(--lime);z-index:1000;width:100%;transform-origin:left;transform:scaleX(0)}
+.cursor{position:fixed;left:-7px;top:-7px;width:14px;height:14px;pointer-events:none;z-index:999;will-change:transform}
+.cursor::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--lime);opacity:.85;transition:transform .35s cubic-bezier(.19,1,.22,1)}
+.cursor.big::after{transform:scale(4.2);opacity:.35}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--lime);z-index:1000;width:100%;transform-origin:left;transform:scaleX(0);will-change:transform}
 .mini{transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .4s}
 .mini.pop{animation:pop .8s cubic-bezier(.34,1.56,.64,1)}
 @keyframes pop{from{transform:translateY(40px) scale(.9);opacity:0}}
@@ -625,7 +628,7 @@ a{color:inherit;text-decoration:none}
 .js .chw,.js .ch{color:inherit!important}
 </style></head><body>
 <header class="hdr">
- <a class="logo" href="index.html"><img src="assets/top-v2-preview/logo_original.png" alt="株式会社やまと不動産"></a>
+ <a class="logo" href="index.html"><img decoding="async" src="assets/top-v2-preview/logo_original.png" alt="株式会社やまと不動産"></a>
  <nav><a href="kodawari.html">家づくりのこだわり</a><a href="madori.html#plans">商品ラインナップ</a><a href="works.html">施工事例</a><a href="lots-preview.html?view=list">分譲地・物件</a><a href="staff.html">スタッフ紹介</a></nav>
  <p class="tel">0742-36-1123<small>9:00〜19:00 ／ 火・水定休</small></p>
  <a class="pill k" href="model.html">来場予約<i>→</i></a>
@@ -635,8 +638,8 @@ a{color:inherit;text-decoration:none}
 
 <section class="fv">
  <div class="frame">
-  <img class="pc" src="assets/top-v2-preview/fv-real.webp" alt="左京モデルハウスの外観" style="object-position:50% 60%">
-  <img class="sp" src="assets/top-v2-preview/ext0.webp" alt="左京モデルハウスの外観" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 60%">
+  <img decoding="async" class="pc" src="assets/top-v2-preview/fv-real.webp" alt="左京モデルハウスの外観" style="object-position:50% 60%">
+  <img decoding="async" class="sp" src="assets/top-v2-preview/ext0.webp" alt="左京モデルハウスの外観" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 60%">
   <div class="tagr"><span><b>01</b>自社分譲地</span><span><b>02</b>自社一貫体制</span><span><b>03</b>一括仕入れ</span></div>
   <div class="say">
    <q>「えっ、この金額で、<br><em>ここまでの家</em>が<br>建つんですか？」</q>
@@ -676,9 +679,9 @@ a{color:inherit;text-decoration:none}
   </div>
  </div>
  <div class="cards">
-  <a class="card" href="kodawari.html"><div class="capsule"><img src="assets/top-v2-preview/l_komyo.webp"></div><i class="more">→</i><p class="n"><b>01</b><span>自社分譲地</span></p><p>仲介手数料がかからず、地盤改良が必要な場合もその費用は当社が負担します。</p><ul><li>仲介手数料なし</li><li>工事しやすい分譲地</li><li>地盤改良費は当社負担</li></ul></a>
-  <a class="card" href="kodawari.html"><div class="capsule"><img src="assets/top-v2-preview/design-meeting.webp"></div><i class="more">→</i><p class="n"><b>02</b><span>自社一貫体制</span></p><p>設計から施工まで自社で行うため、中間マージンがかかりません。</p><ul><li>中間マージンなし</li><li>つなぎ融資の負担を軽減</li><li>現場管理費の上乗せなし</li></ul></a>
-  <a class="card" href="kodawari.html"><div class="capsule"><img src="assets/top-v2-preview/site-check.webp"></div><i class="more">→</i><p class="n"><b>03</b><span>一括仕入れ</span></p><p>建材や設備をまとめて仕入れ、大規模な広告も行わないことで、費用を抑えています。</p><ul><li>建材・設備の一括仕入れ</li><li>大規模な広告なし</li></ul></a>
+  <a class="card" href="kodawari.html"><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/l_komyo.webp"></div><i class="more">→</i><p class="n"><b>01</b><span>自社分譲地</span></p><p>仲介手数料がかからず、地盤改良が必要な場合もその費用は当社が負担します。</p><ul><li>仲介手数料なし</li><li>工事しやすい分譲地</li><li>地盤改良費は当社負担</li></ul></a>
+  <a class="card" href="kodawari.html"><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/design-meeting.webp"></div><i class="more">→</i><p class="n"><b>02</b><span>自社一貫体制</span></p><p>設計から施工まで自社で行うため、中間マージンがかかりません。</p><ul><li>中間マージンなし</li><li>つなぎ融資の負担を軽減</li><li>現場管理費の上乗せなし</li></ul></a>
+  <a class="card" href="kodawari.html"><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/site-check.webp"></div><i class="more">→</i><p class="n"><b>03</b><span>一括仕入れ</span></p><p>建材や設備をまとめて仕入れ、大規模な広告も行わないことで、費用を抑えています。</p><ul><li>建材・設備の一括仕入れ</li><li>大規模な広告なし</li></ul></a>
  </div>
  <div class="acts" style="margin-top:56px"><a class="pill w" href="model.html">モデルハウスを見に行く<i>→</i></a><a class="pill g" href="https://lin.ee/ryZ9EPi">LINE で相談する<i>→</i></a></div>
 </section>
@@ -687,8 +690,8 @@ a{color:inherit;text-decoration:none}
  <div class="idx"><span class="no">(01)</span><span class="chip">会社の想い</span><span class="r">OUR BELIEF</span></div>
  <div class="in">
   <div class="ph">
-   <div class="rnd a"><img src="assets/top-v2-preview/ldk.webp"></div>
-   <div class="capsule b"><img src="assets/top-v2-preview/kit-ceil.webp" style="object-position:45% 50%"></div>
+   <div class="rnd a"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ldk.webp"></div>
+   <div class="capsule b"><img loading="lazy" decoding="async" src="assets/top-v2-preview/kit-ceil.webp" style="object-position:45% 50%"></div>
    <span class="lab">モデルハウスのLDK ／「花」の標準仕様</span>
   </div>
   <div>
@@ -716,11 +719,11 @@ a{color:inherit;text-decoration:none}
   </div>
  </div>
  <div class="flow">
-  <div class="st"><div class="h"><b>01</b><span>仕入れ</span></div><div class="m"><img src="assets/top-v2-preview/l_nabata.webp"></div><p>開発設計部</p></div><div class="st"><div class="h"><b>02</b><span>造成</span></div><div class="m"><img src="assets/top-v2-preview/l_tanabe.webp"></div><p>土木部</p></div>
-  <div class="st"><div class="h"><b>03</b><span>設計</span></div><div class="m"><img src="assets/top-v2-preview/design-meeting.webp"></div><p>住宅設計部</p></div>
-  <div class="st"><div class="h"><b>04</b><span>施工</span></div><div class="m"><img src="assets/top-v2-preview/site-check.webp"></div><p>工務部</p></div>
+  <div class="st"><div class="h"><b>01</b><span>仕入れ</span></div><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/l_nabata.webp"></div><p>開発設計部</p></div><div class="st"><div class="h"><b>02</b><span>造成</span></div><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/l_tanabe.webp"></div><p>土木部</p></div>
+  <div class="st"><div class="h"><b>03</b><span>設計</span></div><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/design-meeting.webp"></div><p>住宅設計部</p></div>
+  <div class="st"><div class="h"><b>04</b><span>施工</span></div><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/site-check.webp"></div><p>工務部</p></div>
   
-  <div class="st"><div class="h"><b>05</b><span>アフター</span></div><div class="m"><img src="assets/top-v2-preview/staff-92140.webp"></div><p>工務部</p></div>
+  <div class="st"><div class="h"><b>05</b><span>アフター</span></div><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/staff-92140.webp"></div><p>工務部</p></div>
  </div>
  <div class="marq"><div class="trk"><small>OUR TEAM</small>開発設計部<em></em>住宅設計部<em></em>建築設計部<em></em>工務部<em></em>土木部<em></em>開発設計部<em></em><small>OUR TEAM</small>開発設計部<em></em>住宅設計部<em></em>建築設計部<em></em>工務部<em></em>土木部<em></em>開発設計部<em></em></div></div>
 </section>
@@ -763,7 +766,7 @@ a{color:inherit;text-decoration:none}
    <blockquote>実際に掛かる<br class="sp-br"><em>本当の費用</em>を<br>提示して頂ける点が<br>魅力的でした。</blockquote>
    <p class="who">奈良市 S様邸 ／ お引き渡し後のアンケートより<a href="voice.html#v01">回答全文を読む →</a></p>
   </div>
-  <div class="cap pc"><img src="assets/top-v2-preview/team-meeting.webp"></div>
+  <div class="cap pc"><img loading="lazy" decoding="async" src="assets/top-v2-preview/team-meeting.webp"></div>
  </div>
 </figure>
 <section class="s04">
@@ -778,7 +781,7 @@ a{color:inherit;text-decoration:none}
    <figure><blockquote>オプション工事については、一つ一つの値段設定表があったので、資金計画がしやすい点も良かったです。</blockquote><figcaption>奈良市 N様邸</figcaption></figure>
    <figure><blockquote>どれが標準仕様ＯＲオプションなのか、はっきり教えてくれたのが好印象でした。</blockquote><figcaption>奈良市 A様邸</figcaption></figure>
   </div>
-  <a class="tile t3" href="https://lin.ee/ryZ9EPi"><img src="assets/top-v2-preview/team-meeting.webp"><span class="k"><span class="lchip">LINE</span>担当者に相談</span><b>見積もりの中身を、<br>担当者に聞いてみる。</b><i class="go">→</i></a>
+  <a class="tile t3" href="https://lin.ee/ryZ9EPi"><img loading="lazy" decoding="async" src="assets/top-v2-preview/team-meeting.webp"><span class="k"><span class="lchip">LINE</span>担当者に相談</span><b>見積もりの中身を、<br>担当者に聞いてみる。</b><i class="go">→</i></a>
  </div>
 </section>
 
@@ -792,9 +795,9 @@ a{color:inherit;text-decoration:none}
   </div>
  </div>
  <div class="gal">
-  <div class="it big"><img src="assets/top-v2-preview/kitchen.webp"><div class="t"><span>キッチン</span><b>花 クリナップ／風 LIXIL</b></div></div>
-  <div class="it"><img src="assets/top-v2-preview/std-bath.webp"><div class="t"><span>浴室</span><b>TOTO サザナ</b></div></div>
-  <div class="it"><img src="assets/top-v2-preview/std-wall.webp"><div class="t"><span>外壁</span><b>ヘーベルパワーボード 37mm</b></div></div>
+  <div class="it big"><img loading="lazy" decoding="async" src="assets/top-v2-preview/kitchen.webp"><div class="t"><span>キッチン</span><b>花 クリナップ／風 LIXIL</b></div></div>
+  <div class="it"><img loading="lazy" decoding="async" src="assets/top-v2-preview/std-bath.webp"><div class="t"><span>浴室</span><b>TOTO サザナ</b></div></div>
+  <div class="it"><img loading="lazy" decoding="async" src="assets/top-v2-preview/std-wall.webp"><div class="t"><span>外壁</span><b>ヘーベルパワーボード 37mm</b></div></div>
   <div class="it txt"><span><i class="dot"></i>窓</span><div><b>LIXIL<br>サーモスL</b></div></div>
   <div class="it txt"><span><i class="dot"></i>断熱材</span><div><b>アクアフォーム LITE</b><small>現場で吹き付け、柱のすき間まで埋めます</small></div></div>
  </div>
@@ -804,9 +807,9 @@ a{color:inherit;text-decoration:none}
    <div class="acts"><a class="pill w" href="model.html">来場を予約する<i>→</i></a></div>
   </div>
   <div class="reels">
-   <div class="reel"><img src="assets/top-v2-preview/reel-roomtour.webp"></div>
-   <div class="reel"><img src="assets/top-v2-preview/reel-wall.webp"></div>
-   <div class="reel"><img src="assets/top-v2-preview/reel-glass.webp"></div>
+   <div class="reel"><img loading="lazy" decoding="async" src="assets/top-v2-preview/reel-roomtour.webp"></div>
+   <div class="reel"><img loading="lazy" decoding="async" src="assets/top-v2-preview/reel-wall.webp"></div>
+   <div class="reel"><img loading="lazy" decoding="async" src="assets/top-v2-preview/reel-glass.webp"></div>
   </div>
  </div>
 </section>
@@ -822,9 +825,9 @@ a{color:inherit;text-decoration:none}
   </div>
  </div>
  <div class="lots">
-  <a class="lot" href="lots-preview.html?view=list"><div class="m"><img src="assets/top-v2-preview/l_tanabe.webp"></div><div class="b"><p class="ar">京田辺市田辺勇田<i>→</i></p><p class="eq">土地 2,280万円〜 ＋ 建物「花」2,680万円</p><p class="sum"><span class="y">合計</span><b>4,960</b>万円〜（税込）</p><p class="sta">近鉄京都線「新田辺」駅 徒歩6分</p></div></a>
-  <a class="lot" href="lots-preview.html?view=list"><div class="m"><img src="assets/top-v2-preview/l_nabata.webp"></div><div class="b"><p class="ar">生駒市中菜畑2丁目<i>→</i></p><p class="eq">土地 1,880万円〜 ＋ 建物「花」2,680万円</p><p class="sum"><span class="y">合計</span><b>4,560</b>万円〜（税込）</p><p class="sta">近鉄生駒線「菜畑」駅 徒歩9分</p></div></a>
-  <a class="lot" href="lots-preview.html?view=list"><div class="m"><img src="assets/top-v2-preview/l_komyo.webp"></div><div class="b"><p class="ar">生駒市小明町<i>→</i></p><p class="eq">土地 1,880万円 ＋ 建物「花」2,680万円</p><p class="sum"><span class="y">合計</span><b>4,560</b>万円（税込）</p><p class="sta">近鉄奈良線「東生駒」駅 バス6分・稲倉バス停 徒歩7分</p></div></a>
+  <a class="lot" href="lots-preview.html?view=list"><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/l_tanabe.webp"></div><div class="b"><p class="ar">京田辺市田辺勇田<i>→</i></p><p class="eq">土地 2,280万円〜 ＋ 建物「花」2,680万円</p><p class="sum"><span class="y">合計</span><b>4,960</b>万円〜（税込）</p><p class="sta">近鉄京都線「新田辺」駅 徒歩6分</p></div></a>
+  <a class="lot" href="lots-preview.html?view=list"><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/l_nabata.webp"></div><div class="b"><p class="ar">生駒市中菜畑2丁目<i>→</i></p><p class="eq">土地 1,880万円〜 ＋ 建物「花」2,680万円</p><p class="sum"><span class="y">合計</span><b>4,560</b>万円〜（税込）</p><p class="sta">近鉄生駒線「菜畑」駅 徒歩9分</p></div></a>
+  <a class="lot" href="lots-preview.html?view=list"><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/l_komyo.webp"></div><div class="b"><p class="ar">生駒市小明町<i>→</i></p><p class="eq">土地 1,880万円 ＋ 建物「花」2,680万円</p><p class="sum"><span class="y">合計</span><b>4,560</b>万円（税込）</p><p class="sta">近鉄奈良線「東生駒」駅 バス6分・稲倉バス停 徒歩7分</p></div></a>
  </div>
  <p class="small" style="margin-top:14px">合計金額は、最も価格の低い区画の土地代金と建物「花」の本体価格（税込）を合わせたものです。外構・諸費用は含みません。価格は2026年12月4日時点のものです。</p>
  <div class="areas"><span>奈良市</span><span>生駒市</span><span>橿原市</span><span>天理市</span><span>斑鳩町</span><span>木津川市</span><span>京田辺市</span><a class="pill k" href="lots-preview.html?view=list">土地を探す<i>→</i></a></div>
@@ -837,9 +840,9 @@ a{color:inherit;text-decoration:none}
   <div><h2 class="h2">やまとの家 施工写真</h2><div class="acts" style="margin-top:22px"><a class="pill w" href="works.html">施工事例をすべて見る<i>→</i></a></div></div>
  </div>
  <div class="row3">
-  <div class="rnd"><img src="assets/top-v2-preview/garden-exterior-2000.webp"><span>外観・外構</span></div>
-  <div class="rnd"><img src="assets/top-v2-preview/living-wide-1200.webp"><span>リビング・ダイニング</span></div>
-  <div class="rnd"><img src="assets/top-v2-preview/kit-ceil.webp"><span>キッチン・ダイニング</span></div>
+  <div class="rnd"><img loading="lazy" decoding="async" src="assets/top-v2-preview/garden-exterior-2000.webp"><span>外観・外構</span></div>
+  <div class="rnd"><img loading="lazy" decoding="async" src="assets/top-v2-preview/living-wide-1200.webp"><span>リビング・ダイニング</span></div>
+  <div class="rnd"><img loading="lazy" decoding="async" src="assets/top-v2-preview/kit-ceil.webp"><span>キッチン・ダイニング</span></div>
  </div>
 </section>
 
@@ -847,10 +850,10 @@ a{color:inherit;text-decoration:none}
  <div class="idx"><span class="no">(08)</span><span class="chip">家づくりのご案内</span><span class="r">GUIDE</span></div>
  <div class="hd2"><p class="ben b150">Guide.</p><div><h2 class="h2">土地、お金、暮らし。<br>知りたいことから、どうぞ。</h2></div></div>
  <div class="tiles">
-  <a class="gt" href="lots-preview.html?view=list"><img src="assets/top-v2-preview/land-640.webp"><i>→</i><span class="e">LAND &amp; HOMES</span><b>物件一覧</b><p>奈良・京都南部の土地を探す。</p></a>
-  <a class="gt" href="lots-preview.html?view=estimate"><img src="assets/top-v2-preview/payment-802.webp"><i>→</i><span class="e">PAYMENT PLAN</span><b>お支払い<br>シミュレーション</b><p>土地と建物の、月々の返済額を試算。</p></a>
-  <a class="gt" href="kodawari.html"><img src="assets/top-v2-preview/sakyo-kitchen-840.webp"><i>→</i><span class="e">OUR CRAFT</span><b>家づくりの<br>こだわり</b><p>標準仕様と、費用の仕組み。</p></a>
-  <a class="gt" href="move-to-nara-preview.html"><img src="assets/top-v2-preview/commute-639.webp"><i>→</i><span class="e">MOVE TO NARA</span><b>奈良からの通勤</b><p>大阪への電車通勤と、休日の車での移動。</p></a>
+  <a class="gt" href="lots-preview.html?view=list"><img loading="lazy" decoding="async" src="assets/top-v2-preview/land-640.webp"><i>→</i><span class="e">LAND &amp; HOMES</span><b>物件一覧</b><p>奈良・京都南部の土地を探す。</p></a>
+  <a class="gt" href="lots-preview.html?view=estimate"><img loading="lazy" decoding="async" src="assets/top-v2-preview/payment-802.webp"><i>→</i><span class="e">PAYMENT PLAN</span><b>お支払い<br>シミュレーション</b><p>土地と建物の、月々の返済額を試算。</p></a>
+  <a class="gt" href="kodawari.html"><img loading="lazy" decoding="async" src="assets/top-v2-preview/sakyo-kitchen-840.webp"><i>→</i><span class="e">OUR CRAFT</span><b>家づくりの<br>こだわり</b><p>標準仕様と、費用の仕組み。</p></a>
+  <a class="gt" href="move-to-nara-preview.html"><img loading="lazy" decoding="async" src="assets/top-v2-preview/commute-639.webp"><i>→</i><span class="e">MOVE TO NARA</span><b>奈良からの通勤</b><p>大阪への電車通勤と、休日の車での移動。</p></a>
  </div>
  <div class="quick"><a href="madori.html#plans">商品ラインナップ<small>LINEUP</small></a><a href="works.html">施工事例<small>WORKS</small></a><a href="model.html">モデルハウス<small>MODEL HOUSE</small></a><a href="voice.html">お客様の声<small>VOICE</small></a></div>
 </section>
@@ -869,7 +872,7 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="igw">
    <h3>Instagram<small>@yamatonoie</small></h3>
-   <div class="ig"><div><img src="assets/top-v2-preview/reel-roomtour.webp"></div><div><img src="assets/top-v2-preview/living-wide-800.webp"></div><div><img src="assets/top-v2-preview/garden-exterior-800.webp"></div><div><img src="assets/top-v2-preview/sakyo-exterior-840.webp"></div><div><img src="assets/top-v2-preview/reel-glass.webp"></div><div><img src="assets/top-v2-preview/kitchen.webp"></div></div>
+   <div class="ig"><div><img loading="lazy" decoding="async" src="assets/top-v2-preview/reel-roomtour.webp"></div><div><img loading="lazy" decoding="async" src="assets/top-v2-preview/living-wide-800.webp"></div><div><img loading="lazy" decoding="async" src="assets/top-v2-preview/garden-exterior-800.webp"></div><div><img loading="lazy" decoding="async" src="assets/top-v2-preview/sakyo-exterior-840.webp"></div><div><img loading="lazy" decoding="async" src="assets/top-v2-preview/reel-glass.webp"></div><div><img loading="lazy" decoding="async" src="assets/top-v2-preview/kitchen.webp"></div></div>
    <div class="acts" style="margin-top:24px"><a class="pill k" href="https://www.instagram.com/yamatonoie/">Instagramを見る<i>↗</i></a></div>
   </div>
  </div>
@@ -882,8 +885,8 @@ a{color:inherit;text-decoration:none}
   <div><h2 class="h2">花と風。<br>2つの家から<br>お選びいただけます。</h2><p class="ld">構造・断熱・外壁・屋根は花・風共通です。</p></div>
  </div>
  <div class="two">
-  <div class="prod"><div class="m"><img src="assets/top-v2-preview/hana-concept-840.webp"><span>外観イメージ（生成画像）</span></div><div class="b"><p class="nm"><b>花</b><span>HANA</span><em>31坪・4LDKの最上位モデル</em></p><p class="pr">2,680<small>万円 税込・建物本体</small></p><ul><li>顔認証の親子ドア</li><li>防犯ガラス</li><li>1階天井高 2,500mm</li><li>ワイドサッシ</li></ul><a class="pill w" href="madori.html#plans">間取り・仕様を見る<i>→</i></a></div></div>
-  <div class="prod"><div class="m"><img src="assets/top-v2-preview/kaze-concept-840.webp"><span>外観イメージ（生成画像）</span></div><div class="b"><p class="nm"><b>風</b><span>KAZE</span><em>30坪・4LDKの標準モデル</em></p><p class="pr">2,380<small>万円 税込・建物本体</small></p><ul><li>3帖ベランダ</li><li>電動シャッター</li><li>防犯ガラス4か所</li><li>長期優良住宅 対応</li></ul><a class="pill w" href="madori.html#plans">間取り・仕様を見る<i>→</i></a></div></div>
+  <div class="prod"><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/hana-concept-840.webp"><span>外観イメージ（生成画像）</span></div><div class="b"><p class="nm"><b>花</b><span>HANA</span><em>31坪・4LDKの最上位モデル</em></p><p class="pr">2,680<small>万円 税込・建物本体</small></p><ul><li>顔認証の親子ドア</li><li>防犯ガラス</li><li>1階天井高 2,500mm</li><li>ワイドサッシ</li></ul><a class="pill w" href="madori.html#plans">間取り・仕様を見る<i>→</i></a></div></div>
+  <div class="prod"><div class="m"><img loading="lazy" decoding="async" src="assets/top-v2-preview/kaze-concept-840.webp"><span>外観イメージ（生成画像）</span></div><div class="b"><p class="nm"><b>風</b><span>KAZE</span><em>30坪・4LDKの標準モデル</em></p><p class="pr">2,380<small>万円 税込・建物本体</small></p><ul><li>3帖ベランダ</li><li>電動シャッター</li><li>防犯ガラス4か所</li><li>長期優良住宅 対応</li></ul><a class="pill w" href="madori.html#plans">間取り・仕様を見る<i>→</i></a></div></div>
  </div>
  <p class="small" style="margin-top:16px">外観画像は生成画像によるイメージです。価格・面積・仕様は2026年12月時点のものです。土地代は別途必要です。</p>
 </section>
@@ -907,10 +910,10 @@ a{color:inherit;text-decoration:none}
   </div>
  </div>
  <div class="staff">
-  <figure><div class="capsule"><img src="assets/top-v2-preview/staff-92140.webp"></div><figcaption><b>入江 将大</b>工務部 責任者</figcaption></figure>
-  <figure><div class="capsule"><img src="assets/top-v2-preview/staff-159106.webp"></div><figcaption><b>稲塚</b>工務部 部長</figcaption></figure>
-  <figure><div class="capsule"><img src="assets/top-v2-preview/staff-58990.webp"></div><figcaption><b>澤</b>本店工務部</figcaption></figure>
-  <figure><div class="capsule"><img src="assets/top-v2-preview/staff-258809.webp"></div><figcaption><b>尾田</b>工務部</figcaption></figure>
+  <figure><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/staff-92140.webp"></div><figcaption><b>入江 将大</b>工務部 責任者</figcaption></figure>
+  <figure><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/staff-159106.webp"></div><figcaption><b>稲塚</b>工務部 部長</figcaption></figure>
+  <figure><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/staff-58990.webp"></div><figcaption><b>澤</b>本店工務部</figcaption></figure>
+  <figure><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/staff-258809.webp"></div><figcaption><b>尾田</b>工務部</figcaption></figure>
  </div>
  <div class="after"><b>お引き渡しの後も、当社が対応します</b><p>蛇口の水漏れ、扉の建て付け、網戸の張り替え。住み始めてからの小さなお困りごとも、当社にご相談ください。</p></div>
 </section>
@@ -928,10 +931,10 @@ a{color:inherit;text-decoration:none}
   <a class="vcard" href="voice.html"><span class="k">完成後の対応</span><blockquote>完成後もカーポートの設置や追加の外構工事で相談に乗ってもらっています。</blockquote><p><span>生駒市 H様邸</span><span class="arrow">→</span></p></a>
  </div>
  <a class="camp" href="https://lin.ee/ryZ9EPi">
-  <img class="g" src="assets/top-v2-preview/gift-box.webp" alt="">
+  <img loading="lazy" decoding="async" class="g" src="assets/top-v2-preview/gift-box.webp" alt="">
   <div><p class="k">公式LINE 登録キャンペーン</p><b>LINEのご登録で<em>10</em>万円分<br>選べるオプションプレゼント！</b><p class="small">※公式LINEにご登録のうえ、住宅をご注文いただいた方が対象です。2027年12月31日まで。</p></div>
   <span class="pill w">LINE で友だち追加<i style="background:var(--line)">→</i></span>
-  <span class="qr"><img src="assets/top-v2-preview/line-qr.png" alt=""></span>
+  <span class="qr"><img loading="lazy" decoding="async" src="assets/top-v2-preview/line-qr.png" alt=""></span>
  </a>
 </section>
 
@@ -943,7 +946,7 @@ a{color:inherit;text-decoration:none}
    <h2 class="h2" style="margin-top:34px">家さがし、<br>まずは LINE で気軽に。</h2>
    <p class="ld">友だち追加はボタンひとつ。お名前や電話番号の入力はいりません。<br>不要な営業はしません。お気軽にご利用ください。</p>
    <div class="add">
-    <span class="qr"><img src="assets/top-v2-preview/line-qr.png" alt="友だち追加QRコード"></span>
+    <span class="qr"><img loading="lazy" decoding="async" src="assets/top-v2-preview/line-qr.png" alt="友だち追加QRコード"></span>
     <div><a class="pill g" href="https://lin.ee/ryZ9EPi">LINE で友だち追加<i>→</i></a><p class="small" style="margin-top:10px">定休日（火曜・水曜）や夜間もメッセージを受け付けています。<br>お返事は営業時間（9:00〜19:00）にいたします。</p></div>
    </div>
   </div>
@@ -959,7 +962,7 @@ a{color:inherit;text-decoration:none}
 <section class="sec dark na">
  <div class="idx"><span class="no">(13)</span><span class="chip">奈良に移住する選択肢</span><span class="r">MOVE TO NARA</span></div>
  <div class="in">
-  <div class="rnd ph"><img src="assets/top-v2-preview/house-exterior.webp"></div>
+  <div class="rnd ph"><img loading="lazy" decoding="async" src="assets/top-v2-preview/house-exterior.webp"></div>
   <div>
    <p class="ben big">Osaka<br><span>→ Nara.</span></p>
    <h2 class="h2" style="margin-top:30px">大阪で働き、<br class="sp">奈良で戸建てを。</h2>
@@ -979,7 +982,7 @@ a{color:inherit;text-decoration:none}
 <section class="sec vs">
  <div class="idx"><span class="no">(14)</span><span class="chip">モデルハウス見学</span><span class="r">VISIT &amp; CONTACT</span></div>
  <div class="in">
-  <div class="rnd ph"><img src="assets/top-v2-preview/sakyo-living-1440.webp"></div>
+  <div class="rnd ph"><img loading="lazy" decoding="async" src="assets/top-v2-preview/sakyo-living-1440.webp"></div>
   <div>
    <p class="ben big">Come<br><span>see.</span></p>
    <h2 class="h2" style="margin-top:30px">標準仕様を、<br>モデルハウスで<br>ご覧ください。</h2>
@@ -1050,37 +1053,40 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 $('.rv,.ph-rv,.ln-wrap,.ben,.s02 .big,.s03 .big,.ft .cta,.idx,.ledger,.na .time,.fv').forEach(function(e){io.observe(e)});
 setTimeout(function(){document.querySelector('.fv').classList.add('is-in')},80);
 // count-ups (770 + prices)
-function countUp(el,to,dur,fmt){var t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/dur,1);var v=Math.round(to*(1-Math.pow(1-p,4)));el.textContent=fmt?v.toLocaleString():v;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function countUp(el,to,dur,fmt){var t0=null,prev=-1;function f(t){t0=t0||t;var p=Math.min((t-t0)/dur,1);var v=Math.round(to*(1-Math.pow(1-p,4)));if(v!==prev){prev=v;el.textContent=fmt?v.toLocaleString():v}if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function lockW(el,txt){el.style.display='inline-block';el.style.fontVariantNumeric='tabular-nums';el.style.textAlign='right';el.textContent=txt;el.style.minWidth=el.getBoundingClientRect().width+'px';el.textContent='0'}
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;countUp(el,+el.dataset.to,+el.dataset.dur||1600,el.dataset.fmt);cio.unobserve(el)}})},{threshold:.5});
-var c=document.querySelector('.cnt');if(c){c.textContent='0';cio.observe(c)}
+var c=document.querySelector('.cnt');if(c){lockW(c,c.dataset.to?(+c.dataset.to).toLocaleString():c.textContent);cio.observe(c)}
 $('.pc-card .v, .fv .pp .v, .prod .pr, .lot .sum b, .s01 .stats b, .land .stat b').forEach(function(v){
   var n=v.firstChild;if(!n||n.nodeType!==3)return;var raw=n.textContent.trim();var num=+raw.replace(/,/g,'');if(!num)return;
-  var sp=document.createElement('i');sp.style.fontStyle='normal';sp.dataset.to=num;sp.dataset.fmt=raw.indexOf(',')>-1?'1':'';sp.dataset.dur=1400;sp.textContent='0';v.replaceChild(sp,n);cio.observe(sp)});
+  var sp=document.createElement('i');sp.style.fontStyle='normal';sp.dataset.to=num;sp.dataset.fmt=raw.indexOf(',')>-1?'1':'';sp.dataset.dur=1400;v.replaceChild(sp,n);lockW(sp,raw);cio.observe(sp)});
 // parallax + progress + header
 var bar=document.createElement('div');bar.className='progress';document.body.appendChild(bar);
-var fvImg=$('.fv .frame>img'),flow=$('.flow .st'),hdr=document.querySelector('.hdr'),last=0;
-function onScroll(){var y=window.scrollY,h=document.body.scrollHeight-innerHeight;bar.style.transform='scaleX('+(y/h)+')';
- fvImg.forEach(function(i){if(y<1000)i.style.transform='scale(1.04) translateY('+(y*0.12)+'px)'});
- flow.forEach(function(st,i){var r=st.getBoundingClientRect();var d=Math.max(-50,Math.min(50,(r.top-innerHeight/2)*(i%2?-0.06:0.04)));st.style.transform='translateY('+d+'px)'});
- if(hdr){hdr.classList.toggle('sc',y>10);hdr.classList.toggle('hide',y>600&&y>last);}last=y;}
-window.addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});
-// cursor
-if(matchMedia('(hover:hover)').matches){var cu=document.createElement('div');cu.className='cursor';document.body.appendChild(cu);
- window.addEventListener('mousemove',function(e){cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px'});
- $('a').forEach(function(a){a.addEventListener('mouseenter',function(){cu.classList.add('big')});a.addEventListener('mouseleave',function(){cu.classList.remove('big')})});}
+var fvPz=[];$('.fv .frame img').forEach(function(i){var w=document.createElement('div');w.className='pz';i.parentNode.insertBefore(w,i);w.appendChild(i);fvPz.push(w)});
+var flow=$('.flow .st'),hdr=document.querySelector('.hdr'),last=0,ticking=false,vh=innerHeight,docH=1,flowY=[];
+var m=document.getElementById('lineMini'),s01=document.querySelector('.s01'),miniY=Infinity,shown=false;try{shown=!!sessionStorage.getItem('lineMini')}catch(e){}
+function measure(){vh=innerHeight;var y=scrollY;docH=Math.max(1,document.documentElement.scrollHeight-vh);
+ flowY=flow.map(function(st){var t=st.style.transform;st.style.transform='';var r=st.getBoundingClientRect();st.style.transform=t;return r.top+y+r.height/2});
+ if(s01){var r=s01.getBoundingClientRect();miniY=r.bottom+y-vh*0.6}}
+function onScroll(){ticking=false;var y=scrollY;bar.style.transform='scaleX('+(y/docH)+')';
+ if(y<vh*1.2)fvPz.forEach(function(w){w.style.transform='translate3d(0,'+(y*0.12).toFixed(1)+'px,0)'});
+ flow.forEach(function(st,i){var c=flowY[i]-y-vh/2;var d=Math.max(-50,Math.min(50,c*(i%2?-0.06:0.04)));st.style.transform='translate3d(0,'+d.toFixed(1)+'px,0)'});
+ if(hdr){hdr.classList.toggle('sc',y>10);hdr.classList.toggle('hide',y>600&&y>last)}last=y;
+ if(m&&!shown&&y>miniY){shown=true;m.style.position='fixed';m.style.zIndex='50';m.hidden=false;m.classList.add('pop');try{sessionStorage.setItem('lineMini','1')}catch(e){}}}
+function req(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}}
+window.addEventListener('scroll',req,{passive:true});
+window.addEventListener('resize',function(){measure();req()});window.addEventListener('load',function(){measure();req()});
+measure();req();
+if(m)m.querySelector('.x').addEventListener('click',function(){m.hidden=true});
+// cursor (transform only, one write per frame)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){var cu=document.createElement('div');cu.className='cursor';document.body.appendChild(cu);
+ var cx=0,cy=0,cq=false;window.addEventListener('mousemove',function(e){cx=e.clientX;cy=e.clientY;if(!cq){cq=true;requestAnimationFrame(function(){cq=false;cu.style.transform='translate3d('+cx+'px,'+cy+'px,0)'})}},{passive:true});
+ document.addEventListener('mouseover',function(e){cu.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,dt')))},{passive:true});}
 // magnetic buttons
-$('.pill').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+$('.pill').forEach(function(b){var r=null;b.addEventListener('mouseenter',function(){r=b.getBoundingClientRect()});b.addEventListener('mousemove',function(e){if(!r)r=b.getBoundingClientRect();b.style.transform='translate3d('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px,0)'},{passive:true});b.addEventListener('mouseleave',function(){r=null;b.style.transform=''})});
 // FAQ accordion
 $('.qa > div').forEach(function(d){var dt=d.querySelector('dt');dt.style.cursor='pointer';dt.addEventListener('click',function(){d.classList.toggle('open');var dd=d.querySelector('dd');if(dd)dd.style.display=d.classList.contains('open')?'':'none'})});
 })();
 </script>
-<script>
-(function(){
- var c=null&&document.querySelector('.cnt');if(c&&'IntersectionObserver' in window){var done=false;c.textContent='0';new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!done){done=true;o.disconnect();var t0=null,to=770;function f(t){t0=t0||t;var p=Math.min((t-t0)/1400,1);c.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}},{threshold:.4}).observe(c)}
- var m=document.getElementById('lineMini'),s01=document.querySelector('.s01');if(m&&s01){var shown=false;try{shown=sessionStorage.getItem('lineMini')}catch(e){}
-  m.style.position='fixed';m.style.zIndex='50';
-  window.addEventListener('scroll',function(){if(shown)return;var r=s01.getBoundingClientRect();if(r.bottom<window.innerHeight*0.6){shown=true;m.hidden=false;m.classList.add('pop');try{sessionStorage.setItem('lineMini','1')}catch(e){}}},{passive:true});
-  m.querySelector('.x').addEventListener('click',function(){m.hidden=true});}
-})();
-</script>
+
 </body></html>
