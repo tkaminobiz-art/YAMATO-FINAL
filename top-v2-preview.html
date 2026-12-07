@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>やまと不動産 トップページ デザイン案（確認用）</title>
 <meta name="robots" content="noindex,nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@700;900&family=Zen+Old+Mincho:wght@700&family=Libre+Baskerville:ital@0;1&display=block" rel="stylesheet">
 <style>
 :root{--lime:#B4D23C;--ink:#111;--line:#06C755;--gut:64px;--r:28px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -694,6 +694,81 @@ html.menu-open{overflow:hidden}
 }
 @media (hover:none){.cursor{display:none}}
 .js .chw,.js .ch{color:inherit!important}
+
+/* (10) 設計 v2.2: 鹿熊組（人物写真＋濃い帯に縦書き明朝、境目に重なる額）× 東急リニューアル設計部（手元写真に特大セリフ英字、メンバー写真の流れる帯） */
+.dsn{padding-bottom:96px}
+.dsn .hero{position:relative;margin:28px calc(var(--gut)*-1) 0}
+.dsn .hero .ph{height:min(56vw,820px);overflow:hidden}
+.dsn .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.dsn .en{position:absolute;left:var(--gut);bottom:0;transform:translateY(40%);font-family:"Libre Baskerville",serif;font-size:clamp(96px,10.4vw,150px);line-height:.98;letter-spacing:-.035em;color:#F2F0EA;white-space:nowrap;z-index:2;pointer-events:none}
+.dsn .en i{color:var(--lime)}
+.dsn .band{display:grid;grid-template-columns:1fr 1.05fr 150px;gap:56px;align-items:start}
+.dsn .lead{padding-top:156px}
+.dsn .lead .ld{margin-top:0;font-size:17px;color:#D5D8DD}
+.dsn ol{list-style:none;margin-top:32px;border-top:1px solid rgba(242,240,234,.3)}
+.dsn li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:18px 0;border-bottom:1px solid rgba(242,240,234,.16);font-family:"Zen Kaku Gothic New";font-weight:900;font-size:19px;line-height:1.5}
+.dsn li b{font-family:"Libre Baskerville",serif;font-weight:400;font-style:italic;font-size:16px;color:var(--lime);padding-top:3px}
+.dsn li small{display:block;grid-column:2;font-size:13px;font-weight:700;color:#9aa0a8;margin-top:4px}
+.dsn .draw{margin-top:-200px;position:relative;z-index:1}
+.dsn .draw .ph{aspect-ratio:4/3;overflow:hidden;box-shadow:0 0 0 10px #0B0B0C}
+.dsn .draw img{width:100%;height:100%;object-fit:cover;display:block}
+.dsn .vt{writing-mode:vertical-rl;font-family:"Zen Old Mincho",serif;font-weight:700;font-size:54px;line-height:1.55;letter-spacing:.14em;margin-top:64px;justify-self:end;white-space:nowrap}
+.dsn .vt span{display:block;position:relative}
+.dsn .vt span:last-child{margin-top:1.6em}
+.dsn .ppl{display:grid;grid-template-columns:1fr 1fr;gap:96px;margin-top:72px;padding:0 4%}
+.dsn .ppl figure{position:relative}
+.dsn .ppl .p2{margin-top:180px}
+.dsn .ppl .ph{aspect-ratio:4/5;overflow:hidden}
+.dsn .ppl img{width:100%;height:100%;object-fit:cover;display:block}
+.dsn .ppl figcaption{margin-top:-64px;position:relative;padding-left:28px}
+.dsn .ro{display:block;font-family:"Libre Baskerville",serif;font-style:italic;font-size:30px;color:var(--lime);letter-spacing:-.01em}
+.dsn .ppl b{display:block;font-family:"Zen Old Mincho",serif;font-weight:700;font-size:52px;letter-spacing:.12em;line-height:1.2;margin-top:6px}
+.dsn .ppl em{display:inline-block;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.08em;border:1px solid rgba(242,240,234,.5);border-radius:999px;padding:3px 14px;margin-top:14px}
+.dsn .ppl q{display:block;margin-top:22px;font-family:"Zen Old Mincho",serif;font-weight:700;font-size:22px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;quotes:"「" "」";max-width:22em}
+.dsn .ppl q::before{content:open-quote}.dsn .ppl q::after{content:close-quote}
+.dsn .strip{margin:120px calc(var(--gut)*-1) 0;overflow:hidden}
+.dsn .track{display:flex;gap:12px;width:max-content;animation:dsnFlow 70s linear infinite}
+.dsn .track>div{width:300px;aspect-ratio:1/1;overflow:hidden;flex:none;background:#fff}
+.dsn .track img{width:100%;height:100%;object-fit:cover;display:block}
+.dsn .track .pl img{object-fit:contain;padding:14px}
+@keyframes dsnFlow{to{transform:translate3d(-50%,0,0)}}
+.dsn .go{display:flex;gap:14px;justify-content:center;margin-top:56px}
+.pill.o{background:transparent;color:#F2F0EA;box-shadow:inset 0 0 0 1px rgba(242,240,234,.5)}.pill.o i{background:#F2F0EA;color:#111}
+/* 縦書き見出しの幕（transformのみ） */
+.js .dsn .vt span::after{content:"";position:absolute;inset:-4px -6px;background:var(--lime);transform-origin:50% 0;transform:scaleY(1);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.js .dsn .vt span{opacity:0;transition:opacity .01s .45s}
+.js .dsn .vt.is-in span{opacity:1}
+.js .dsn .vt.is-in span::after{transform:scaleY(0);transform-origin:50% 100%}
+.js .dsn .vt span:last-child,.js .dsn .vt span:last-child::after{transition-delay:.25s}
+.js .dsn .vt span:last-child{transition-delay:.7s}
+.js .dsn .en span,.js .dsn .en i{display:inline-block;opacity:0;transform:translate3d(0,40px,0);transition:opacity .9s,transform 1.1s cubic-bezier(.19,1,.22,1)}
+.js .dsn .en i{transition-delay:.15s}
+.js .dsn .hero.is-in .en span,.js .dsn .hero.is-in .en i{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.dsn .track{animation:none}}
+@media (max-width:767px){
+ .dsn{padding-bottom:64px}
+ .dsn .hero{margin-top:20px}
+ .dsn .hero .ph{height:auto;aspect-ratio:1/1}
+ .dsn .en{font-size:54px;transform:translateY(36%)}
+ .dsn .band{grid-template-columns:1fr 76px;gap:18px}
+ .dsn .lead{padding-top:58px}
+ .dsn .lead .ld{font-size:15px;line-height:1.9}
+ .dsn ol,.dsn .draw{display:none}
+ .dsn .vt{font-size:30px;margin-top:52px;letter-spacing:.1em}
+ .dsn .ppl{display:flex;gap:14px;margin:48px calc(var(--gut)*-1) 0;padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .dsn .ppl::-webkit-scrollbar{display:none}
+ .dsn .ppl figure{flex:0 0 78%;scroll-snap-align:start}
+ .dsn .ppl .p2{margin-top:0}
+ .dsn .ppl figcaption{margin-top:-40px;padding-left:16px}
+ .dsn .ro{font-size:20px}
+ .dsn .ppl b{font-size:32px}
+ .dsn .ppl em{font-size:12px;margin-top:10px}
+ .dsn .ppl q{font-size:16px;margin-top:14px}
+ .dsn .strip{margin-top:48px}
+ .dsn .track>div{width:140px}
+ .dsn .go{margin-top:32px;justify-content:flex-start}
+ .dsn .go .pill.o{display:none}
+}
 </style></head><body>
 <header class="hdr">
  <a class="logo" href="index.html"><img decoding="async" src="assets/top-v2-preview/logo_original.png" alt="株式会社やまと不動産"></a>
@@ -958,12 +1033,14 @@ html.menu-open{overflow:hidden}
  <p class="small" style="margin-top:16px">外観画像は生成画像によるイメージです。価格・面積・仕様は2026年12月時点のものです。土地代は別途必要です。</p>
 </section>
 
-<section class="sec gridbg ds">
+<section class="sec dark dsn">
  <div class="idx"><span class="no">(10)</span><span class="chip">設計・自由設計</span><span class="r">DESIGN</span></div>
- <div class="in">
-  <div class="tx">
-   <p class="ben big">Drawn<br>by <span>us.</span></p>
-   <h2 class="h2" style="margin-top:34px">設計士と考える、<br>注文住宅の家。</h2>
+ <div class="hero">
+  <div class="ph"><picture><source media="(max-width:767px)" srcset="assets/top-v2-preview/dsn-hero-sp.webp"><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-hero.webp" alt="やまと不動産の設計士、栗野 佑也と岩佐 篤志"></picture></div>
+  <p class="en" aria-hidden="true"><span>Drawn</span><br><i>by us.</i></p>
+ </div>
+ <div class="band">
+  <div class="lead">
    <p class="ld">打ち合わせには、自社の設計士が最初から同席します。花は完全自由設計、風はセミオーダーです。</p>
    <ol>
     <li><b>01</b>敷地を読むところから始めます</li>
@@ -971,16 +1048,15 @@ html.menu-open{overflow:hidden}
     <li><b>03</b>間取りが決まってから、建物のご契約へ<small>間取りの打ち合わせは約3か月</small></li>
    </ol>
   </div>
-  <div class="vis">
-   <div class="pl rnd"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-plan.webp" alt="設計士が描いた間取り図（1階）"></div>
-   <figure class="sk"><div class="rnd"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-site.webp" alt="敷地の光と風を考えるスケッチ"></div><figcaption>敷地の考え方のスケッチです（実在の区画ではありません）</figcaption></figure>
-  </div>
+  <figure class="draw"><div class="ph"><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-draw.webp" alt="図面に線を引く設計士の手元"></div></figure>
+  <h2 class="vt"><span>設計士と考える、</span><span>注文住宅の家。</span></h2>
  </div>
- <div class="dsr">
-  <figure><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-kurino.webp" alt="設計士 栗野 佑也"></div><figcaption><span>KURINO Yuya ／ 設計士</span><b>栗野 佑也</b><q>家族が違えば、<wbr>心地いい暮らし方も<wbr>違います。</q></figcaption></figure>
-  <figure><div class="capsule"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-iwasa.webp" alt="住宅デザイナー 岩佐 篤志"></div><figcaption><span>IWASA Atsushi ／ 住宅デザイナー</span><b>岩佐 篤志</b><q>最初から、<wbr>上手に希望を<wbr>伝えなくても<wbr>大丈夫です。</q></figcaption></figure>
-  <div class="go"><a class="pill k" href="jiyusekkei.html">自由設計について見る<i>→</i></a><a class="pill w" href="staff.html">スタッフ紹介を見る<i>→</i></a></div>
+ <div class="ppl">
+  <figure class="p1"><div class="ph"><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-kurino.webp" alt="設計士 栗野 佑也"></div><figcaption><span class="ro">Kurino Yuya</span><b>栗野 佑也</b><em>設計士</em><q>家族が違えば、<wbr>心地いい暮らし方も<wbr>違います。</q></figcaption></figure>
+  <figure class="p2"><div class="ph"><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-iwasa.webp" alt="住宅デザイナー 岩佐 篤志"></div><figcaption><span class="ro">Iwasa Atsushi</span><b>岩佐 篤志</b><em>住宅デザイナー</em><q>最初から、<wbr>上手に希望を<wbr>伝えなくても<wbr>大丈夫です。</q></figcaption></figure>
  </div>
+ <div class="strip" aria-hidden="true"><div class="track"><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s036.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s034.webp" alt=""></div><div class="pl"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-plan.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s052.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s032.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s046.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s038.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s058.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s036.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s034.webp" alt=""></div><div class="pl"><img loading="lazy" decoding="async" src="assets/top-v2-preview/ds-plan.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s052.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s032.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s046.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s038.webp" alt=""></div><div class=""><img loading="lazy" decoding="async" src="assets/top-v2-preview/dsn-s058.webp" alt=""></div></div></div>
+ <div class="go"><a class="pill w" href="jiyusekkei.html">自由設計について見る<i>→</i></a><a class="pill o" href="staff.html">スタッフ紹介を見る<i>→</i></a></div>
 </section>
 
 <section class="sec km">
@@ -1137,12 +1213,12 @@ $('.ben, .s02 .big, .s03 .big, .ft .cta').forEach(function(el){
   walk(el);
 });
 // reveal targets
-$('.ld,.small,.acts,.stats,.reels,.areas,.news,.ig,.after,.camp,.fn,.qa,.rate,.vcard,.lot,.prod,.gt,.tile,.vc figure,.pc-card,.st .h,.card .n,.card p,.s05 .it.txt,.who,.s01 .stats,.ft nav,.km ol li,.ds ol li,.ds .dsr figure,.ds .go,.s770 .meta,.fv .say p').forEach(function(e){e.classList.add('rv')});
-$('.rnd,.capsule,.ds .pl,.s05 .it:not(.txt),.st .m,.lot .m,.s04v .cap').forEach(function(e){e.classList.add('ph-rv')});
+$('.ld,.small,.acts,.stats,.reels,.areas,.news,.ig,.after,.camp,.fn,.qa,.rate,.vcard,.lot,.prod,.gt,.tile,.vc figure,.pc-card,.st .h,.card .n,.card p,.s05 .it.txt,.who,.s01 .stats,.ft nav,.km ol li,.dsn .ld,.dsn ol li,.dsn .ppl figcaption,.dsn .go,.s770 .meta,.fv .say p').forEach(function(e){e.classList.add('rv')});
+$('.rnd,.capsule,.dsn .hero .ph,.dsn .draw .ph,.dsn .ppl .ph,.s05 .it:not(.txt),.st .m,.lot .m,.s04v .cap').forEach(function(e){e.classList.add('ph-rv')});
 // stagger siblings
-['.cards','.lots','.grid4','.two','.tiles','.fn','.gal','.flow','.staff','.ig','.km ol','.ds ol','.ds .dsr','.prices'].forEach(function(q){$(q).forEach(function(p){Array.prototype.slice.call(p.children).forEach(function(c,i){c.style.transitionDelay=(i*0.12)+'s';$('.ph-rv,.rv',c).forEach(function(x){x.style.transitionDelay=(i*0.12)+'s'})})})});
+['.cards','.lots','.grid4','.two','.tiles','.fn','.gal','.flow','.staff','.ig','.km ol','.dsn ol','.dsn .ppl','.prices'].forEach(function(q){$(q).forEach(function(p){Array.prototype.slice.call(p.children).forEach(function(c,i){c.style.transitionDelay=(i*0.12)+'s';$('.ph-rv,.rv',c).forEach(function(x){x.style.transitionDelay=(i*0.12)+'s'})})})});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:0.05});
-$('.rv,.ph-rv,.ln-wrap,.ben,.s02 .big,.s03 .big,.ft .cta,.idx,.ledger,.na .time,.fv').forEach(function(e){io.observe(e)});
+$('.rv,.ph-rv,.ln-wrap,.ben,.s02 .big,.s03 .big,.ft .cta,.idx,.ledger,.na .time,.fv,.dsn .vt,.dsn .hero').forEach(function(e){io.observe(e)});
 setTimeout(function(){document.querySelector('.fv').classList.add('is-in')},80);
 // count-ups (770 + prices)
 function countUp(el,to,dur,fmt){var t0=null,prev=-1;function f(t){t0=t0||t;var p=Math.min((t-t0)/dur,1);var v=Math.round(to*(1-Math.pow(1-p,4)));if(v!==prev){prev=v;el.textContent=fmt?v.toLocaleString():v}if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
@@ -1178,7 +1254,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){var cu=document.creat
 $('.pill').forEach(function(b){var r=null;b.addEventListener('mouseenter',function(){r=b.getBoundingClientRect()});b.addEventListener('mousemove',function(e){if(!r)r=b.getBoundingClientRect();b.style.transform='translate3d('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px,0)'},{passive:true});b.addEventListener('mouseleave',function(){r=null;b.style.transform=''})});
 
 // SP carousels: reveal all items together, dots
-var CQ='.rs .cards,.s02 .flow,.lots,.lu .two,.vo .grid4,.reels';
+var CQ='.rs .cards,.s02 .flow,.lots,.lu .two,.vo .grid4,.reels,.dsn .ppl';
 $(CQ).forEach(function(c){
  var items=Array.prototype.slice.call(c.children);
  var cio2=new IntersectionObserver(function(es){if(es[0].isIntersecting){$('.rv,.ph-rv',c).concat(items.filter(function(x){return x.classList.contains('rv')||x.classList.contains('ph-rv')})).forEach(function(x){x.classList.add('is-in')});cio2.disconnect()}},{threshold:.15});cio2.observe(c);
